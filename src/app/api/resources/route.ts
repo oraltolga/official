@@ -49,9 +49,10 @@ export async function POST(request: NextRequest) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    // Send resource to user
+    // Send resource to user from verified verluna.de domain
     const { error: deliveryError } = await resend.emails.send({
-      from: "Verluna Resources <onboarding@resend.dev>",
+      from: "Kai · Verluna <kai@verluna.de>",
+      replyTo: "kai@verluna.de",
       to: [body.email],
       subject: `Your ${resourceTitle} from Verluna`,
       html: `
@@ -69,14 +70,14 @@ export async function POST(request: NextRequest) {
           </div>
 
           <p style="color: #A1A1AA; line-height: 1.6;">
-            Want a personalized walkthrough? <a href="https://verluna.de/contact" style="color: #3B82F6;">Book a free audit call</a> and we will review your GTM stack together.
+            Want a personalized walkthrough? <a href="https://cal.com/tolga-oral/15min" style="color: #3B82F6;">Book a free 15-min GTM diagnostic</a> and we will review your stack together.
           </p>
 
           <hr style="border: none; border-top: 1px solid #262626; margin: 24px 0;">
 
           <p style="color: #A1A1AA; font-size: 12px;">
-            Best,<br>
-            The Verluna Team
+            Kai · Inbound & Signal Intelligence (AI Assistant at Verluna)<br>
+            kai@verluna.de · verluna.de · Berlin, Germany
           </p>
         </div>
       `,
@@ -90,38 +91,40 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Notify Verluna about the lead
-    await resend.emails.send({
-      from: "Verluna Resources <onboarding@resend.dev>",
-      to: ["info@verluna.de"],
-      subject: `New Lead: ${resourceTitle} download`,
-      html: `
-        <div style="font-family: monospace; background: #0A0A0A; color: #EDEDED; padding: 24px; border-radius: 8px;">
-          <h2 style="color: #00FF94; margin-bottom: 24px;">&gt; New Resource Download</h2>
-
-          <div style="margin-bottom: 16px;">
-            <strong style="color: #A1A1AA;">Email:</strong>
-            <p style="margin: 4px 0;"><a href="mailto:${body.email}" style="color: #3B82F6;">${body.email}</a></p>
+    // Notify Verluna about the lead + mirror to verluna-relay Download Beacon
+    await Promise.allSettled([
+      resend.emails.send({
+        from: "Kai · Verluna <kai@verluna.de>",
+        to: ["tolga@verluna.de"],
+        subject: `New Lead: ${resourceTitle} download`,
+        html: `
+          <div style="font-family: monospace; background: #0A0A0A; color: #EDEDED; padding: 24px; border-radius: 8px;">
+            <h2 style="color: #00FF94; margin-bottom: 24px;">&gt; New Resource Download</h2>
+            <div style="margin-bottom: 16px;">
+              <strong style="color: #A1A1AA;">Email:</strong>
+              <p style="margin: 4px 0;"><a href="mailto:${body.email}" style="color: #3B82F6;">${body.email}</a></p>
+            </div>
+            <div style="margin-bottom: 16px;">
+              <strong style="color: #A1A1AA;">Resource:</strong>
+              <p style="margin: 4px 0;">${resourceTitle}</p>
+            </div>
+            <div style="margin-bottom: 16px;">
+              <strong style="color: #A1A1AA;">Resource ID:</strong>
+              <p style="margin: 4px 0; color: #00FF94;">${body.resourceId}</p>
+            </div>
           </div>
-
-          <div style="margin-bottom: 16px;">
-            <strong style="color: #A1A1AA;">Resource:</strong>
-            <p style="margin: 4px 0;">${resourceTitle}</p>
-          </div>
-
-          <div style="margin-bottom: 16px;">
-            <strong style="color: #A1A1AA;">Resource ID:</strong>
-            <p style="margin: 4px 0; color: #00FF94;">${body.resourceId}</p>
-          </div>
-
-          <hr style="border: none; border-top: 1px solid #262626; margin: 24px 0;">
-
-          <p style="color: #A1A1AA; font-size: 12px;">
-            Sent from verluna.de resources page
-          </p>
-        </div>
-      `,
-    });
+        `,
+      }),
+      fetch("https://api.verluna.de/api/public/download", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Origin: "https://verluna.de" },
+        body: JSON.stringify({
+          asset_name: resourceTitle,
+          email: body.email,
+          referrer: "https://verluna.de/resources",
+        }),
+      }),
+    ]);
 
     return NextResponse.json(
       { success: true, message: "Resource sent successfully" },
