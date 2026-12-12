@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Impressum | Verluna",
-  description: "Legal notice (Impressum) for Verluna, Berlin, Germany. Required under German Telemediengesetz (TMG).",
+  description: "Legal notice (Impressum) for Verluna, Berlin, Germany. Required under German Digitale-Dienste-Gesetz (§ 5 DDG).",
   alternates: {
     canonical: "https://verluna.de/impressum",
   },
@@ -15,23 +15,19 @@ export default function ImpressumPage() {
       <PageHeader
         label="Legal"
         title="Impressum"
-        description="Angaben gemass Telemediengesetz (TMG)"
+        description="Angaben gemaess § 5 Digitale-Dienste-Gesetz (DDG)"
       />
       <div className="pb-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="space-y-0">
-            <Section title="Angaben gemass &sect; 5 TMG">
+            <Section title="Angaben gemaess &sect; 5 DDG">
               <div className="p-4 rounded-lg border border-surface-border bg-surface/30 font-mono text-sm">
                 <p className="text-off-white">Verluna</p>
                 <p className="text-steel-grey">Tolga Oral</p>
-                <p className="text-steel-grey">[Strasse und Hausnummer]</p>
-                <p className="text-steel-grey">[PLZ] Berlin</p>
+                <p className="text-steel-grey">Voltairestrasse 11</p>
+                <p className="text-steel-grey">10179 Berlin</p>
                 <p className="text-steel-grey">Deutschland</p>
               </div>
-              <p className="text-sm text-warning-amber mt-4">
-                Note: Exact address and legal entity details to be filled in by
-                Tolga before publication.
-              </p>
             </Section>
 
             <Section title="Kontakt">
@@ -39,10 +35,10 @@ export default function ImpressumPage() {
                 <li>
                   <strong>E-Mail:</strong>{" "}
                   <a
-                    href="mailto:hello@verluna.de"
+                    href="mailto:legal@verluna.de"
                     className="text-terminal-green hover:underline"
                   >
-                    hello@verluna.de
+                    legal@verluna.de
                   </a>
                 </li>
                 <li>
@@ -57,17 +53,10 @@ export default function ImpressumPage() {
               </ul>
             </Section>
 
-            <Section title="Umsatzsteuer-ID">
-              <p>
-                Umsatzsteuer-Identifikationsnummer gemass &sect; 27a
-                Umsatzsteuergesetz: [USt-IdNr. einsetzen]
-              </p>
-            </Section>
-
-            <Section title="Verantwortlich fur den Inhalt nach &sect; 55 Abs. 2 RStV">
+            <Section title="Verantwortlich fuer den Inhalt nach &sect; 18 Abs. 2 MStV">
               <div className="p-4 rounded-lg border border-surface-border bg-surface/30 font-mono text-sm">
                 <p className="text-off-white">Tolga Oral</p>
-                <p className="text-steel-grey">[Adresse wie oben]</p>
+                <p className="text-steel-grey">Voltairestrasse 11, 10179 Berlin</p>
               </div>
             </Section>
 
