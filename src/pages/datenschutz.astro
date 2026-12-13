@@ -1,0 +1,114 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutz (GDPR Art. 13) | Verluna</title>
+  <meta name="description" content="Privacy policy and GDPR Art. 13 controller disclosure for verluna.de, covering local browser tools, Cloudflare EU edge infrastructure, and Brevo SAS EU." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style is:inline>
+    :root {
+      --bg-canvas: #F5F6F7; --bg-surface: #FFFFFF; --bg-tint: #FAFBFD;
+      --dark-0: #0B0F17; --dark-line: #232C3F;
+      --ink-1: #11151C; --ink-2: #4A5464; --ink-3: #7A8496;
+      --hairline: #E2E5EB; --accent: #1744B8;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--bg-canvas); color: var(--ink-1); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .mono { font-family: var(--mono); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .site-hdr { height: 66px; background: rgba(245, 246, 247, 0.97); border-bottom: 1px solid var(--hairline); position: sticky; top: 0; z-index: 60; }
+    .hdr-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand-logo { height: 17px; width: auto; display: block; color: var(--ink-1); }
+    .nav-row { display: flex; align-items: center; gap: 28px; }
+    .nav-btn { font-size: 14px; color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    .nav-btn:hover { color: var(--ink-1); }
+    .dark-labs-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 8px;
+      background: #0B0F17; color: #FFFFFF; border: 1px solid #263147; text-decoration: none;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .06em;
+    }
+    .doc-wrap { max-width: 780px; margin: 48px auto 64px; padding: 0 24px; }
+    .doc-card { background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 14px; padding: 36px 40px; box-shadow: 0 1px 2px rgba(15,19,28,.04), 0 8px 24px rgba(15,19,28,.03); }
+    h2 { font-size: 17px; font-weight: 600; margin: 26px 0 8px; color: var(--ink-1); }
+    p, li { font-size: 14.5px; color: var(--ink-2); }
+    ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    a.lnk { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a.lnk:hover { text-decoration: underline; }
+    .site-footer { background: var(--dark-0); color: #CBD5E1; padding: 32px 0 24px; border-top: 1px solid var(--dark-line); }
+    .ft-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #64748B; }
+    @media (max-width: 720px) { .nav-row { display: none; } .doc-card { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+  <header class="site-hdr">
+    <div class="container hdr-inner">
+      <div style="display:flex;align-items:center;gap:34px;">
+        <a href="/" aria-label="Verluna Home">
+          <svg class="brand-logo" viewBox="52 241 738 113" fill="currentColor" aria-hidden="true">
+            <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+            <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+            <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+            <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+            <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+            <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+            <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+          </svg>
+        </a>
+        <nav class="nav-row" aria-label="Primary">
+          <a href="/tools/scope-builder" class="nav-btn">Solutions</a>
+          <a href="/playbooks" class="nav-btn">EU Playbooks</a>
+          <a href="/results" class="nav-btn">Results</a>
+          <a href="/pricing" class="nav-btn">Pricing</a>
+        </nav>
+      </div>
+      <a href="/survive-eu" class="dark-labs-pill">LABS</a>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <div class="doc-card">
+      <span class="mono" style="font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;">GDPR ART. 13 CONTROLLER DISCLOSURE</span>
+      <h1 style="font-size:32px;font-weight:600;letter-spacing:-.025em;margin-top:6px;">Datenschutzerklaerung</h1>
+      <p class="mono" style="font-size:12.5px;color:var(--ink-3);margin-top:4px;">Berlin, Germany · Two-Tier Privacy Architecture</p>
+
+      <h2>1. Verantwortlicher (Controller)</h2>
+      <p>Tolga Oral (Verluna), Voltairestrasse 11, 10179 Berlin, Deutschland. Kontakt: <a href="mailto:legal@verluna.de" class="lnk">legal@verluna.de</a>.</p>
+
+      <h2>2. Zwei-Stufen-Datenschutzmodell</h2>
+      <p><strong style="color:var(--ink-1);">Stufe 1 (Lokale Browser-Diagnostik):</strong> Der Real Email Analyzer, der Launch Plan Rechner, das 12-Month CFO Cost Model, der EU Signal Engine Scope Builder und das Spiel Survive EU laufen vollstaendig lokal im Browser. Es werden hierbei keine personenbezogenen Daten oder E-Mail-Header an unsere Server uebertragen.</p>
+      <p style="margin-top:10px;"><strong style="color:var(--ink-1);">Stufe 2 (Optionale transaktionale Kit-Zustellung &amp; SOW-Anfragen):</strong> Wenn Sie aktiv ein IT-Fix-Ticket, ein CFO-Paket oder eine SOW-Vorlage anfordern, verarbeiten wir Ihre Geschaefts-E-Mail-Adresse ausschliesslich zur Durchfuehrung dieser Anfrage (Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+      <h2>3. Kein Marketing-Zwang &amp; SafeLinks-sicheres Double Opt-In</h2>
+      <p>Werbliche E-Mails werden niemals an einen Tool-Download gekoppelt (§ 7 UWG). Ein Newsletter-Bezug erfolgt nur bei gesonderter, aktiv gesetzter Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) und anschliessender ausdruecklicher POST-Bestaetigung im Double-Opt-In-Verfahren (<a href="/confirm" class="lnk">/confirm</a>). Rein transaktionale Anfragen verbleiben in Cloudflare D1 (EU-Jurisdiktion) und werden nach 30 Tagen automatisch geloescht.</p>
+
+      <h2 id="avv">4. Auftragsverarbeiter &amp; Art. 28 DSGVO AVV</h2>
+      <ul>
+        <li><strong style="color:var(--ink-1);">Cloudflare, Inc.</strong> (Workers, Turnstile, D1 EU, Queues, cookielose Web Analytics ohne Tracking-Cookies, Art. 28 DPA + DPF/SCCs).</li>
+        <li><strong style="color:var(--ink-1);">Brevo SAS (Paris, EU)</strong> fuer den transaktionalen Versand ueber mail.verluna.de.</li>
+        <li><strong style="color:var(--ink-1);">Notion Labs, Inc.</strong> (CRM-Synchronisation ausschliesslich bei bestaetigtem POST-DOI oder expliziter SOW-/Diagnose-Anfrage).</li>
+      </ul>
+      <p style="margin-top:10px;">Fuer Kundenprojekte stellt Verluna standardmaessig eine vollstaendige Auftragsverarbeitungsvereinbarung nach Art. 28 DSGVO (AVV) bereit.</p>
+
+      <h2>5. Ihre Rechte (Art. 15-21 DSGVO)</h2>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Loeschung, Einschraenkung der Verarbeitung, Datenuebertragbarkeit sowie Widerruf erteilter Einwilligungen. Schreiben Sie hierzu jederzeit an <a href="mailto:legal@verluna.de" class="lnk">legal@verluna.de</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="ft-bot">
+        <span>&copy; 2026 Verluna, Berlin, Germany.</span>
+        <span><a href="/impressum" style="color:#94A3B8;text-decoration:none;">Impressum</a> · <a href="/datenschutz" style="color:#FFFFFF;text-decoration:none;">Datenschutz</a> · <a href="/llms.txt" style="color:#94A3B8;text-decoration:none;">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

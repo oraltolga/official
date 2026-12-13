@@ -1,0 +1,598 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing &amp; Commercial Terms | Verluna</title>
+  <meta name="description" content="Transparent fixed-fee European B2B GTM builds: EU Signal Engine (from EUR 3,800), Full GTM System (EUR 11,500), and Bespoke GTM Cockpit (EUR 14,500+). 50/50 milestone split, 100% client-owned." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Verluna European GTM Systems",
+        "provider": { "@type": "Organization", "name": "Verluna", "url": "https://verluna.de" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "3-Tier Additive GTM Ladder",
+          "itemListElement": [
+            { "@type": "Offer", "name": "EU Signal Engine (Q1 Founding Cohort)", "price": "3800", "priceCurrency": "EUR", "url": "https://verluna.de/tools/scope-builder#tier=signal_engine" },
+            { "@type": "Offer", "name": "Full GTM System", "price": "11500", "priceCurrency": "EUR", "url": "https://verluna.de/tools/scope-builder#tier=full_gtm" },
+            { "@type": "Offer", "name": "Bespoke GTM Cockpit", "price": "14500", "priceCurrency": "EUR", "url": "https://verluna.de/tools/scope-builder#tier=bespoke_cockpit" }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Verluna's 50/50 milestone payment work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Clients pay 50% at kickoff (T-7) and the remaining 50% Net-7 only after all 5 objective acceptance criteria pass, including 0 duplicates on a 500-row burst test, fail-closed EU Tier-1 compliance gating, verified SPF/DKIM/DMARC, and full account ownership handover." }
+          },
+          {
+            "@type": "Question",
+            "name": "What ongoing monthly fees do clients pay after handover?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Zero mandatory retainer to Verluna. Clients pay direct infrastructure bills straight to their own n8n Cloud EU, data APIs, and mailbox hosts (typically EUR 250 to 450/month for EU Signal Engine). Optional Reliability Pass care (EUR 1,200/month) is pitched only at Day 30." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style is:inline>
+    :root {
+      --bg-canvas: #F5F6F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #ECEEF1;
+      --bg-tint: #FAFBFD;
+      --dark-0: #0B0F17;
+      --dark-1: #0F131C;
+      --dark-line: #232C3F;
+      --ink-1: #11151C;
+      --ink-2: #4A5464;
+      --ink-3: #7A8496;
+      --hairline: #E2E5EB;
+      --hairline-strong: #CBD1DC;
+      --accent: #1744B8;
+      --accent-hover: #123694;
+      --accent-soft: #EEF3FC;
+      --pass: #15803D;
+      --pass-bg: #ECFDF5;
+      --pass-border: #A7F3D0;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --shadow-card: 0 1px 2px rgba(15, 19, 28, 0.04), 0 8px 24px rgba(15, 19, 28, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans); background: var(--bg-canvas); color: var(--ink-1);
+      line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Pixel-Locked Hybrid Header (1180px, 66px, 17px logo) */
+    .site-hdr {
+      height: 66px; background: rgba(245, 246, 247, 0.97); border-bottom: 1px solid var(--hairline);
+      position: sticky; top: 0; z-index: 60;
+    }
+    .hdr-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand-logo { height: 17px; width: auto; display: block; color: var(--ink-1); }
+    .nav-row { display: flex; align-items: center; gap: 28px; }
+    .nav-btn {
+      background: none; border: none; padding: 8px 0; font-size: 14px; color: var(--ink-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-weight: 500;
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--ink-1); font-weight: 600; }
+
+    .pop-wrap { position: relative; }
+    .dark-labs-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 8px;
+      background: #0B0F17; color: #FFFFFF; border: 1px solid #263147; cursor: pointer;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .06em;
+    }
+    .dark-labs-pill:hover, .dark-labs-pill.open { border-color: #60A5FA; background: #141C2D; }
+    .mega-pop {
+      position: absolute; top: calc(100% + 10px); right: 0; width: 620px;
+      background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(15, 19, 28, 0.14);
+      padding: 10px; display: none; grid-template-columns: 230px minmax(0, 1fr); gap: 10px; z-index: 80;
+    }
+    .mega-pop.open { display: grid; }
+    .mega-dark {
+      background: linear-gradient(155deg, #0B0F17 0%, #141E33 100%);
+      border-radius: 10px; padding: 16px; color: #FFFFFF; text-decoration: none;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; border: 1px solid #23304A;
+    }
+    .mega-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 9px 10px; border-radius: 9px; text-decoration: none; color: var(--ink-1);
+    }
+    .mega-row:hover { background: #F5F7FA; }
+
+    /* Shared UI */
+    .btn {
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      padding: 10px 16px; border-radius: 8px; border: 1px solid transparent;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      text-decoration: none; transition: all .14s ease; white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-quiet { background: #FFFFFF; color: var(--ink-1); border-color: var(--hairline-strong); }
+    .btn-quiet:hover { background: var(--bg-tint); border-color: #94A3B8; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .pill-pass { background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-border); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid #C7D7FA; }
+
+    .cohort-toggle {
+      display: inline-flex; align-items: center; background: #E5E9F0; padding: 4px; border-radius: 10px; gap: 4px;
+    }
+    .c-tab {
+      font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+      padding: 7px 14px; border-radius: 7px; border: none; background: transparent; color: var(--ink-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .c-tab.active { background: #FFFFFF; color: var(--ink-1); box-shadow: 0 1px 3px rgba(15, 19, 28, 0.1); }
+
+    /* ==================== SYMMETRIC 3-TIER COLOR-CAP CARDS ==================== */
+    .oa-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .cap-card {
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 14px; overflow: hidden;
+      box-shadow: var(--shadow-card); display: flex; flex-direction: column;
+    }
+    .cap-card.featured { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 14px 36px rgba(23, 68, 184, 0.1); }
+    /* Locked identical cap height across all 3 columns! */
+    .cap-top {
+      height: 88px; padding: 0 22px; color: #FFFFFF;
+      display: flex; flex-direction: column; justify-content: center; gap: 4px; flex-shrink: 0;
+    }
+    .cap-blue { background: linear-gradient(135deg, #1744B8 0%, #1E50D0 100%); }
+    .cap-navy { background: linear-gradient(135deg, #19243A 0%, #243454 100%); }
+    .cap-ink { background: linear-gradient(135deg, #0B0F17 0%, #161E2E 100%); }
+    .cap-body {
+      padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+
+    .inherits-bar {
+      font-size: 11.5px; font-weight: 600; color: var(--accent);
+      background: #F4F7FE; border: 1px solid #D7E3FC; border-radius: 7px;
+      padding: 6px 10px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+    }
+    .feat-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .feat-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.4; }
+    .chk-dot {
+      width: 18px; height: 18px; border-radius: 50%; background: var(--pass-bg); color: var(--pass);
+      border: 1px solid var(--pass-border); font-size: 10.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .feat-lead { font-weight: 600; color: var(--ink-1); display: block; }
+    .feat-sub { color: var(--ink-2); font-size: 12px; }
+
+    /* Framer-Inspired Additive "+" Connector */
+    .plus-connector {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #FFFFFF;
+      font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+      margin: -17px auto 0; position: relative; z-index: 5; border: 3px solid var(--bg-canvas);
+    }
+    .additive-strip {
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 14px;
+      padding: 28px 26px 22px; margin-top: -17px;
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 4-Pillar Guarantee Strip with Icons */
+    .guar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 36px 0 40px; }
+    .guar-card {
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 13px; padding: 18px;
+      display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-card);
+    }
+    .guar-ico {
+      width: 32px; height: 32px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid #D7E3FC; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Visual Additive Menu ("What's Included in Each Plan") */
+    .menu-wrap {
+      overflow-x: auto; background: #FFFFFF; border: 1px solid var(--hairline);
+      border-radius: 14px; box-shadow: var(--shadow-card);
+    }
+    .menu-tbl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+    .menu-tbl th {
+      text-align: left; padding: 15px 18px; background: #FAFBFD; border-bottom: 1.5px solid var(--hairline-strong);
+      font-weight: 600; color: var(--ink-1);
+    }
+    .menu-tbl th.col-tier { text-align: center; width: 20%; }
+    .menu-tbl tr.cat-row td {
+      background: #F3F5F8; padding: 9px 18px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--accent); border-top: 1px solid var(--hairline);
+    }
+    .menu-tbl td { padding: 12px 18px; border-bottom: 1px solid var(--hairline); vertical-align: middle; }
+    .menu-tbl td.cell-c { text-align: center; }
+    .m-yes {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-border);
+      font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+    }
+    .m-new {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid #C7D7FA;
+      font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+    }
+    .m-no { color: #CBD5E1; font-size: 16px; font-weight: 600; }
+
+    /* FAQ */
+    .faq-item { background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 11px; overflow: hidden; }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none; padding: 15px 18px;
+      font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink-1);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .faq-a { padding: 0 18px 15px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    .site-footer { background: var(--dark-0); color: #CBD5E1; margin-top: 56px; padding: 34px 0 24px; border-top: 1px solid var(--dark-line); }
+    .ft-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #64748B; }
+
+    @media (max-width: 980px) {
+      .oa-cards, .additive-strip { grid-template-columns: 1fr; }
+      .guar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-row { display: none; }
+      .mega-pop { width: 310px; grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding-left: 16px; padding-right: 16px; }
+      .guar-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIXEL-LOCKED HYBRID HEADER -->
+  <header class="site-hdr">
+    <div class="container hdr-inner">
+      <div style="display:flex;align-items:center;gap:34px;">
+        <a href="/" aria-label="Verluna Home">
+          <svg class="brand-logo" viewBox="52 241 738 113" fill="currentColor" aria-hidden="true">
+            <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+            <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+            <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+            <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+            <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+            <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+            <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+          </svg>
+        </a>
+        <nav class="nav-row" aria-label="Primary">
+          <a href="/tools/scope-builder" class="nav-btn">Solutions</a>
+          <a href="/playbooks" class="nav-btn">EU Playbooks</a>
+          <a href="/results" class="nav-btn">Results</a>
+          <a href="/pricing" class="nav-btn active">Pricing</a>
+        </nav>
+      </div>
+      <div class="pop-wrap">
+        <button type="button" class="dark-labs-pill" onclick="toggleLabsPop(this)">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#60A5FA" stroke-width="1.6"><path d="M6 2.5h4M7 2.5v3.8L3.6 12.2a1 1 0 0 0 .87 1.5h7.06a1 1 0 0 0 .87-1.5L9 6.3V2.5"/><path d="M5.3 10.5h5.4"/></svg>
+          LABS
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <div class="mega-pop" id="labs-pop">
+          <a class="mega-dark" href="/survive-eu">
+            <div>
+              <span class="mono" style="font-size:10px;color:#93C5FD;letter-spacing:.08em;">VERLUNA LABS</span>
+              <strong style="display:block;font-size:15px;margin-top:10px;line-height:1.25;">Can Your Outbound Survive Europe?</strong>
+              <p style="font-size:12px;color:#94A3B8;margin-top:6px;">60-second executive strategy test with EU benchmark score card.</p>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:#60A5FA;">Play Interactive Demo &rarr;</span>
+          </a>
+          <div>
+            <a class="mega-row" href="/tools/preflight"><div><strong style="font-size:13px;">Company Inbox Health Check</strong><div style="font-size:11.5px;color:var(--ink-3);">Live DNS check &amp; launch plan</div></div><span class="pill pill-pass">Free</span></a>
+            <a class="mega-row" href="/tools/tco"><div><strong style="font-size:13px;">12-Month CFO Cost Model</strong><div style="font-size:11.5px;color:var(--ink-3);">38-tool stack audit vs. hire or agency</div></div><span class="pill pill-blue">CFO</span></a>
+            <a class="mega-row" href="/tools/scope-builder"><div><strong style="font-size:13px;">EU Signal Engine Scope Builder</strong><div style="font-size:11.5px;color:var(--ink-3);">Fixed-fee quote &amp; bespoke Gantt</div></div><span class="pill pill-blue">Quote</span></a>
+            <a class="mega-row" href="/playbooks#eu-map"><div><strong style="font-size:13px;">EU Country Outreach Rule Map</strong><div style="font-size:11.5px;color:var(--ink-3);">Interactive 12-country B2B matrix</div></div><span class="pill pill-pass">New</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="ft-bot">
+        <span>&copy; 2026 Verluna, Berlin, Germany. · All prices Netto (B2B EU Reverse-Charge / +19% DE VAT).</span>
+        <span><a href="/impressum" style="color:#94A3B8;text-decoration:none;">Impressum</a> · <a href="/datenschutz" style="color:#94A3B8;text-decoration:none;">Datenschutz</a> · <a href="/llms.txt" style="color:#94A3B8;text-decoration:none;">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    let cohort = 'founding';
+    let openFaq = 0;
+
+    const TIERS = [
+      {
+        id: 'signal_engine',
+        name: 'EU Signal Engine',
+        sub: 'Automated EU outbound foundation for 2+ rep teams',
+        capClass: 'cap-blue',
+        featured: true,
+        inherits: null,
+        days: '28 days',
+        runCost: 'EUR 250 - 450/mo',
+        foundingFee: 3800,
+        standardFee: 5500,
+        bullets: [
+          ['Automated Signal Intake', 'Captures high-intent triggers and enriches contacts via 3-API waterfall.'],
+          ['2-Tier EU Legal Gating', 'Routes DE/AT/CH/NL/DK/NO fail-closed to warm/opt-in; UK/Nordics to direct B2B.'],
+          ['Isolated Sending Fleet', 'Dedicated secondary domains warmed for 21 days so invoices never hit spam.'],
+          ['Zero-Duplicate CRM Sync', 'Native HubSpot or Attio properties verified on a 500-row burst test.'],
+          ['100% Ownership Handover', 'Built inside your accounts with a recorded operator walkthrough & runbook.']
+        ]
+      },
+      {
+        id: 'full_gtm',
+        name: 'Full GTM System',
+        sub: 'Multi-signal RevOps & attribution across regions',
+        capClass: 'cap-navy',
+        featured: false,
+        inherits: 'Everything in EU Signal Engine, plus:',
+        days: '42 days',
+        runCost: 'EUR 450 - 850/mo',
+        foundingFee: 11500,
+        standardFee: 11500,
+        bullets: [
+          ['Multi-Signal Orchestration', 'Connects inbound, outbound, event, and product signals in one CRM engine.'],
+          ['MQL/SQL Lifecycle Routing', 'Automated territory assignment with <5-minute Slack SLA escalation alerts.'],
+          ['Multi-Touch Deal Attribution', 'Ties every signal and sequence directly to CRM pipeline & closed revenue.'],
+          ['Executive RevOps Digest', 'Automated weekly leadership telemetry delivered straight to Slack or email.'],
+          ['Team Enablement Session', 'Live training workshop and custom SOP documentation for your sales pods.']
+        ]
+      },
+      {
+        id: 'bespoke_cockpit',
+        name: 'Bespoke GTM Cockpit',
+        sub: 'Custom internal operator UI & live telemetry',
+        capClass: 'cap-ink',
+        featured: false,
+        inherits: 'Everything in Full GTM System, plus:',
+        days: '56 days',
+        runCost: 'EUR 600 - 1,100/mo',
+        foundingFee: 14500,
+        standardFee: 14500,
+        bullets: [
+          ['Dedicated Internal Operator UI', 'Bespoke web console deployed directly inside your private cloud account.'],
+          ['Live Domain & Signal Telemetry', 'Real-time health monitors for inbox placement, enrichment, and routing.'],
+          ['Role-Based Access & Audit Logs', 'Granular team permissions and immutable EU compliance audit trails.'],
+          ['Clean-Room Private Repository', 'Engineered from scratch in your repo with 100% client IP ownership.'],
+          ['Load-Tested Production Release', 'Full CI/CD pipeline, QA load verification, and executive handover sign-off.']
+        ]
+      }
+    ];
+
+    // Additive Menu grouped by capability tier so buyers visually see more unlocking left-to-right!
+    const ADDITIVE_MENU = [
+      { cat: '01 · Outbound Foundation (Included in All Builds)' },
+      { name: 'Automated Signal Intake & 3-API Waterfall', desc: 'Replaces credit-heavy enrichment tables', s: 'yes', f: 'yes', b: 'yes' },
+      { name: 'Fail-Closed 2-Tier EU Legal Matrix', desc: 'German UWG §7 & GDPR country routing', s: 'yes', f: 'yes', b: 'yes' },
+      { name: 'Isolated Secondary Sending & 21-Day Warmup', desc: 'Protects your primary corporate domain', s: 'yes', f: 'yes', b: 'yes' },
+      { name: 'HubSpot or Attio Native Dedupe Sync', desc: '0 duplicates on 500-row burst test', s: 'yes', f: 'yes', b: 'yes' },
+      { name: '100% Client Account & Workflow Ownership', desc: 'Zero agency lock-in on handover', s: 'yes', f: 'yes', b: 'yes' },
+
+      { cat: '02 · RevOps & Multi-Channel Attribution (Unlocked in Full GTM System)' },
+      { name: 'Multi-Signal Inbound + Event + Outbound Routing', desc: 'Unified lifecycle engine across EU regions', s: 'no', f: 'new', b: 'yes' },
+      { name: 'Real-Time Slack SLA & Speed-to-Lead Alerts', desc: 'Sub-5-minute escalation on hot accounts', s: 'no', f: 'new', b: 'yes' },
+      { name: 'Multi-Touch Campaign-to-Deal Attribution', desc: 'Board-ready pipeline attribution inside CRM', s: 'no', f: 'new', b: 'yes' },
+      { name: 'Weekly Executive RevOps Telemetry Digest', desc: 'Automated leadership performance brief', s: 'no', f: 'new', b: 'yes' },
+
+      { cat: '03 · Custom Operator Software (Unlocked in Bespoke GTM Cockpit)' },
+      { name: 'Dedicated Internal Web Operator Console', desc: 'Custom UI deployed to your private cloud', s: 'no', f: 'no', b: 'new' },
+      { name: 'Role-Based Access Control (RBAC) & Audit Trail', desc: 'Enterprise governance & compliance logs', s: 'no', f: 'no', b: 'new' },
+      { name: 'Clean-Room Private Git Repo & CI/CD Handover', desc: '100% client-owned source code IP', s: 'no', f: 'no', b: 'new' }
+    ];
+
+    const FAQS = [
+      { q: 'Why is the Q1 Founding Cohort EUR 3,800 instead of EUR 5,500?', a: 'We open 2 Q1 Founding Cohort slots per month at EUR 3,800 Netto in exchange for an anonymized or named benchmark case-study addendum after handover. If you require strict full NDA with zero case-study mention, choose the Standard NDA rate at EUR 5,500 Netto.' },
+      { q: 'How does the 50/50 payment and acceptance guarantee work?', a: 'You pay 50% at kickoff (T-7). The remaining 50% is invoiced Net-7 only after all 5 objective acceptance criteria pass (0 duplicates on 500-row burst, 100% Tier-1 legal gating, verified SPF/DKIM/DMARC, full account handover, and recorded runbook).' },
+      { q: 'What ongoing monthly costs do we pay after Day 28?', a: 'Zero retainer to Verluna. You pay direct infrastructure bills straight to your own n8n Cloud EU, data APIs, and mailbox hosts (typically EUR 250 to 450/month for EU Signal Engine). Optional ongoing monitoring via Reliability Pass (EUR 1,200/mo) is never billed upfront.' },
+      { q: 'How are German and EU VAT handled for B2B invoices?', a: 'Verluna invoices from Berlin, Germany. All listed prices are Netto. German GmbH/UG clients are billed +19% statutory MwSt; EU B2B clients with a valid VAT ID are billed 0% under EU Reverse-Charge (§ 13b UStG); UK/US/Swiss B2B clients are billed 0% export of services.' }
+    ];
+
+    function fmtEur(n) { return 'EUR ' + n.toLocaleString('en-US'); }
+
+    function cellBadge(v) {
+      if (v === 'yes') return `<span class="m-yes">&#10003; Included</span>`;
+      if (v === 'new') return `<span class="m-new">+ Unlocked</span>`;
+      return `<span class="m-no">&middot;</span>`;
+    }
+
+    function toggleLabsPop(btn) {
+      const p = document.getElementById('labs-pop');
+      const open = p.classList.toggle('open');
+      btn.classList.toggle('open', open);
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.pop-wrap')) {
+        const p = document.getElementById('labs-pop');
+        if (p) p.classList.remove('open');
+      }
+    });
+
+    function render() {
+      document.getElementById('app').innerHTML = `
+        <section class="container" style="padding-top:44px;padding-bottom:20px;">
+          <div style="text-align:center;max-width:720px;margin:0 auto 30px;">
+            <span class="mono" style="font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;">TRANSPARENT FIXED-FEE PRICING</span>
+            <h1 style="font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:8px;">Own your European GTM system. Skip the agency retainer.</h1>
+            <p style="font-size:15.5px;color:var(--ink-2);margin-top:10px;">Three additive fixed-scope builds engineered to pay back inside Q1 and run directly inside your own HubSpot, Attio, or Salesforce.</p>
+            <div style="margin-top:18px;">
+              <div class="cohort-toggle">
+                <button type="button" class="c-tab ${cohort === 'founding' ? 'active' : ''}" onclick="cohort='founding';render();">Q1 Founding Cohort <span class="pill pill-pass" style="padding:1px 6px;font-size:10px;">Save EUR 1.7k</span></button>
+                <button type="button" class="c-tab ${cohort === 'standard' ? 'active' : ''}" onclick="cohort='standard';render();">Standard NDA</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 SYMMETRIC COLOR-CAP CARDS -->
+          <div class="oa-cards">
+            ${TIERS.map((t) => {
+              const fee = cohort === 'founding' ? t.foundingFee : t.standardFee;
+              const isDiscount = t.id === 'signal_engine' && cohort === 'founding';
+              return `
+                <div class="cap-card ${t.featured ? 'featured' : ''}">
+                  <div class="cap-top ${t.capClass}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:18px;letter-spacing:-.01em;">${t.name}</strong>
+                      <span class="mono" style="font-size:11px;opacity:.88;background:rgba(255,255,255,0.14);padding:2px 7px;border-radius:999px;">${t.days}</span>
+                    </div>
+                    <p style="font-size:12.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.sub}</p>
+                  </div>
+                  <div class="cap-body">
+                    <div>
+                      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;">
+                        ${isDiscount ? `<span class="mono" style="font-size:14px;color:var(--ink-3);text-decoration:line-through;">EUR 5,500</span>` : ''}
+                        <span class="mono" style="font-size:28px;font-weight:700;color:var(--ink-1);">${fmtEur(fee)}${t.id === 'bespoke_cockpit' ? '+' : ''}</span>
+                        <span style="font-size:12px;color:var(--ink-3);">Netto fixed</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--ink-3);margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--hairline);">Direct post-handover infra: <strong class="mono" style="color:var(--ink-2);">${t.runCost}</strong></div>
+
+                      ${t.inherits ? `<div class="inherits-bar"><span>+</span><span>${t.inherits}</span></div>` : ''}
+
+                      <ul class="feat-list">
+                        ${t.bullets.map(([lead, sub]) => `
+                          <li>
+                            <span class="chk-dot">&#10003;</span>
+                            <div><span class="feat-lead">${lead}</span><span class="feat-sub">${sub}</span></div>
+                          </li>
+                        `).join('')}
+                      </ul>
+                    </div>
+                    <a href="/tools/scope-builder#tier=${t.id}" class="btn ${t.featured ? 'btn-primary' : 'btn-quiet'}" style="width:100%;">Configure ${t.name} &rarr;</a>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- ADDITIVE "+" CONNECTOR INTO RELIABILITY PASS & MODIFIERS -->
+          <div class="plus-connector">+</div>
+          <div class="additive-strip">
+            <div>
+              <span class="pill pill-blue" style="margin-bottom:8px;">Optional Post-Handover Care · Never Billed Upfront</span>
+              <h3 style="font-size:18px;font-weight:600;">Reliability Pass <span class="mono" style="color:var(--accent);font-size:16px;margin-left:6px;">EUR 1,200/mo</span></h3>
+              <p style="font-size:13px;color:var(--ink-2);margin-top:5px;">Pitched only at Day 30 after your system is live. Covers proactive deliverability monitoring, domain rotation, and monthly signal workflow iterations.</p>
+            </div>
+            <div style="padding:14px 16px;background:var(--bg-tint);border:1px solid var(--hairline);border-radius:10px;font-size:12.5px;">
+              <div class="mono" style="font-size:10.5px;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px;">Optional Scoped Modifiers</div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--hairline);"><span>Salesforce / Pipedrive / Make</span><strong class="mono">+EUR 2,000 - 2,500 · +7d</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--hairline);"><span>Standalone Campaign Landing Page</span><strong class="mono">+EUR 1,200 · +5d</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 0;"><span>10% SHA-256 Holdout Attribution</span><strong class="mono" style="color:var(--pass);">EUR 0 (Included)</strong></div>
+            </div>
+          </div>
+
+          <!-- 4-PILLAR COMMERCIAL GUARANTEES WITH VECTOR ICONS -->
+          <div class="guar-grid">
+            <div class="guar-card">
+              <span class="guar-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2l5 2v4c0 3-2.1 5-5 6.2C5.1 13 3 11 3 8V4l5-2z"/><path d="M5.8 8.2l1.5 1.5 3-3.2"/></svg></span>
+              <strong style="font-size:14.5px;">50% Upfront / 50% Net-7</strong>
+              <p style="font-size:12.5px;color:var(--ink-2);">Final 50% is invoiced only after all 5 objective acceptance criteria pass.</p>
+            </div>
+            <div class="guar-card">
+              <span class="guar-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3.5" width="12" height="9" rx="1.8"/><path d="M2 6.8h12M5 10h3"/></svg></span>
+              <strong style="font-size:14.5px;">Under EUR 10k PO Limit</strong>
+              <p style="font-size:12.5px;color:var(--ink-2);">EU Signal Engine clears single-signature CFO/VP approval in 48 hours.</p>
+            </div>
+            <div class="guar-card">
+              <span class="guar-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5.5" cy="8" r="2.8"/><path d="M8.3 8h5.7M11.5 8v2.2M13.5 8v1.6"/></svg></span>
+              <strong style="font-size:14.5px;">100% Client-Owned Stack</strong>
+              <p style="font-size:12.5px;color:var(--ink-2);">Built directly inside your own CRM and n8n EU workspace. Zero lock-in.</p>
+            </div>
+            <div class="guar-card">
+              <span class="guar-ico"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.8 1.8 1.8 9.2 0 11"/></svg></span>
+              <strong style="font-size:14.5px;">EU Reverse-Charge Ready</strong>
+              <p style="font-size:12.5px;color:var(--ink-2);">Berlin B2B invoicing + Art. 28 GDPR AVV included on every engagement.</p>
+            </div>
+          </div>
+
+          <!-- WHAT'S INCLUDED IN EACH PLAN (VISUAL ADDITIVE MENU) -->
+          <div style="margin-top:42px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+              <div>
+                <h2 style="font-size:22px;font-weight:600;letter-spacing:-.02em;">What's Included in Each Plan</h2>
+                <p style="font-size:13.5px;color:var(--ink-2);margin-top:3px;">Each tier builds directly on top of the previous one. Move right as your European GTM volume scales.</p>
+              </div>
+              <a href="/tools/tco" class="btn btn-quiet" style="padding:7px 13px;font-size:12.5px;">Compare vs. Hire or Agency (CFO Model) &rarr;</a>
+            </div>
+            <div class="menu-wrap">
+              <table class="menu-tbl">
+                <thead>
+                  <tr>
+                    <th style="width:40%;">Capability</th>
+                    <th class="col-tier">EU Signal Engine<div class="mono" style="font-size:11px;color:var(--accent);font-weight:500;">${cohort === 'founding' ? 'EUR 3,800' : 'EUR 5,500'} · 28d</div></th>
+                    <th class="col-tier">Full GTM System<div class="mono" style="font-size:11px;color:var(--ink-3);font-weight:500;">EUR 11,500 · 42d</div></th>
+                    <th class="col-tier">Bespoke Cockpit<div class="mono" style="font-size:11px;color:var(--ink-3);font-weight:500;">EUR 14,500+ · 56d</div></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${ADDITIVE_MENU.map((row) => {
+                    if (row.cat) return `<tr class="cat-row"><td colspan="4">${row.cat}</td></tr>`;
+                    return `
+                      <tr>
+                        <td>
+                          <strong style="display:block;font-size:13px;color:var(--ink-1);">${row.name}</strong>
+                          <span style="font-size:11.5px;color:var(--ink-3);">${row.desc}</span>
+                        </td>
+                        <td class="cell-c">${cellBadge(row.s)}</td>
+                        <td class="cell-c">${cellBadge(row.f)}</td>
+                        <td class="cell-c">${cellBadge(row.b)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div style="margin-top:46px;max-width:860px;margin-left:auto;margin-right:auto;">
+            <h2 style="font-size:21px;font-weight:600;text-align:center;margin-bottom:16px;">Commercial &amp; Procurement FAQ</h2>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${FAQS.map((f, i) => `
+                <div class="faq-item ${openFaq === i ? 'open' : ''}">
+                  <button type="button" class="faq-q" onclick="openFaq=${openFaq === i ? -1 : i};render();">
+                    <span>${f.q}</span>
+                    <span class="mono" style="color:var(--ink-3);">${openFaq === i ? '-' : '+'}</span>
+                  </button>
+                  <div class="faq-a">${f.a}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1766 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verluna | Safe European Outbound, Owned by You in 28 Days</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style is:inline>
+    :root {
+      --bg-page: #F5F6F7;
+      --bg-sheet: #FFFFFF;
+      --bg-strip: #ECEEF1;
+      --bg-subtle: #FAFBFD;
+      --hairline: rgba(17, 21, 28, 0.085);
+      --hairline-soft: rgba(17, 21, 28, 0.055);
+      --hairline-strong: rgba(17, 21, 28, 0.16);
+      --ink-1: #11151C;
+      --ink-2: #475160;
+      --ink-3: #6D7787;
+      --accent: #1744B8;
+      --accent-hover: #103496;
+      --accent-tint: rgba(23, 68, 184, 0.08);
+      --pass: #15803D;
+      --pass-tint: rgba(21, 128, 61, 0.09);
+      --deny: #C81E1E;
+      --deny-tint: rgba(200, 30, 30, 0.08);
+      --warn: #9A5B13;
+      --warn-tint: rgba(154, 91, 19, 0.09);
+      --shadow-stage: 0 0 0 1px rgba(17, 21, 28, 0.07), 0 28px 64px rgba(17, 21, 28, 0.13), 0 4px 12px rgba(17, 21, 28, 0.05);
+      --shadow-pop: 0 0 0 1px rgba(17, 21, 28, 0.07), 0 18px 40px rgba(17, 21, 28, 0.14), 0 2px 6px rgba(17, 21, 28, 0.05);
+      --shadow-tip: 0 0 0 1px rgba(17, 21, 28, 0.08), 0 12px 28px rgba(17, 21, 28, 0.13);
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--bg-page);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(23, 68, 184, 0.16); color: var(--ink-1); }
+    body { margin: 0; min-height: 100dvh; overflow-x: clip; background: var(--bg-page); }
+    h1, h2, h3, h4, p { margin: 0; }
+    button { font-family: inherit; font-size: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button:focus:not(:focus-visible) { outline: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* ==================== LOCKED SINGLE HEADER ==================== */
+    .site-hdr {
+      height: 66px;
+      background: rgba(245, 246, 247, 0.97);
+      border-bottom: 1px solid var(--hairline);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .hdr-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand-logo { height: 17px; width: auto; display: block; color: var(--ink-1); }
+    .nav-row { display: flex; align-items: center; gap: 28px; }
+    .nav-btn {
+      background: none; border: none; padding: 8px 0; font-size: 14px; color: var(--ink-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: color 140ms var(--ease);
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--ink-1); font-weight: 500; }
+    .pop-wrap { position: relative; }
+    .pop-menu {
+      position: absolute; top: calc(100% + 10px); left: -12px; width: 344px;
+      background: #FFFFFF; border-radius: 12px; box-shadow: var(--shadow-pop); padding: 8px;
+      display: none; z-index: 60;
+    }
+    .pop-menu.open { display: block; animation: fadeDown 160ms var(--ease); }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .pop-item {
+      width: 100%; text-align: left; background: transparent; border: none; border-radius: 8px;
+      padding: 10px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      transition: background-color 120ms var(--ease);
+    }
+    .pop-item:hover { background: var(--bg-page); }
+    .pop-t { font-size: 13.5px; font-weight: 500; color: var(--ink-1); }
+    .pop-d { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500;
+      white-space: nowrap; cursor: pointer; border: 1px solid transparent; touch-action: manipulation;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-sm { height: 36px; padding: 0 15px; font-size: 13.5px; }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-quiet { background: #FFFFFF; color: var(--ink-1); border-color: var(--hairline-strong); }
+    .btn-quiet:hover { background: var(--bg-strip); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 500; white-space: nowrap;
+    }
+    .pill-accent { background: var(--accent-tint); color: var(--accent); }
+    .pill-pass { background: var(--pass-tint); color: var(--pass); }
+    .pill-deny { background: var(--deny-tint); color: var(--deny); }
+    .pill-warn { background: var(--warn-tint); color: var(--warn); }
+    .pill-neutral { background: var(--bg-strip); color: var(--ink-2); }
+    .dot-sm { width: 6px; height: 6px; border-radius: 99px; display: inline-block; flex-shrink: 0; }
+
+    /* ==================== LOCKED SECTION 1: CUT 1 HERO ==================== */
+    .br-desktop { display: inline; }
+    .hero-wrap { padding: 54px 0 46px; text-align: center; background: var(--bg-page); }
+    .h1-display {
+      max-width: 780px; margin: 0 auto;
+      font-size: clamp(40px, 4.8vw, 58px); font-weight: 500;
+      line-height: 1.07; letter-spacing: -0.03em; color: var(--ink-1); text-wrap: balance;
+    }
+    .hero-lead {
+      max-width: 660px; margin: 18px auto 0;
+      font-size: 16.5px; line-height: 1.58; color: var(--ink-2); text-wrap: pretty;
+    }
+    .cta-row { margin-top: 28px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .cta-row .btn { min-width: 158px; }
+
+    .ws-tabs {
+      position: relative; margin: 36px auto 18px;
+      display: inline-grid; grid-template-columns: repeat(3, 1fr); align-items: center;
+      padding: 4px; background: rgba(17, 21, 28, 0.055);
+      box-shadow: inset 0 1px 2px rgba(17, 21, 28, 0.06); border-radius: 12px;
+    }
+    .ws-tab-glider {
+      position: absolute; top: 4px; left: 4px;
+      height: calc(100% - 8px); width: calc((100% - 8px) / 3);
+      background: #FFFFFF; border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(17, 21, 28, 0.08), 0 1px 2px rgba(17, 21, 28, 0.04);
+      transition: transform 280ms var(--ease); pointer-events: none; z-index: 0;
+    }
+    .ws-tab {
+      position: relative; z-index: 1; border: none; background: transparent;
+      color: var(--ink-2); font-size: 13.5px; font-weight: 500;
+      padding: 9px 20px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+      transition: color 180ms var(--ease);
+    }
+    .ws-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .ws-tab:hover, .ws-tab.active { color: var(--ink-1); }
+    .ws-tab.active svg { color: var(--accent); }
+
+    .atelier-frame {
+      position: relative; max-width: 1120px; margin: 0 auto;
+      padding: 28px 28px 0; border-radius: 22px; overflow: hidden;
+      background: #E7ECF3; box-shadow: 0 20px 56px rgba(17, 21, 28, 0.07);
+    }
+    .atelier-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.94; pointer-events: none;
+    }
+    .ws-window {
+      position: relative; z-index: 2; background: #FFFFFF;
+      border-radius: 14px 14px 0 0; box-shadow: var(--shadow-stage);
+      overflow: hidden; text-align: left;
+      min-height: 472px; display: flex; flex-direction: column;
+    }
+    .ws-stage-body { flex: 1; display: flex; flex-direction: column; animation: stageFade 170ms var(--ease); }
+    @keyframes stageFade { from { opacity: 0.35; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .ws-topbar {
+      height: 48px; padding: 0 18px;
+      background: var(--bg-subtle); border-bottom: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-shrink: 0;
+    }
+    .ws-crumb { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--ink-3); min-width: 0; }
+    .ws-crumb-icon {
+      width: 24px; height: 24px; border-radius: 6px; background: var(--bg-strip); color: var(--ink-1);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ws-crumb strong { color: var(--ink-1); font-weight: 600; }
+    .ws-crumb-sep { color: rgba(17, 21, 28, 0.25); }
+
+    .ws-mode-switch {
+      display: inline-flex; background: #E6E9EE; padding: 3px; border-radius: 999px; gap: 2px; flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(17, 21, 28, 0.06);
+    }
+    .ws-mode-btn {
+      border: none; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 500;
+      padding: 4px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .ws-mode-btn:hover { color: var(--ink-1); }
+    .ws-mode-btn.on-guard { background: #FFFFFF; color: var(--accent); box-shadow: 0 1px 2px rgba(17, 21, 28, 0.09); }
+    .ws-mode-btn.on-chaos { background: #FFFFFF; color: var(--deny); box-shadow: 0 1px 2px rgba(17, 21, 28, 0.09); }
+
+    .ws-footer {
+      min-height: 40px; padding: 8px 18px;
+      background: var(--bg-subtle); border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12px; color: var(--ink-3); flex-shrink: 0;
+    }
+    .ws-foot-segs { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .ws-foot-seg { display: inline-flex; align-items: center; gap: 6px; padding-right: 12px; border-right: 1px solid var(--hairline); }
+    .ws-foot-seg:last-child { border-right: none; padding-right: 0; }
+    .ws-foot-link {
+      display: inline-flex; align-items: center; gap: 5px; font-weight: 500; color: var(--ink-2);
+      background: none; border: none; padding: 0; cursor: pointer; transition: color 140ms var(--ease);
+    }
+    .ws-foot-link:hover { color: var(--accent); }
+
+    /* Tab 1A CRM */
+    .crm-layout { flex: 1; display: grid; grid-template-columns: 208px minmax(0, 1fr); }
+    .crm-sidebar {
+      background: var(--bg-subtle); border-right: 1px solid var(--hairline);
+      padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .crm-ws-id {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px 10px; border-bottom: 1px solid var(--hairline-soft); margin-bottom: 6px;
+      font-size: 12.5px; font-weight: 600; color: var(--ink-1);
+    }
+    .crm-sb-label { font-size: 11px; font-weight: 500; color: var(--ink-3); padding: 8px 8px 4px; }
+    .crm-nav-btn {
+      width: 100%; border: none; background: transparent; border-radius: 7px;
+      padding: 6px 8px; font-size: 12.5px; color: var(--ink-2); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+      transition: background-color 120ms var(--ease), color 120ms var(--ease);
+    }
+    .crm-nav-btn:hover { background: rgba(17, 21, 28, 0.04); color: var(--ink-1); }
+    .crm-nav-btn.active { background: rgba(17, 21, 28, 0.065); color: var(--ink-1); font-weight: 500; }
+    .crm-nav-left { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .crm-nav-cnt { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+    .crm-guard-box { padding-top: 8px; border-top: 1px solid var(--hairline-soft); display: flex; flex-direction: column; gap: 5px; }
+    .crm-guard-row { display: flex; align-items: center; justify-content: space-between; padding: 3px 8px; font-size: 11.5px; color: var(--ink-2); }
+    .crm-main { display: flex; flex-direction: column; min-width: 0; }
+    .crm-toolbar {
+      min-height: 36px; padding: 6px 14px; border-bottom: 1px solid var(--hairline);
+      background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 12px; color: var(--ink-2);
+    }
+    .crm-toolbar.chaos-bar { background: rgba(200, 30, 30, 0.055); color: var(--deny); }
+    .crm-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .crm-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px;
+      border-radius: 6px; border: 1px solid var(--hairline); background: var(--bg-subtle); font-size: 11.5px; color: var(--ink-2);
+    }
+    .crm-table-wrap { flex: 1; overflow-x: auto; }
+    .crm-table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+    .crm-table th {
+      text-align: left; padding: 8px 12px; font-size: 11.5px; font-weight: 500; color: var(--ink-3);
+      background: #FFFFFF; border-bottom: 1px solid var(--hairline); border-right: 1px solid var(--hairline-soft); white-space: nowrap;
+    }
+    .crm-table th:last-child { border-right: none; }
+    .th-inner { display: inline-flex; align-items: center; gap: 5px; }
+    .crm-table td {
+      padding: 9px 12px; border-bottom: 1px solid var(--hairline-soft); border-right: 1px solid var(--hairline-soft);
+      color: var(--ink-2); vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .crm-table td:last-child { border-right: none; }
+    .crm-row { cursor: pointer; transition: background-color 110ms var(--ease); }
+    .crm-row:hover { background: var(--bg-subtle); }
+    .crm-row.selected { background: rgba(23, 68, 184, 0.045); }
+    .crm-row.chaos-row { background: rgba(200, 30, 30, 0.025); }
+    .crm-row.chaos-row:hover { background: rgba(200, 30, 30, 0.05); }
+    .crm-row.chaos-row.selected { background: rgba(200, 30, 30, 0.07); }
+    .crm-avatar {
+      width: 24px; height: 24px; border-radius: 6px; font-size: 10.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(17, 21, 28, 0.07);
+    }
+    .crm-mkt-tag {
+      display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono);
+      font-size: 11px; color: var(--ink-2); background: var(--bg-subtle);
+      border: 1px solid var(--hairline); border-radius: 5px; padding: 2px 6px;
+    }
+    .crm-chev { color: var(--ink-3); transition: transform 160ms var(--ease); flex-shrink: 0; }
+    .crm-row.selected .crm-chev { transform: rotate(90deg); color: var(--accent); }
+    .crm-row.chaos-row.selected .crm-chev { color: var(--deny); }
+    .crm-detail-row td { padding: 0; background: #F8FAFD; border-bottom: 1px solid var(--hairline); white-space: normal; }
+    .crm-detail-row.chaos-detail td { background: #FEF6F6; }
+    .crm-trace-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 11px 16px 12px 42px; animation: stageFade 150ms var(--ease); }
+    .crm-trace-k { font-size: 10.5px; font-weight: 500; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+    .crm-trace-v { font-size: 12px; color: var(--ink-1); margin-top: 2px; line-height: 1.4; }
+    .crm-calc-row td { padding: 7px 12px; background: var(--bg-subtle); border-top: 1px solid var(--hairline); border-bottom: none; font-size: 11.5px; color: var(--ink-3); }
+
+    /* Tab 2A Inbox */
+    .inbox-split { flex: 1; display: grid; grid-template-columns: 1.02fr 0.98fr; }
+    .mail-pane { border-right: 1px solid var(--hairline); background: #FFFFFF; display: flex; flex-direction: column; }
+    .mail-tabs { height: 38px; padding: 0 16px; border-bottom: 1px solid var(--hairline); background: var(--bg-subtle); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mail-tab-list { display: flex; align-items: center; gap: 14px; height: 100%; }
+    .mail-tab { position: relative; height: 100%; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+    .mail-tab.active { color: var(--ink-1); }
+    .mail-tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); }
+    .mail-tab.spam-active { color: var(--deny); }
+    .mail-tab.spam-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--deny); }
+    .mail-alert { padding: 9px 16px; background: #FEF2F2; border-bottom: 1px solid rgba(200, 30, 30, 0.16); display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--deny); line-height: 1.4; }
+    .mail-list { flex: 1; display: flex; flex-direction: column; }
+    .mail-row { padding: 12px 16px; border-bottom: 1px solid var(--hairline-soft); display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: start; transition: background-color 120ms var(--ease); }
+    .mail-row:hover { background: var(--bg-subtle); }
+    .mail-row.spam-row { background: rgba(200, 30, 30, 0.025); }
+    .mail-row:last-child { border-bottom: none; }
+    .mail-av { width: 26px; height: 26px; border-radius: 99px; font-size: 10.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .mail-subj { font-size: 13px; font-weight: 600; color: var(--ink-1); display: flex; align-items: center; gap: 6px; }
+    .mail-meta { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mail-tag { font-family: var(--font-mono); font-size: 10px; padding: 1px 5px; border-radius: 4px; background: var(--bg-strip); color: var(--ink-2); font-weight: 500; }
+    .mail-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .mail-time { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+    .mail-note { padding: 10px 16px; border-top: 1px solid var(--hairline-soft); background: var(--bg-subtle); font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+    .mail-note.chaos { color: var(--deny); background: #FEF6F6; }
+    .warm-pane { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; background: #FFFFFF; }
+    .warm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .warm-chart-box { position: relative; }
+    .chart-tip { position: absolute; top: 8px; left: 0; pointer-events: none; z-index: 12; background: rgba(255, 255, 255, 0.97); border-radius: 9px; box-shadow: var(--shadow-tip); padding: 8px 11px; min-width: 178px; font-size: 11.5px; color: var(--ink-2); display: none; }
+    .fleet-table { border: 1px solid var(--hairline); border-radius: 9px; overflow: hidden; background: var(--bg-subtle); font-size: 11.5px; }
+    .fleet-row { display: grid; grid-template-columns: minmax(0, 1.55fr) auto auto auto; gap: 10px; align-items: center; padding: 7px 11px; border-bottom: 1px solid var(--hairline-soft); white-space: nowrap; }
+    .fleet-row:last-child { border-bottom: none; }
+    .fleet-row.dimmed { opacity: 0.45; }
+    .fleet-row.overloaded { background: #FEF2F2; color: var(--deny); }
+
+    /* Tab 3B Cost */
+    .cfo-kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--hairline); background: #FFFFFF; }
+    .cfo-kpi { padding: 13px 20px; border-right: 1px solid var(--hairline-soft); display: flex; flex-direction: column; gap: 2px; }
+    .cfo-kpi:last-child { border-right: none; }
+    .cfo-kpi-lbl { font-size: 11.5px; color: var(--ink-3); }
+    .cfo-kpi-val { font-size: 19px; font-weight: 600; color: var(--ink-1); display: inline-flex; align-items: center; gap: 6px; }
+    .cfo-kpi-sub { font-size: 11.5px; color: var(--ink-2); }
+    .cfo-chart-wrap { flex: 1; position: relative; padding: 14px 22px 12px; display: flex; flex-direction: column; justify-content: center; }
+    .cfo-tip { position: absolute; top: 16px; left: 0; pointer-events: none; z-index: 14; background: rgba(255, 255, 255, 0.97); border-radius: 10px; box-shadow: var(--shadow-tip); padding: 10px 12px; min-width: 218px; display: none; }
+    .cfo-tip-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 12px; margin-top: 5px; }
+    .cfo-swatch { width: 12px; height: 2px; display: inline-block; vertical-align: middle; margin-right: 6px; }
+
+    /* Stack Logo Bar */
+    .stack-band { background: #FFFFFF; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .stack-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 20px 0; }
+    .stack-logos { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; color: var(--ink-1); }
+    .stack-item { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; opacity: 0.72; }
+
+    /* ==================== LOCKED SECTION 2: FULL-VIEWPORT MARBLE EUROPE STAGE (2F) ==================== */
+    .s2-band.dark-museum {
+      padding: 46px 0 52px; background: #0F131C; color: #F8FAFC;
+      border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .s2-top-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+    .h2-display { font-size: clamp(26px, 2.7vw, 34px); font-weight: 500; line-height: 1.12; letter-spacing: -0.026em; color: #FFFFFF; }
+    .s2-lead { font-size: 14.5px; line-height: 1.48; color: #94A3B8; margin-top: 6px; }
+
+    .s2-explicit-switch {
+      display: inline-flex; padding: 4px; border-radius: 12px; gap: 4px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); flex-shrink: 0;
+    }
+    .s2-sw-btn {
+      border: 1px solid transparent; background: transparent; color: #CBD5E1;
+      font-size: 13px; font-weight: 500; padding: 9px 16px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+    .s2-sw-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.05); }
+    .s2-sw-btn.is-chaos { background: rgba(220, 38, 38, 0.22); border-color: rgba(248, 113, 113, 0.55); color: #FEE2E2; box-shadow: 0 0 20px rgba(220, 38, 38, 0.26); }
+    .s2-sw-btn.is-guard { background: #1744B8; border-color: #60A5FA; color: #FFFFFF; box-shadow: 0 0 22px rgba(23, 68, 184, 0.45); }
+
+    @keyframes pingCalm { 0% { transform: scale(0.8); opacity: 0.55; } 85%, 100% { transform: scale(1.9); opacity: 0; } }
+    @keyframes pingUrgent { 0% { transform: scale(0.75); opacity: 0.9; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
+    @keyframes chaosStream { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+    @keyframes calmStream { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+
+    .museum-stage {
+      position: relative; border-radius: 18px; overflow: hidden; height: 492px; width: 100%;
+      background: #0B0E15; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 28px 70px rgba(0, 0, 0, 0.55);
+      transition: box-shadow 320ms var(--ease);
+    }
+    .museum-stage.chaos-lens { box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.4), 0 28px 70px rgba(127, 29, 29, 0.35); }
+    .museum-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; display: block; transition: filter 420ms var(--ease); }
+    .museum-stage.chaos-lens .museum-img { filter: saturate(0.38) contrast(1.12) brightness(0.84) hue-rotate(-14deg); }
+    .museum-wash { position: absolute; inset: 0; pointer-events: none; z-index: 2; transition: opacity 400ms var(--ease); }
+    .museum-wash.calm-wash { background: radial-gradient(circle at 38% 58%, rgba(23, 68, 184, 0.14), transparent 52%); }
+    .museum-wash.chaos-wash { background: radial-gradient(circle at 52% 62%, rgba(220, 38, 38, 0.28), rgba(127, 29, 29, 0.12) 48%, rgba(15, 19, 28, 0.25) 100%); }
+    .museum-vectors { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    .vec-chaos { stroke-dasharray: 8 12; animation: chaosStream 0.85s linear infinite; }
+    .vec-calm { stroke-dasharray: 6 18; animation: calmStream 3.4s linear infinite; }
+    .vec-warm { stroke-dasharray: 5 15; animation: calmStream 3.6s linear infinite; }
+
+    .map-pin { position: absolute; z-index: 4; width: 0; height: 0; border: none; background: transparent; padding: 0; cursor: pointer; }
+    .pin-core { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); width: 11px; height: 11px; border-radius: 99px; box-shadow: 0 0 0 3px rgba(15, 19, 28, 0.82); transition: transform 180ms var(--ease), background-color 220ms var(--ease); }
+    .pin-core::after { content: ""; position: absolute; inset: -6px; border-radius: 99px; border: 1.5px solid currentColor; opacity: 0.6; animation: pingCalm 3.1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .museum-stage.chaos-lens .pin-core::after { border-width: 2px; animation: pingUrgent 1.05s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .map-pin:hover .pin-core, .map-pin.active .pin-core { transform: translate(-50%, -50%) scale(1.28); }
+    .pin-lbl {
+      position: absolute; top: 0; left: 12px; transform: translateY(-50%);
+      background: rgba(15, 19, 28, 0.94);
+      color: #F8FAFC; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18);
+      white-space: nowrap; transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .map-pin.lbl-left .pin-lbl { left: auto; right: 12px; }
+    .map-pin.lbl-top .pin-lbl { left: 0; top: auto; bottom: 12px; transform: translateX(-50%); }
+    .map-pin.active .pin-lbl { border-color: #60A5FA; background: rgba(23, 68, 184, 0.94); }
+    .museum-stage.chaos-lens .map-pin.active .pin-lbl { border-color: #FCA5A5; background: rgba(200, 30, 30, 0.95); }
+
+    .museum-status-pill {
+      position: absolute; left: 18px; top: 18px; z-index: 5;
+      background: rgba(15, 19, 28, 0.94);
+      border-radius: 999px; padding: 6px 13px; font-size: 11.5px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .museum-status-pill.chaos-pill { border-color: rgba(248, 113, 113, 0.5); color: #FCA5A5; background: rgba(69, 10, 10, 0.82); }
+    .museum-legend { position: absolute; right: 18px; top: 18px; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; }
+    .m-leg-chip { background: rgba(15, 19, 28, 0.93); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 5px 11px; font-size: 11px; color: #E2E8F0; display: inline-flex; align-items: center; gap: 6px; }
+
+    .source-hub {
+      position: absolute; left: 20px; top: 50%; transform: translateY(-50%); z-index: 5; width: 214px;
+      background: rgba(15, 19, 28, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 13px; padding: 13px 14px; color: #F8FAFC;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42); transition: border-color 240ms var(--ease);
+    }
+    .museum-stage.chaos-lens .source-hub { border-color: rgba(248, 113, 113, 0.5); background: rgba(34, 12, 16, 0.92); }
+    .hub-port { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 8px; margin-top: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 11px; font-weight: 500; color: #E2E8F0; }
+    .hub-port.blue-port { border-color: rgba(96, 165, 250, 0.35); background: rgba(23, 68, 184, 0.22); color: #DBEAFE; }
+    .hub-port.chaos-port { border-color: rgba(248, 113, 113, 0.45); background: rgba(220, 38, 38, 0.22); color: #FEE2E2; }
+    .port-socket { width: 9px; height: 9px; border-radius: 99px; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(15, 19, 28, 0.9); }
+
+    .museum-hud {
+      position: absolute; right: 18px; bottom: 18px; z-index: 5; width: 344px; max-width: calc(100% - 36px);
+      background: rgba(15, 19, 28, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 13px; padding: 14px 16px;
+      color: #F8FAFC; animation: stageFade 160ms var(--ease);
+    }
+    .museum-stage.chaos-lens .museum-hud { border-color: rgba(248, 113, 113, 0.35); }
+    .museum-hud-meta { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11.5px; }
+
+    .motion-strip { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .motion-card { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 13px 16px; display: flex; flex-direction: column; gap: 7px; }
+    .motion-card.blue-motion { background: linear-gradient(180deg, rgba(23, 68, 184, 0.18) 0%, rgba(255, 255, 255, 0.03) 100%); border-color: rgba(96, 165, 250, 0.3); }
+    .motion-steps { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .motion-step-pill { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 5px; padding: 2px 7px; font-size: 11px; color: #CBD5E1; }
+
+    /* ==================== LOCKED SECTION 3: 5 CROSSFADING FLOW LOOPS (3A) ==================== */
+    .s3-band { padding: 56px 0 68px; background: var(--bg-page); }
+    .s3-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+      color: var(--accent); background: var(--accent-tint); padding: 5px 11px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .s3-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 22px; }
+    .h2-light { font-size: clamp(28px, 3vw, 38px); font-weight: 500; line-height: 1.1; letter-spacing: -0.026em; color: var(--ink-1); text-wrap: balance; }
+    .s3-lead { max-width: 640px; font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: 7px; }
+
+    .rail-stage { position: relative; border-radius: 20px; overflow: hidden; height: 448px; background: #EAECEF; box-shadow: var(--shadow-stage); }
+    .rail-vid {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 42%; display: block;
+      opacity: 0; pointer-events: none; transition: opacity 280ms var(--ease);
+    }
+    .rail-vid.active { opacity: 1; z-index: 1; }
+
+    .rail-hud {
+      position: absolute; left: 20px; top: 18px; z-index: 4; width: 392px; max-width: calc(100% - 40px);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 14px; padding: 14px 16px;
+      box-shadow: 0 0 0 1px rgba(17, 21, 28, 0.08), 0 16px 36px rgba(17, 21, 28, 0.12);
+    }
+    .hud-steppers { display: inline-flex; align-items: center; gap: 4px; }
+    .hud-step-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--hairline-strong);
+      background: #FFFFFF; color: var(--ink-2); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: border-color 130ms var(--ease), color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+    .hud-step-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+    .hud-out-pill { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--hairline-soft); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink-2); }
+
+    .rail-dock {
+      position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 5;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 14px; padding: 12px 18px 11px;
+      box-shadow: 0 0 0 1px rgba(17, 21, 28, 0.08), 0 14px 32px rgba(17, 21, 28, 0.12);
+    }
+    .rail-track-wrap { position: relative; height: 4px; background: rgba(17, 21, 28, 0.09); border-radius: 99px; margin: 0 9% 11px; }
+    .rail-track-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #475160 0%, #1744B8 100%); transition: width 300ms var(--ease), background 280ms var(--ease); }
+    .rail-track-fill.complete { background: linear-gradient(90deg, #1744B8 0%, #15803D 100%); }
+    .rail-nodes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .rail-node-btn { border: none; background: transparent; padding: 4px 6px; border-radius: 8px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: background-color 140ms var(--ease); }
+    .rail-node-btn:hover { background: rgba(17, 21, 28, 0.045); }
+    .rail-node-btn.active { background: var(--accent-tint); }
+    .rail-node-btn.active.is-complete { background: var(--pass-tint); }
+    .rail-node-lbl { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .rail-node-btn.active .rail-node-lbl { color: var(--accent); }
+    .rail-node-btn.active.is-complete .rail-node-lbl { color: var(--pass); }
+    .rail-node-day { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
+
+    .rail-checks-shell { margin-top: 14px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 0 0 1px rgba(17, 21, 28, 0.07), 0 12px 30px rgba(17, 21, 28, 0.06); overflow: hidden; }
+    .rail-checks-head { padding: 11px 18px; background: var(--bg-subtle); border-bottom: 1px solid var(--hairline); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); }
+    .rail-checks-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .rail-chk-btn { border: none; background: transparent; border-right: 1px solid var(--hairline-soft); padding: 13px 14px; text-align: left; cursor: pointer; transition: background-color 130ms var(--ease); }
+    .rail-chk-btn:last-child { border-right: none; }
+    .rail-chk-btn:hover, .rail-chk-btn.active { background: var(--bg-subtle); }
+    .rail-chk-btn.active { box-shadow: inset 0 2px 0 var(--accent); }
+    .rail-chk-detail { padding: 10px 18px; border-top: 1px solid var(--hairline-soft); background: #F8FAFD; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-1); }
+
+
+    /* ==================== LOCKED SECTION 4: 3-TIER SWISS LADDER (4A REFINED) ==================== */
+    .s4-band { padding: 68px 0 84px; background: var(--bg-page); border-top: 1px solid var(--hairline); }
+    .s4-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+    .s4-sub { max-width: 620px; font-size: 15px; line-height: 1.54; color: var(--ink-2); margin-top: 8px; }
+
+    .tier-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .tier-card {
+      position: relative; background: #FFFFFF; border-radius: 16px; padding: 24px 22px 22px;
+      box-shadow: 0 0 0 1px rgba(17, 21, 28, 0.08), 0 10px 26px rgba(17, 21, 28, 0.045);
+      display: grid; grid-template-rows: 152px 1fr auto; gap: 0;
+      overflow: hidden;
+    }
+    .tier-card.featured {
+      box-shadow: 0 0 0 1.5px rgba(23, 68, 184, 0.34), 0 22px 48px rgba(17, 21, 28, 0.09);
+    }
+    .tier-card.featured::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent);
+    }
+    .tier-card.anchor-dark {
+      background: #111621; color: #F8FAFC;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 22px 52px rgba(17, 21, 28, 0.22);
+    }
+
+    /* Locked Top Header Block (Identical 152px Height Across All 3 Cards -> Exact Horizontal Symmetry) */
+    .tier-head-block {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--hairline-soft);
+    }
+    .tier-card.anchor-dark .tier-head-block { border-bottom-color: rgba(255, 255, 255, 0.1); }
+    .tier-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tier-meta {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.03em;
+      color: var(--ink-3); text-transform: uppercase; white-space: nowrap;
+    }
+    .tier-card.featured .tier-meta { color: var(--accent); }
+    .tier-card.anchor-dark .tier-meta { color: #93C5FD; }
+    .tier-badge-sm {
+      font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .tier-name { font-size: 21px; font-weight: 600; color: var(--ink-1); letter-spacing: -0.02em; margin-top: 6px; }
+    .tier-card.anchor-dark .tier-name { color: #FFFFFF; }
+    .tier-price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+    .tier-price { font-family: var(--font-mono); font-size: 31px; font-weight: 600; color: var(--ink-1); letter-spacing: -0.025em; line-height: 1; }
+    .tier-card.anchor-dark .tier-price { color: #FFFFFF; }
+    .tier-price-note { font-size: 12px; color: var(--ink-3); }
+    .tier-card.anchor-dark .tier-price-note { color: #94A3B8; }
+    .tier-std-line { font-size: 12px; color: var(--ink-2); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tier-card.anchor-dark .tier-std-line { color: #94A3B8; }
+
+    /* Middle Scope Block (Identical Top Alignment & Consistent Prussian Blue Checkmarks) */
+    .tier-body-block { padding: 15px 0 18px; display: flex; flex-direction: column; }
+    .tier-plus { font-size: 11.5px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+    .tier-card.featured .tier-plus { color: var(--accent); }
+    .tier-card.anchor-dark .tier-plus { color: #93C5FD; }
+    .tier-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 12.8px; color: var(--ink-2); line-height: 1.44; }
+    .tier-card.anchor-dark .tier-list { color: #CBD5E1; }
+    .tier-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .tier-list li svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+    .tier-card.anchor-dark .tier-list li svg { color: #60A5FA; }
+    .tier-list strong { color: var(--ink-1); font-weight: 600; }
+    .tier-card.anchor-dark .tier-list strong { color: #FFFFFF; }
+
+    /* Symmetric Bottom Proof Strip + CTA Block */
+    .tier-foot-block { display: flex; flex-direction: column; gap: 12px; }
+    .tier-proof-strip {
+      min-height: 92px; background: var(--bg-subtle); border: 1px solid var(--hairline);
+      border-radius: 10px; padding: 10px 12px; font-size: 11.5px; line-height: 1.46; color: var(--ink-2);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .tier-proof-strip strong { color: var(--ink-1); font-weight: 600; }
+    .tier-card.anchor-dark .tier-proof-strip {
+      background: rgba(255, 255, 255, 0.045); border-color: rgba(255, 255, 255, 0.11); color: #CBD5E1;
+    }
+    .tier-card.anchor-dark .tier-proof-strip strong { color: #FFFFFF; }
+
+    /* Subordinate Secondary Section */
+    .sub-sec-lbl {
+      margin-top: 24px; margin-bottom: 10px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-3);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .care-bar {
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 13px;
+      padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .mod-strip {
+      margin-top: 10px; background: var(--bg-subtle); border: 1px solid var(--hairline); border-radius: 12px;
+      display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden;
+    }
+    .mod-cell {
+      padding: 13px 16px; border-right: 1px solid var(--hairline-soft);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .mod-cell:last-child { border-right: none; }
+    .procure-foot {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-size: 12px; color: var(--ink-3);
+    }
+
+
+
+    /* ==================== LOCKED SECTION 5: COMPACT EXECUTIVE COMMAND SPLIT & § 5 DDG FOOTER (5C) ==================== */
+    .dark-close-band {
+      background: #0F131C; color: #F8FAFC; padding: 68px 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .dark-close-band .brand-logo { color: #FFFFFF; }
+    .close-split {
+      display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 36px; align-items: stretch;
+      padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .close-left {
+      display: flex; flex-direction: column; justify-content: center; gap: 26px;
+    }
+    .close-assure-bar {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px; padding: 14px 16px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .close-assure-item { display: flex; flex-direction: column; gap: 2px; }
+    .close-assure-item + .close-assure-item { border-left: 1px solid rgba(255, 255, 255, 0.08); padding-left: 12px; }
+    .lab-action-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 30px; padding: 0 11px; border-radius: 7px;
+      font-size: 12px; font-weight: 500; white-space: nowrap; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.13); color: #E2E8F0;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .dark-lab-row:hover .lab-action-btn { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
+    .dark-lab-row.is-demo .lab-action-btn { background: #1744B8; border-color: #3B6EF5; color: #FFFFFF; }
+    .dark-lab-row.is-demo:hover .lab-action-btn { background: #103496; }
+    .lab-action-btn svg { transition: transform 150ms var(--ease); }
+    .dark-lab-row:hover .lab-action-btn svg { transform: translateX(2px); }
+
+    /* Right-Hand Verluna Lab 2-Shelf Card */
+    .dark-lab-card {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .dark-lab-head {
+      padding: 11px 16px; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: #94A3B8;
+    }
+    .dark-lab-shelf {
+      padding: 7px 16px 5px; font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #64748B;
+      background: rgba(255, 255, 255, 0.015); border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .dark-lab-row {
+      width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 13px 16px; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      transition: background-color 140ms var(--ease);
+    }
+    .dark-lab-row:last-child { border-bottom: none; }
+    .dark-lab-row:hover { background: rgba(255, 255, 255, 0.055); }
+    .dark-lab-row.is-demo { background: linear-gradient(90deg, rgba(23, 68, 184, 0.18) 0%, rgba(23, 68, 184, 0.03) 100%); }
+    .dark-lab-row.is-demo:hover { background: linear-gradient(90deg, rgba(23, 68, 184, 0.25) 0%, rgba(23, 68, 184, 0.07) 100%); }
+    .dark-lab-icon {
+      width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.07); color: #CBD5E1;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .dark-lab-row.is-demo .dark-lab-icon { background: rgba(96, 165, 250, 0.2); color: #93C5FD; }
+    .dark-lab-go {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500;
+      color: #CBD5E1; white-space: nowrap; flex-shrink: 0;
+    }
+    .dark-lab-go svg { transition: transform 150ms var(--ease); }
+    .dark-lab-row:hover .dark-lab-go svg { transform: translateX(3px); }
+
+    .ft-grid { padding-top: 38px; display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: 28px; }
+    .ft-col-h { font-size: 12px; font-weight: 600; color: #FFFFFF; margin-bottom: 12px; }
+    .ft-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #94A3B8; }
+    .ft-links a:hover { color: #FFFFFF; }
+    .ft-bottom {
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12px; color: #64748B;
+    }
+
+    /* GPU / Scroll Compositing Hygiene */
+    .atelier-frame, .museum-stage, .rail-stage, .tier-card { contain: layout paint style; }
+    .s2-band.off-screen .vec-calm,
+    .s2-band.off-screen .vec-warm,
+    .s2-band.off-screen .vec-chaos,
+    .s2-band.off-screen .pin-core::after { animation-play-state: paused !important; }
+
+    @media (max-width: 960px) {
+      .ws-window { min-height: 0; }
+      .crm-layout, .inbox-split, .cfo-kpi-strip, .crm-trace-grid, .motion-strip, .rail-checks-grid { grid-template-columns: 1fr; }
+      .crm-sidebar, .mail-pane, .rail-chk-btn { border-right: none; border-bottom: 1px solid var(--hairline); }
+      .cfo-kpi { border-right: none; border-bottom: 1px solid var(--hairline-soft); }
+      .cfo-kpi:last-child { border-bottom: none; }
+      .atelier-frame { padding: 16px 12px 0; border-radius: 16px; }
+      .nav-row { display: none; }
+      .crm-trace-grid { padding: 11px 14px; }
+      .museum-stage { height: auto; min-height: 500px; }
+      .museum-hud { position: relative; right: auto; bottom: auto; width: 100%; max-width: 100%; border-radius: 0; border-left: none; border-right: none; border-bottom: none; margin-top: 290px; }
+      .museum-status-pill { position: static; margin: 12px 12px 0; }
+      .source-hub { display: none; }
+      .rail-stage { height: 480px; }
+      .rail-nodes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+      .rail-node-lbl { font-size: 10.5px; }
+      .rail-node-day { display: none; }
+      .tier-grid-3, .mod-strip, .close-split, .close-assure-bar, .ft-grid { grid-template-columns: 1fr; }
+      .close-assure-item + .close-assure-item { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; }
+      .tier-card { grid-template-rows: auto 1fr auto; }
+      .tier-proof-strip { min-height: 0; }
+      .mod-cell { border-right: none; border-bottom: 1px solid var(--hairline); }
+      .mod-cell:last-child { border-bottom: none; }
+    }
+    @media (max-width: 720px) {
+      .br-desktop { display: none; }
+      .ws-tabs { width: 100%; max-width: 100%; display: grid; }
+      .ws-tab { padding: 8px 6px; font-size: 11.5px; gap: 4px; }
+      .ws-tab svg { display: none; }
+      .ws-topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .hdr-secondary-cta { display: none; }
+    }
+  
+    /* ==================== HYBRID MEGA-POPOVER + DARK LABS PILL HEADER ==================== */
+    .pop-wrap { position: relative; }
+    .mega-pop {
+      position: absolute; top: calc(100% + 10px);
+      background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(15, 19, 28, 0.14);
+      padding: 10px; display: none; gap: 10px; z-index: 80; text-align: left;
+    }
+    .mega-pop.open { display: grid; }
+    .mega-sys { left: -16px; width: 560px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    .mega-labs { right: 0; width: 640px; grid-template-columns: 238px minmax(0, 1fr); }
+    .mega-dark {
+      background: linear-gradient(155deg, #0B0F17 0%, #141E33 100%);
+      border-radius: 10px; padding: 16px; color: #FFFFFF;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      text-decoration: none; border: 1px solid #23304A; transition: border-color .14s ease;
+    }
+    .mega-dark:hover { border-color: #3B82F6; }
+    .labs-chip-pop {
+      display: inline-flex; align-items: center; gap: 5px; width: fit-content;
+      padding: 3px 8px; border-radius: 6px; background: #15213B; border: 1px solid #263D6E;
+      font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .09em; color: #93C5FD;
+    }
+    .mega-list { display: flex; flex-direction: column; gap: 4px; padding: 2px; }
+    .mega-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 9px 10px; border-radius: 9px; text-decoration: none; color: var(--ink-1);
+      transition: background .13s ease;
+    }
+    .mega-row:hover { background: #F5F7FA; }
+    .mega-ico {
+      width: 28px; height: 28px; border-radius: 7px; background: var(--bg-tint);
+      border: 1px solid var(--hairline); display: inline-flex; align-items: center; justify-content: center;
+      color: var(--accent); flex-shrink: 0; margin-top: 1px;
+    }
+    .sys-aside {
+      background: var(--bg-tint); border: 1px solid var(--hairline); border-radius: 10px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .dark-labs-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 12px; border-radius: 8px; cursor: pointer;
+      background: #0B0F17; color: #FFFFFF; border: 1px solid #263147;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .06em;
+      transition: all .14s ease; white-space: nowrap;
+    }
+    .dark-labs-pill:hover, .dark-labs-pill.open { border-color: #60A5FA; background: #141C2D; }
+    @media (max-width: 900px) {
+      .mega-labs { width: 320px; grid-template-columns: 1fr; right: -40px; }
+      .mega-sys { width: 320px; grid-template-columns: 1fr; left: -20px; }
+    }
+
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Verluna",
+        "url": "https://verluna.de",
+        "description": "Fixed-fee European B2B GTM infrastructure built directly inside your HubSpot, Attio, or Salesforce in 28 days. Engineered in Berlin, Germany around German UWG section 7 and EU GDPR.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE" },
+        "founder": { "@type": "Person", "name": "Tolga Oral" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does Verluna EU Signal Engine cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "EU Signal Engine is a fixed-fee 28-day build priced at EUR 3,800 Netto for the Q1 Founding Cohort (or EUR 5,500 Netto Standard NDA), paid 50% upfront and 50% Net-7 on handover. Ongoing client-owned infrastructure costs approximately EUR 250 to 450 per month." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Verluna run cold email blasts in Germany, Austria, or Switzerland?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Verluna enforces a fail-closed 2-Tier European Legal Matrix. Strict Tier-1 opt-in countries (DE, AT, CH, NL, DK, NO) are routed to warm, inbound, and opt-in workflows under German UWG section 7, while Tier-2 markets (UK, SE, FI, IE, FR, US) support verified direct B2B outreach." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+    <!-- Locked Hybrid Header: Swiss-Light Main Nav + Dark LABS Pill with 2-Col Mega-Popover -->
+  <header class="site-hdr">
+    <div class="container hdr-inner">
+      <div style="display:flex;align-items:center;gap:34px;">
+        <a href="/" aria-label="Verluna home">
+          <svg class="brand-logo" viewBox="52 241 738 113" fill="currentColor" aria-hidden="true">
+            <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+            <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+            <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+            <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+            <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+            <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+            <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+          </svg>
+        </a>
+        <nav class="nav-row" aria-label="Primary">
+          <div class="pop-wrap">
+            <button type="button" class="nav-btn" aria-expanded="false" onclick="toggleMega('pop-systems', this)">
+              Solutions
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="mega-pop mega-sys" id="pop-systems">
+              <div class="mega-list">
+                <div class="mono" style="font-size:10px;text-transform:uppercase;color:var(--ink-3);padding:4px 10px 2px;">3-Tier Additive Service Ladder</div>
+                <a class="mega-row" href="/tools/scope-builder#tier=signal_engine">
+                  <div><div style="font-size:13px;font-weight:600;">EU Signal Engine</div><div style="font-size:11.5px;color:var(--ink-3);">28-day entry build · EU legal gating &amp; CRM sync</div></div>
+                  <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--accent);white-space:nowrap;">EUR 3.8k</span>
+                </a>
+                <a class="mega-row" href="/tools/scope-builder#tier=full_gtm">
+                  <div><div style="font-size:13px;font-weight:600;">Full GTM System</div><div style="font-size:11.5px;color:var(--ink-3);">42-day multi-signal RevOps &amp; SLA attribution</div></div>
+                  <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--ink-1);white-space:nowrap;">EUR 11.5k</span>
+                </a>
+                <a class="mega-row" href="/tools/scope-builder#tier=bespoke_cockpit">
+                  <div><div style="font-size:13px;font-weight:600;">Bespoke GTM Cockpit</div><div style="font-size:11.5px;color:var(--ink-3);">56-day custom operator UI · 100% clean-room IP</div></div>
+                  <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--ink-1);white-space:nowrap;">EUR 14.5k+</span>
+                </a>
+              </div>
+              <div class="sys-aside">
+                <div>
+                  <span class="pill pill-pass" style="margin-bottom:8px;">Post-Handover Care</span>
+                  <strong style="display:block;font-size:13.5px;color:var(--ink-1);">Reliability Pass</strong>
+                  <p style="font-size:11.5px;color:var(--ink-2);margin-top:4px;line-height:1.45;">Optional ongoing monitoring &amp; workflow evolution pitched at Day 30 (EUR 1,200/mo, zero upfront lock-in).</p>
+                </div>
+                <a href="/tools/scope-builder#addon=care" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">Configure Fixed Scope &rarr;</a>
+              </div>
+            </div>
+          </div>
+          <a href="/playbooks" class="nav-btn" style="text-decoration:none;">EU Playbooks</a>
+          <a href="/results" class="nav-btn" style="text-decoration:none;">Results</a>
+          <a href="/pricing" class="nav-btn" style="text-decoration:none;">Pricing</a>
+        </nav>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="pop-wrap">
+          <button type="button" class="dark-labs-pill" aria-expanded="false" onclick="toggleMega('pop-labs', this)">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#60A5FA" stroke-width="1.6" aria-hidden="true"><path d="M6 2.5h4M7 2.5v3.8L3.6 12.2a1 1 0 0 0 .87 1.5h7.06a1 1 0 0 0 .87-1.5L9 6.3V2.5"/><path d="M5.3 10.5h5.4"/></svg>
+            LABS
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="mega-pop mega-labs" id="pop-labs">
+            <a class="mega-dark" href="/survive-eu">
+              <div>
+                <span class="labs-chip-pop">VERLUNA LABS</span>
+                <strong style="display:block;font-size:15px;margin-top:12px;line-height:1.25;">Can Your Outbound Survive Europe?</strong>
+                <p style="font-size:12px;color:#94A3B8;margin-top:6px;line-height:1.45;">60-second executive strategy simulation with EU benchmark score card.</p>
+              </div>
+              <span style="font-size:12px;font-weight:600;color:#60A5FA;">Play Interactive Demo &rarr;</span>
+            </a>
+            <div class="mega-list">
+              <div class="mono" style="font-size:10px;text-transform:uppercase;color:var(--ink-3);padding:4px 10px 2px;">Free Executive Diagnostics</div>
+              <a class="mega-row" href="/tools/preflight">
+                <div style="display:flex;gap:9px;">
+                  <span class="mega-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2l5 2v4c0 3-2.1 5-5 6.2C5.1 13 3 11 3 8V4l5-2z"/></svg></span>
+                  <div><div style="font-size:13px;font-weight:600;">Company Inbox Health Check</div><div style="font-size:11.5px;color:var(--ink-3);">Live DNS check, real email audit &amp; launch plan</div></div>
+                </div>
+                <span class="pill pill-pass">Free</span>
+              </a>
+              <a class="mega-row" href="/tools/tco">
+                <div style="display:flex;gap:9px;">
+                  <span class="mega-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 12.5L6 8.5l3 2.5 4.5-6"/></svg></span>
+                  <div><div style="font-size:13px;font-weight:600;">12-Month CFO Cost Model</div><div style="font-size:11.5px;color:var(--ink-3);">38-tool stack audit vs. hire or agency</div></div>
+                </div>
+                <span class="pill pill-neutral">CFO</span>
+              </a>
+              <a class="mega-row" href="/tools/scope-builder">
+                <div style="display:flex;gap:9px;">
+                  <span class="mega-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5 7h6M5 10h4"/></svg></span>
+                  <div><div style="font-size:13px;font-weight:600;">EU Signal Engine Scope Builder</div><div style="font-size:11.5px;color:var(--ink-3);">Fixed-fee quote &amp; bespoke delivery Gantt</div></div>
+                </div>
+                <span class="pill pill-accent">Quote</span>
+              </a>
+              <a class="mega-row" href="/playbooks#eu-map" style="border-top:1px solid var(--hairline-soft);margin-top:2px;padding-top:9px;">
+                <div style="display:flex;gap:9px;">
+                  <span class="mega-ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.8 1.8 1.8 9.2 0 11"/></svg></span>
+                  <div><div style="font-size:13px;font-weight:600;">EU Country Outreach Rule Map</div><div style="font-size:11.5px;color:var(--ink-3);">Interactive UWG §7 &amp; GDPR B2B country matrix</div></div>
+                </div>
+                <span class="pill pill-pass">New</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Locked Section 1 Hero -->
+  <section class="hero-wrap">
+    <div class="container">
+      <h1 class="h1-display">Safe European outbound,<br class="br-desktop" /> owned by you in 28 days</h1>
+      <p class="hero-lead">Skip the EUR 6,000/month retainer and the EUR 140,000 hire.<br class="br-desktop" /> Fixed-fee outbound built directly inside your HubSpot or Attio.</p>
+      <div class="cta-row">
+        <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary">Scope Your EU Signal Engine</a>
+        <a href="/survive-eu" class="btn btn-quiet">Play Survive EU</a>
+      </div>
+
+      <div class="ws-tabs" role="tablist" aria-label="Hero showcase tabs">
+        <span id="ws-tab-glider" class="ws-tab-glider" aria-hidden="true"></span>
+        <button type="button" class="ws-tab active" role="tab" aria-selected="true" data-wstab="pipeline" onclick="setWsTab('pipeline', 0)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12M6 6.5V13"/></svg>
+          European pipeline
+        </button>
+        <button type="button" class="ws-tab" role="tab" aria-selected="false" data-wstab="domains" onclick="setWsTab('domains', 1)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4l5-2z"/></svg>
+          Inbox protection
+        </button>
+        <button type="button" class="ws-tab" role="tab" aria-selected="false" data-wstab="economics" onclick="setWsTab('economics', 2)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12V8m5 4V4m5 8V6"/></svg>
+          12-month cost
+        </button>
+      </div>
+
+      <div class="atelier-frame">
+        <img class="atelier-bg" src="/media/verluna_nb_daylight_atelier_1797168675977.jpg" width="1344" height="768" alt="" aria-hidden="true" />
+        <div class="ws-window" id="ws-window"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monochrome Ecosystem Stack Bar -->
+  <div class="stack-band">
+    <div class="container">
+      <div class="stack-bar">
+        <span style="font-size:12.5px;font-weight:500;color:var(--ink-3);">Built natively inside your stack</span>
+        <div class="stack-logos">
+          <span class="stack-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="15" cy="9" r="3"/><circle cx="7" cy="17" r="2.2"/><circle cx="17.5" cy="17.5" r="2"/><path d="M12.8 11.2L8.6 15.4M16 12v3.5M15 6V3.5"/></svg>HubSpot</span>
+          <span class="stack-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3L4 20h4.2l1.6-3.6h4.4L15.8 20H20L12 3zm-1 10.4L12 11l1 2.4h-2z"/></svg>Attio</span>
+          <span class="stack-item"><svg width="18" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="10" r="2.5"/><circle cx="12" cy="10" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><circle cx="19" cy="14.5" r="2.5"/><path d="M7.5 10h2M14.2 8.7L16.8 6.8M14.2 11.3l2.6 1.9"/></svg>n8n EU</span>
+          <span class="stack-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.2c0-.7-.1-1.3-.2-2H12v3.8h5.1c-.2 1.2-.9 2.2-2 2.9v2.4h3.2c1.9-1.7 2.7-4.2 2.7-7.1z"/><path d="M12 21c2.7 0 5-.9 6.6-2.4l-3.2-2.4c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H3v2.5C4.7 18.8 8.1 21 12 21z"/></svg>Google Workspace</span>
+          <span class="stack-item"><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1"/><rect x="11" y="1" width="8" height="8" rx="1"/><rect x="1" y="11" width="8" height="8" rx="1"/><rect x="11" y="11" width="8" height="8" rx="1"/></svg>Microsoft 365</span>
+          <span class="stack-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15a2 2 0 112-2h2v2a2 2 0 01-4 0zm5-9a2 2 0 112 2H9V6zm11 3a2 2 0 11-2 2h-2V9a2 2 0 014 0zm-5 9a2 2 0 11-2-2h2v2z"/></svg>Slack</span>
+          <span class="stack-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8.5 16V8l7 8V8"/></svg>Notion</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Locked Section 2: Full-Viewport Marble Europe Map (2F) -->
+  <section id="sec2-mount" class="s2-band dark-museum" aria-label="Two active European outbound motions"></section>
+
+  <!-- Locked Section 3: 28-Day Install with 5 Crossfading Google Flow Video Loops (3A) -->
+  <section id="sec3-mount" class="s3-band" aria-label="EU Signal Engine 28-day installation and 5 sign-off checks"></section>
+
+  <!-- Homepage Section 4 Mount (id="pricing") -->
+  <section id="pricing" class="s4-band" aria-label="Fixed-fee pricing and service tiers"></section>
+
+  <!-- Homepage Section 5 Mount -->
+  <div id="sec5-mount"></div>
+
+  <script is:inline>
+    function togglePop(btn) {
+      const m = document.getElementById('pop-tools');
+      btn.setAttribute('aria-expanded', m.classList.toggle('open'));
+    }
+    function closePops() { document.querySelectorAll('.pop-menu').forEach((m) => m.classList.remove('open')); }
+    document.addEventListener('click', (e) => { if (!e.target.closest('.pop-wrap')) closePops(); });
+
+    const ICONS = {
+      arrowRight: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg>',
+      chevRight: '<svg class="crm-chev" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>',
+      check: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5 12.5 5"/></svg>',
+      alert: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5L14 13H2L8 2.5z"/><path d="M8 6.5v3M8 11.3h.01"/></svg>',
+      table: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12M6 6.5V13"/></svg>',
+      shield: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4l5-2z"/><path d="M5.8 8.2L7.3 9.7 10.4 6.6"/></svg>',
+      chart: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 12.5h11M4 10l3-3 2.5 2 3.5-4.5"/></svg>',
+      building: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11" rx="1.5"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 13.5V11h2v2.5"/></svg>',
+      globe: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.6 1.5 2.3 3.5 2.3 5.5S9.6 12 8 13.5C6.4 12 5.7 10 5.7 8S6.4 4 8 2.5z"/></svg>',
+      pulse: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8.5h2.8l1.6-4 2.4 7 1.7-3H14"/></svg>',
+      lock: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>',
+      coin: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M9.7 6.2a2.2 2.2 0 100 3.6M5.8 7.3h3M5.8 8.7h3"/></svg>',
+      layers: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5L2.5 5.5 8 8.5l5.5-3L8 2.5zM2.5 8.5L8 11.5l5.5-3M2.5 11.2L8 14.2l5.5-3"/></svg>',
+      pause: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.5 5.8v4.4M9.5 5.8v4.4"/></svg>',
+      send: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 2.5L7 9M13.5 2.5L9.5 13.5 7 9 2.5 6.5 13.5 2.5z"/></svg>',
+      slash: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M4.2 11.8l7.6-7.6"/></svg>'
+    };
+
+    /* ==================== SECTION 1: HERO DATA & INTERACTIVITY ==================== */
+    const CRM_ACCOUNTS = [
+      { id: 'kestrel', init: 'KI', bg: '#EEF2FA', fg: '#1744B8', company: 'Kestrel Industrial GmbH', contact: 'Dr. Lukas Weber, CEO', iso: 'DE', rule: 'UWG §7', cat: 'held',
+        guard: { tone: 'pill-accent', status: 'Held (opt-in)', outcome: 'EUR 120k renewal locked', cost: 'EUR 0.00', match: 'Deal #4821: EUR 120,000 Renewal (Negotiation)', jurisdiction: 'DE (UWG §7 strict prior consent)', action: 'Cold sequence blocked; routed to Warm Intro Queue' },
+        chaos: { tone: 'pill-deny', status: 'Cold email sent', outcome: 'Renewal flipped to Closed Lost', cost: 'EUR 480.00', match: 'Fuzzy match overwrote Deal #4821 stage at 03:14', jurisdiction: 'DE (UWG §7 bypassed without consent log)', action: 'Unsolicited pitch fired; German legal warning risk' } },
+      { id: 'nordicflow', init: 'NF', bg: '#ECFDF3', fg: '#15803D', company: 'NordicFlow AB', contact: 'Astrid Lindholm, VP Growth', iso: 'SE', rule: 'B2B OK', cat: 'active',
+        guard: { tone: 'pill-pass', status: 'Draft staged', outcome: 'GDPR Art. 14 notice attached', cost: 'EUR 0.11', match: 'Net-new ICP account (48 staff, EUR 5.2M ARR)', jurisdiction: 'SE (Tier-2 B2B legitimate interest)', action: 'Verified email staged for 20-second rep approval' },
+        chaos: { tone: 'pill-deny', status: 'Hard bounce', outcome: 'Unverified address, domain hit', cost: 'EUR 1.40', match: 'Scraped stale email skipped SMTP verification', jurisdiction: 'SE (Missing GDPR Art. 14 source notice)', action: 'Hard bounce logged on primary corporate domain' } },
+      { id: 'finch', init: 'FL', bg: '#F1F5F9', fg: '#475160', company: 'Finch Logistics Ltd', contact: 'Oliver Grant, VP Sales', iso: 'UK', rule: 'PECR OK', cat: 'suppressed',
+        guard: { tone: 'pill-neutral', status: 'Suppressed', outcome: 'Former customer blocked', cost: 'EUR 0.00', match: 'Matched closed-churned account in HubSpot history', jurisdiction: 'UK (PECR corporate rule + suppression list)', action: 'Blocked before enrichment; zero credits spent' },
+        chaos: { tone: 'pill-deny', status: 'Pitched ex-client', outcome: 'Hallucinated Series C opener', cost: 'EUR 0.95', match: 'Ignored CRM lifecycle history; pitched churned buyer', jurisdiction: 'UK (Marked as spam by recipient)', action: 'AI invented funding news; brand damage reported' } },
+      { id: 'helvetia', init: 'HC', bg: '#FEF3C7', fg: '#9A5B13', company: 'Helvetia Cloud AG', contact: 'Marc Keller, CTO', iso: 'CH', rule: 'Art. 23', cat: 'held',
+        guard: { tone: 'pill-accent', status: 'Held (opt-in)', outcome: 'Queued for warm referral', cost: 'EUR 0.00', match: 'Net-new Swiss enterprise target (62 staff)', jurisdiction: 'CH (UWG Art. 3/23 strict opt-in)', action: 'Cold email paused by default; partner intro suggested' },
+        chaos: { tone: 'pill-deny', status: '3-step cold blast', outcome: 'Swiss Art. 23 legal exposure', cost: 'EUR 1.20', match: 'Enrolled into automated 3-step sequence', jurisdiction: 'CH (No opt-in or existing relationship)', action: '3 unsolicited emails sent from main domain' } },
+      { id: 'verve', init: 'VP', bg: '#EEF2FF', fg: '#3730A3', company: 'Verve Payments Ltd', contact: 'Claire Murphy, CRO', iso: 'IE', rule: 'B2B OK', cat: 'active',
+        guard: { tone: 'pill-pass', status: 'Active sequence', outcome: 'Warmed domain, 1.1% bounce', cost: 'EUR 0.11', match: 'Net-new Irish fintech target (34 staff)', jurisdiction: 'IE (Tier-2 B2B approved market)', action: 'Dispatched via hello-yourcompany.eu (25/day cap)' },
+        chaos: { tone: 'pill-warn', status: '38 duplicates', outcome: 'Retry storm filled HubSpot', cost: 'EUR 18.50', match: 'Webhook timeout spawned 38 duplicate contact records', jurisdiction: 'IE (Broken CRM attribution & rep conflict)', action: 'Two reps emailed same CRO on the same morning' } }
+    ];
+
+    const WARM_SAFE = [
+      { day: -5, label: 'Day -5', sends: 8, bounce: '0.4%', primary: '99.6%' }, { day: 0, label: 'Day 0', sends: 18, bounce: '0.6%', primary: '99.4%' },
+      { day: 5, label: 'Day 5', sends: 34, bounce: '0.8%', primary: '99.2%' }, { day: 10, label: 'Day 10', sends: 54, bounce: '0.9%', primary: '99.1%' },
+      { day: 14, label: 'Day 14', sends: 76, bounce: '1.1%', primary: '98.9%' }, { day: 19, label: 'Day 19', sends: 108, bounce: '1.0%', primary: '99.0%' },
+      { day: 24, label: 'Day 24', sends: 136, bounce: '1.1%', primary: '98.9%' }, { day: 28, label: 'Day 28', sends: 148, bounce: '1.1%', primary: '98.9%' }
+    ];
+    const WARM_CHAOS = [
+      { day: -5, label: 'Day -5', sends: 12, bounce: '1.2%', primary: '98.0%' }, { day: 0, label: 'Day 0', sends: 144, bounce: '6.8%', primary: '64.0%' },
+      { day: 4, label: 'Day 4', sends: 152, bounce: '8.9%', primary: '46.0%' }, { day: 10, label: 'Day 10', sends: 96, bounce: '8.4%', primary: '42.0%' },
+      { day: 14, label: 'Day 14', sends: 54, bounce: '7.9%', primary: '39.0%' }, { day: 19, label: 'Day 19', sends: 30, bounce: '8.1%', primary: '37.0%' },
+      { day: 24, label: 'Day 24', sends: 18, bounce: '8.4%', primary: '36.0%' }, { day: 28, label: 'Day 28', sends: 14, bounce: '8.4%', primary: '35.0%' }
+    ];
+    const FTE_BY_REG = { DACH: { label: 'DACH', salary: 135000 }, UK: { label: 'UK', salary: 120000 }, NL: { label: 'NL / Nordic', salary: 125000 } };
+
+    let activeTab = 'pipeline', guardMode = 'guard', crmFilter = 'all', selectedAccountId = null, inboxMode = 'isolated', curveRegion = 'DACH';
+
+    function setWsTab(tab, idx) {
+      activeTab = tab;
+      document.querySelectorAll('[data-wstab]').forEach((b) => { const on = b.getAttribute('data-wstab') === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      document.getElementById('ws-tab-glider').style.transform = `translateX(${idx * 100}%)`;
+  
+    renderActivePanel();
+    }
+    function setCrmFilter(f) { crmFilter = f; selectedAccountId = null; renderActivePanel(); }
+    function toggleCrmRow(id) { selectedAccountId = selectedAccountId === id ? null : id; renderActivePanel(); }
+    function setCurveRegion(r) { curveRegion = r; renderActivePanel(); }
+    function fteAtMonth(mo, salary) { const fee = salary * 0.2; return mo <= 2 ? Math.round(fee * (mo / 2)) : Math.round(fee + (salary / 12) * (mo - 2)); }
+    function buildSmoothPath(points) {
+      if (!points.length) return '';
+      let d = `M${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[Math.max(0, i - 1)], p1 = points[i], p2 = points[i + 1], p3 = points[Math.min(points.length - 1, i + 2)];
+        d += ` C${(p1.x + (p2.x - p0.x) / 6).toFixed(1)},${(p1.y + (p2.y - p0.y) / 6).toFixed(1)} ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)},${(p2.y - (p3.y - p1.y) / 6).toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function renderActivePanel() {
+      const win = document.getElementById('ws-window');
+      if (activeTab === 'pipeline') {
+        const isG = guardMode === 'guard';
+        const filtered = crmFilter === 'all' ? CRM_ACCOUNTS : CRM_ACCOUNTS.filter((a) => a.cat === crmFilter);
+        const counts = { all: CRM_ACCOUNTS.length, held: CRM_ACCOUNTS.filter((a) => a.cat === 'held').length, active: CRM_ACCOUNTS.filter((a) => a.cat === 'active').length, suppressed: CRM_ACCOUNTS.filter((a) => a.cat === 'suppressed').length };
+        win.innerHTML = `
+          <div class="ws-topbar">
+            <div class="ws-crumb"><span class="ws-crumb-icon">${ICONS.table}</span><span>Verluna</span><span class="ws-crumb-sep">/</span><strong>European Pipeline</strong></div>
+            <div class="ws-mode-switch" role="tablist" aria-label="Guardrail simulation">
+              <button type="button" class="ws-mode-btn${!isG ? ' on-chaos' : ''}" onclick="guardMode='chaos';renderActivePanel()">Without guardrails</button>
+              <button type="button" class="ws-mode-btn${isG ? ' on-guard' : ''}" onclick="guardMode='guard';renderActivePanel()">With Verluna</button>
+            </div>
+          </div>
+          <div class="ws-stage-body">
+            <div class="crm-layout">
+              <aside class="crm-sidebar" aria-label="Pipeline views">
+                <div>
+                  <div class="crm-ws-id"><span>Your CRM (HubSpot / Attio)</span><span class="dot-sm" style="background:${isG ? 'var(--pass)' : 'var(--deny)'};"></span></div>
+                  <div class="crm-sb-label">Views</div>
+                  <button type="button" class="crm-nav-btn${crmFilter === 'all' ? ' active' : ''}" onclick="setCrmFilter('all')"><span class="crm-nav-left">${ICONS.layers}<span>All accounts</span></span><span class="crm-nav-cnt">${counts.all}</span></button>
+                  <button type="button" class="crm-nav-btn${crmFilter === 'held' ? ' active' : ''}" onclick="setCrmFilter('held')"><span class="crm-nav-left">${ICONS.pause}<span>Held opt-in</span></span><span class="crm-nav-cnt">${counts.held}</span></button>
+                  <button type="button" class="crm-nav-btn${crmFilter === 'active' ? ' active' : ''}" onclick="setCrmFilter('active')"><span class="crm-nav-left">${ICONS.send}<span>Active / staged</span></span><span class="crm-nav-cnt">${counts.active}</span></button>
+                  <button type="button" class="crm-nav-btn${crmFilter === 'suppressed' ? ' active' : ''}" onclick="setCrmFilter('suppressed')"><span class="crm-nav-left">${ICONS.slash}<span>Suppressed</span></span><span class="crm-nav-cnt">${counts.suppressed}</span></button>
+                </div>
+                <div class="crm-guard-box">
+                  <div class="crm-sb-label" style="padding-top:2px;">Guardrails</div>
+                  <div class="crm-guard-row"><span>DACH / CH opt-in</span><span style="display:inline-flex;align-items:center;gap:5px;font-weight:500;color:${isG ? 'var(--pass)' : 'var(--deny)'};"><span class="dot-sm" style="background:${isG ? 'var(--pass)' : 'var(--deny)'};"></span>${isG ? 'Locked' : 'Off'}</span></div>
+                  <div class="crm-guard-row"><span>Active deals</span><span style="display:inline-flex;align-items:center;gap:5px;font-weight:500;color:${isG ? 'var(--pass)' : 'var(--deny)'};"><span class="dot-sm" style="background:${isG ? 'var(--pass)' : 'var(--deny)'};"></span>${isG ? 'Protected' : 'Open'}</span></div>
+                  <div class="crm-guard-row"><span>Duplicate gate</span><span style="display:inline-flex;align-items:center;gap:5px;font-weight:500;color:${isG ? 'var(--pass)' : 'var(--deny)'};"><span class="dot-sm" style="background:${isG ? 'var(--pass)' : 'var(--deny)'};"></span>${isG ? 'Active' : 'Off'}</span></div>
+                </div>
+              </aside>
+              <div class="crm-main">
+                <div class="crm-toolbar${!isG ? ' chaos-bar' : ''}">
+                  ${isG ? `<div class="crm-chips"><span class="crm-chip"><span class="dot-sm" style="background:var(--pass);"></span>Guardrails: 5/5 active</span><span class="crm-chip">Jurisdiction: 12 EU markets</span><span class="crm-chip">Sync: Real-time</span></div><span style="font-size:11.5px;color:var(--ink-3);">Click any account to inspect guardrail trace</span>` : `<div style="display:inline-flex;align-items:center;gap:7px;font-weight:500;">${ICONS.alert}<span>2 EU legal exposures, 1 live EUR 120k renewal overwritten, 38 duplicate records</span></div><span style="font-size:11.5px;">Click any row to inspect failure</span>`}
+                </div>
+                <div class="crm-table-wrap">
+                  <table class="crm-table">
+                    <colgroup><col style="width:30.5%;"/><col style="width:16%;"/><col style="width:16%;"/><col style="width:24%;"/><col style="width:13.5%;"/></colgroup>
+                    <thead><tr><th><span class="th-inner">${ICONS.building}<span>Account</span></span></th><th><span class="th-inner">${ICONS.globe}<span>Market &amp; rule</span></span></th><th><span class="th-inner">${ICONS.pulse}<span>Status</span></span></th><th><span class="th-inner">${ICONS.lock}<span>CRM outcome</span></span></th><th style="text-align:right;"><span class="th-inner" style="justify-content:flex-end;">${ICONS.coin}<span>Cost</span></span></th></tr></thead>
+                    <tbody>
+                      ${filtered.map((acc) => {
+                        const d = isG ? acc.guard : acc.chaos;
+                        const open = selectedAccountId === acc.id;
+                        return `<tr class="crm-row${!isG ? ' chaos-row' : ''}${open ? ' selected' : ''}" onclick="toggleCrmRow('${acc.id}')" tabindex="0" role="button" aria-expanded="${open}">
+                          <td><div style="display:flex;align-items:center;gap:9px;">${ICONS.chevRight}<span class="crm-avatar" style="background:${acc.bg};color:${acc.fg};">${acc.init}</span><div style="min-width:0;"><div style="font-weight:500;color:var(--ink-1);overflow:hidden;text-overflow:ellipsis;">${acc.company}</div><div style="font-size:11.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;">${acc.contact}</div></div></div></td>
+                          <td><span class="crm-mkt-tag"><strong style="color:var(--ink-1);">${acc.iso}</strong><span>${acc.rule}</span></span></td>
+                          <td><span class="pill ${d.tone}">${d.status}</span></td>
+                          <td style="color:${isG ? 'var(--ink-1)' : 'var(--deny)'};">${d.outcome}</td>
+                          <td class="mono" style="text-align:right;color:${isG ? 'var(--ink-2)' : 'var(--deny)'};">${d.cost}</td>
+                        </tr>${open ? `<tr class="crm-detail-row${!isG ? ' chaos-detail' : ''}"><td colspan="5"><div class="crm-trace-grid"><div><div class="crm-trace-k">CRM Match</div><div class="crm-trace-v">${d.match}</div></div><div><div class="crm-trace-k">Jurisdiction Rule</div><div class="crm-trace-v">${d.jurisdiction}</div></div><div><div class="crm-trace-k">${isG ? 'Guardrail Action' : 'Failure Impact'}</div><div class="crm-trace-v" style="color:${isG ? 'var(--accent)' : 'var(--deny)'};font-weight:500;">${d.action}</div></div></div></td></tr>` : ''}`;
+                      }).join('')}
+                      <tr class="crm-calc-row mono"><td>${filtered.length} ${filtered.length === 1 ? 'account' : 'accounts'} shown</td><td>${isG ? '100% screened' : '0% screened'}</td><td>${isG ? '0 warnings' : '2 violations'}</td><td>${isG ? 'EUR 120k deal untouched' : '1 renewal corrupted'}</td><td style="text-align:right;color:${isG ? 'var(--ink-1)' : 'var(--deny)'};font-weight:500;">${isG ? 'EUR 0.11 avg' : 'EUR 502.05'}</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ws-footer num">
+            <div class="ws-foot-segs"><span class="ws-foot-seg">${isG ? 'Zero legal warnings' : '2 EU compliance risks'}</span><span class="ws-foot-seg">500-1,500 verified buyers/mo</span><span class="ws-foot-seg">From EUR 3,800 founding install</span></div>
+            <button type="button" class="ws-foot-link" onclick="setWsTab('domains', 1)">Inspect inbox protection ${ICONS.arrowRight}</button>
+          </div>`;
+      } else if (activeTab === 'domains') {
+        const isoOn = inboxMode === 'isolated';
+        const ptsData = isoOn ? WARM_SAFE : WARM_CHAOS;
+        const mapX = (day) => 38 + ((day + 5) / 33) * 392;
+        const mapY = (sends) => 136 - (sends / 160) * 112;
+        const svgPts = ptsData.map((p) => ({ ...p, x: mapX(p.day), y: mapY(p.sends) }));
+        const linePath = buildSmoothPath(svgPts);
+        const areaPath = `${linePath} L${svgPts[svgPts.length - 1].x.toFixed(1)},136 L${svgPts[0].x.toFixed(1)},136 Z`;
+        const strokeCol = isoOn ? '#1744B8' : '#C81E1E';
+        const lastPt = svgPts[svgPts.length - 1], peakPt = svgPts[2];
+        win.innerHTML = `
+          <div class="ws-topbar">
+            <div class="ws-crumb"><span class="ws-crumb-icon" style="color:${isoOn ? 'var(--pass)' : 'var(--deny)'};">${ICONS.shield}</span><span>Verluna</span><span class="ws-crumb-sep">/</span><strong>Inbox Isolation</strong></div>
+            <div class="ws-mode-switch" role="tablist" aria-label="Domain isolation simulation">
+              <button type="button" class="ws-mode-btn${!isoOn ? ' on-chaos' : ''}" onclick="inboxMode='shared';renderActivePanel()">Send from main domain</button>
+              <button type="button" class="ws-mode-btn${isoOn ? ' on-guard' : ''}" onclick="inboxMode='isolated';renderActivePanel()">Isolated Verluna fleet</button>
+            </div>
+          </div>
+          <div class="ws-stage-body">
+            <div class="inbox-split">
+              <div class="mail-pane">
+                <div class="mail-tabs"><div class="mail-tab-list"><span class="mail-tab${isoOn ? ' active' : ''}">Primary <span class="mono" style="font-size:11px;color:var(--ink-3);">${isoOn ? '3' : '1'}</span></span><span class="mail-tab${!isoOn ? ' spam-active' : ''}">Spam <span class="mono" style="font-size:11px;">${isoOn ? '0' : '2'}</span></span></div><span class="mono" style="font-size:11px;color:var(--ink-3);">yourcompany.com</span></div>
+                ${!isoOn ? `<div class="mail-alert"><span style="flex-shrink:0;margin-top:1px;">${ICONS.alert}</span><span><strong>Why is this in Spam?</strong> Cold bounce spikes on yourcompany.com degraded sender reputation for finance and executive mail.</span></div>` : ''}
+                <div class="mail-list">
+                  <div class="mail-row${!isoOn ? ' spam-row' : ''}"><span class="mail-av" style="background:#EEF2FA;color:#1744B8;">FN</span><div style="min-width:0;"><div class="mail-subj"><span class="dot-sm" style="background:${isoOn ? 'var(--accent)' : 'var(--deny)'};"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Invoice #2026-084 (EUR 24,500)</span><span class="mail-tag">PDF</span></div><div class="mail-meta">finance@yourcompany.com to CFO at Acme GmbH, Q2 Enterprise License</div></div><div class="mail-right"><span class="mail-time">09:14</span><span class="pill ${isoOn ? 'pill-pass' : 'pill-deny'}">${isoOn ? 'Primary' : 'Gmail Spam'}</span></div></div>
+                  <div class="mail-row${!isoOn ? ' spam-row' : ''}"><span class="mail-av" style="background:#ECFDF3;color:#15803D;">CE</span><div style="min-width:0;"><div class="mail-subj"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Enterprise MSA &amp; Order Form</span><span class="mail-tag">Signed</span></div><div class="mail-meta">ceo@yourcompany.com to VP Procurement, London, Countersigned copy</div></div><div class="mail-right"><span class="mail-time">Yesterday</span><span class="pill ${isoOn ? 'pill-pass' : 'pill-deny'}">${isoOn ? 'Primary' : 'Quarantined'}</span></div></div>
+                  <div class="mail-row"><span class="mail-av" style="background:#F1F5F9;color:#475160;">AE</span><div style="min-width:0;"><div class="mail-subj"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Q3 Renewal Terms (Acme GmbH)</span></div><div class="mail-meta">ae@yourcompany.com to Head of Ops, Munich, Updated seat schedule</div></div><div class="mail-right"><span class="mail-time">Tue</span><span class="pill pill-pass">Primary</span></div></div>
+                </div>
+                <div class="mail-note${!isoOn ? ' chaos' : ''}">${isoOn ? 'Zero outbound ever leaves yourcompany.com. Billing, renewals, and executive threads stay at 99.8% Primary inbox placement.' : 'Sharing your primary corporate domain with cold outbound pushes real customer invoices and contracts directly into Spam.'}</div>
+              </div>
+              <div class="warm-pane">
+                <div class="warm-head"><div><div style="font-size:13.5px;font-weight:600;color:var(--ink-1);">28-day automated warmup ramp</div><div style="font-size:12px;color:var(--ink-3);">Hover curve to inspect daily volume, bounce rate, and placement</div></div><span class="pill ${isoOn ? 'pill-accent' : 'pill-deny'} mono">${isoOn ? '1.1% bounce' : '8.4% bounce'}</span></div>
+                <div class="warm-chart-box"><div id="warm-tip" class="chart-tip"></div>
+                  <svg id="warm-svg" viewBox="0 0 452 162" style="width:100%;height:auto;display:block;cursor:crosshair;" role="img" aria-label="Interactive 28-day sending warmup curve" onpointermove="scrubWarm(event)" onpointerleave="clearWarm()">
+                    <defs><linearGradient id="warm-grad-safe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1744B8" stop-opacity="0.14"/><stop offset="100%" stop-color="#1744B8" stop-opacity="0"/></linearGradient><linearGradient id="warm-grad-chaos" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C81E1E" stop-opacity="0.13"/><stop offset="100%" stop-color="#C81E1E" stop-opacity="0"/></linearGradient></defs>
+                    ${[0, 50, 100, 150].map((v) => { const y = mapY(v); return `<line x1="38" y1="${y.toFixed(1)}" x2="430" y2="${y.toFixed(1)}" stroke="${v === 150 ? 'rgba(17,21,28,0.2)' : 'rgba(17,21,28,0.075)'}" ${v === 150 ? 'stroke-dasharray="4 3"' : ''}/><text x="32" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="9.5">${v}</text>`; }).join('')}
+                    <text x="430" y="21" text-anchor="end" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="9.5">Safe cap: 150/day (6 inboxes)</text>
+                    <path d="${areaPath}" fill="url(#${isoOn ? 'warm-grad-safe' : 'warm-grad-chaos'})"/>
+                    <path d="${linePath}" fill="none" stroke="${strokeCol}" stroke-width="2.4" ${!isoOn ? 'stroke-dasharray="5 3"' : ''}/>
+                    ${isoOn ? `<circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="8" fill="rgba(23,68,184,0.14)"/><circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="4" fill="#1744B8" stroke="#FFFFFF" stroke-width="2"/>` : `<circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="8" fill="rgba(200,30,30,0.16)"/><circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4" fill="#C81E1E" stroke="#FFFFFF" stroke-width="2"/><rect x="${(peakPt.x + 12).toFixed(1)}" y="${(peakPt.y + 8).toFixed(1)}" width="178" height="20" rx="5" fill="#FEF2F2" stroke="rgba(200,30,30,0.28)"/><text x="${(peakPt.x + 20).toFixed(1)}" y="${(peakPt.y + 21.5).toFixed(1)}" fill="#C81E1E" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="500">Day 4: Cold spike triggers blocklist</text>`}
+                    <line id="warm-xline" x1="38" y1="24" x2="38" y2="136" stroke="${strokeCol}" stroke-width="1" stroke-dasharray="3 2" style="display:none;"/>
+                    <circle id="warm-dot" cx="38" cy="136" r="4.5" fill="${strokeCol}" stroke="#FFFFFF" stroke-width="2" style="display:none;"/>
+                    <text x="38" y="154" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="9.5">Day -5</text><text x="234" y="154" text-anchor="middle" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="9.5">Day 14</text><text x="430" y="154" text-anchor="end" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="9.5">Day 28 launch</text>
+                  </svg>
+                </div>
+                <div class="fleet-table num">
+                  ${isoOn ? `<div class="fleet-row"><span class="mono" style="font-weight:500;color:var(--ink-1);">mail-yourcompany.eu</span><span style="color:var(--ink-3);">3 inboxes</span><span class="mono" style="color:var(--accent);">72 / 75 daily</span><span style="display:inline-flex;align-items:center;gap:4px;color:var(--pass);font-weight:500;">${ICONS.check} SPF/DKIM/DMARC</span></div><div class="fleet-row"><span class="mono" style="font-weight:500;color:var(--ink-1);">hello-yourcompany.co.uk</span><span style="color:var(--ink-3);">3 inboxes</span><span class="mono" style="color:var(--accent);">68 / 75 daily</span><span style="display:inline-flex;align-items:center;gap:4px;color:var(--pass);font-weight:500;">${ICONS.check} SPF/DKIM/DMARC</span></div>` : `<div class="fleet-row overloaded"><span class="mono" style="font-weight:600;">yourcompany.com</span><span>Main domain</span><span class="mono" style="font-weight:600;">240 / 75 cap</span><span style="display:inline-flex;align-items:center;gap:4px;font-weight:600;">${ICONS.alert} Blocklist risk</span></div><div class="fleet-row dimmed"><span class="mono">Isolated fleet not provisioned</span><span>0 inboxes</span><span class="mono">0 / 150 daily</span><span>Unprotected</span></div>`}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ws-footer num"><div class="ws-foot-segs"><span class="ws-foot-seg">Warmup starts Day -5</span><span class="ws-foot-seg">Under 2% hard bounce gate</span><span class="ws-foot-seg">Owned inside your Google or M365 tenant</span></div><button type="button" class="ws-foot-link" onclick="setWsTab('economics', 2)">Compare 12-month cost ${ICONS.arrowRight}</button></div>`;
+      } else if (activeTab === 'economics') {
+        const reg = FTE_BY_REG[curveRegion];
+        const fteM12 = fteAtMonth(12, reg.salary), agM12 = 72000, verM12 = 3800 + 350 * 12, saved = fteM12 - verM12, maxY = 160000;
+        const mapX = (mo) => 52 + (mo / 12) * 636, mapY = (val) => 194 - (val / maxY) * 162;
+        const ftePts = Array.from({ length: 13 }, (_, mo) => `${mapX(mo).toFixed(1)},${mapY(fteAtMonth(mo, reg.salary)).toFixed(1)}`).join(' ');
+        const agPts = Array.from({ length: 13 }, (_, mo) => `${mapX(mo).toFixed(1)},${mapY(6000 * mo).toFixed(1)}`).join(' ');
+        const verPts = Array.from({ length: 13 }, (_, mo) => `${mapX(mo).toFixed(1)},${mapY(3800 + 350 * mo).toFixed(1)}`).join(' ');
+        const verArea = `M${mapX(0).toFixed(1)},${mapY(3800).toFixed(1)} ` + Array.from({ length: 12 }, (_, i) => `L${mapX(i + 1).toFixed(1)},${mapY(3800 + 350 * (i + 1)).toFixed(1)}`).join(' ') + ` L${mapX(12).toFixed(1)},194 L${mapX(0).toFixed(1)},194 Z`;
+        const xM1 = mapX(1), yVerM1 = mapY(3800 + 350), xM3 = mapX(3), yFteEnd = mapY(fteM12), yAgEnd = mapY(agM12), yVerEnd = mapY(verM12);
+        win.innerHTML = `
+          <div class="ws-topbar">
+            <div class="ws-crumb"><span class="ws-crumb-icon" style="color:var(--accent);">${ICONS.chart}</span><span>Verluna</span><span class="ws-crumb-sep">/</span><strong>12-Month Cost Model</strong></div>
+            <div class="ws-mode-switch" role="tablist" aria-label="European region salary benchmark">${['DACH', 'UK', 'NL'].map((r) => `<button type="button" class="ws-mode-btn${curveRegion === r ? ' on-guard' : ''}" onclick="setCurveRegion('${r}')">${FTE_BY_REG[r].label}</button>`).join('')}</div>
+          </div>
+          <div class="ws-stage-body">
+            <div class="cfo-kpi-strip num">
+              <div class="cfo-kpi"><span class="cfo-kpi-lbl">Year-1 cash saved vs ${reg.label} hire</span><span class="cfo-kpi-val mono" style="color:var(--pass);">EUR ${saved.toLocaleString('en-US')}</span><span class="cfo-kpi-sub">Hire incl. 20% recruiter fee (EUR ${Math.round(fteM12 / 1000)}k)</span></div>
+              <div class="cfo-kpi"><span class="cfo-kpi-lbl">Monthly tool bloat cut</span><span class="cfo-kpi-val mono">EUR 1,450 ${ICONS.arrowRight} 350/mo</span><span class="cfo-kpi-sub">Client-owned stack, zero agency markup</span></div>
+              <div class="cfo-kpi"><span class="cfo-kpi-lbl">Procurement &amp; launch</span><span class="cfo-kpi-val" style="font-size:16px;color:var(--accent);margin-top:2px;">EUR 3,800 fixed, Week 4 live</span><span class="cfo-kpi-sub">Fits single-signature PO under EUR 10,000</span></div>
+            </div>
+            <div class="cfo-chart-wrap" id="cfo-chart-wrap"><div id="cfo-tip" class="cfo-tip"></div>
+              <svg id="c3b-svg" viewBox="0 0 880 218" style="width:100%;height:auto;display:block;cursor:crosshair;" role="img" aria-label="Interactive 12-month cumulative outbound cash burn chart" onpointermove="scrub3B(event)" onpointerleave="clear3B()">
+                <defs><linearGradient id="ver-area-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1744B8" stop-opacity="0.14"/><stop offset="100%" stop-color="#1744B8" stop-opacity="0.01"/></linearGradient></defs>
+                <rect x="52" y="28" width="${(xM3 - 52).toFixed(1)}" height="166" fill="rgba(17,21,28,0.032)"/><line x1="${xM3.toFixed(1)}" y1="28" x2="${xM3.toFixed(1)}" y2="194" stroke="rgba(17,21,28,0.18)" stroke-dasharray="3 3"/>
+                <text x="62" y="45" fill="#6D7787" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="500">3-month hiring ramp</text><text x="62" y="59" fill="#6D7787" font-family="IBM Plex Sans, sans-serif" font-size="10.5">EUR 0 pipeline shipped</text>
+                ${[0, 40000, 80000, 120000, 160000].map((v) => { const y = mapY(v); return `<line x1="52" y1="${y.toFixed(1)}" x2="688" y2="${y.toFixed(1)}" stroke="rgba(17,21,28,0.075)"/><text x="44" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="10">${v === 0 ? '0' : (v / 1000) + 'k'}</text>`; }).join('')}
+                <path d="${verArea}" fill="url(#ver-area-grad)"/><polyline fill="none" stroke="#11151C" stroke-width="2" stroke-dasharray="6 3" points="${ftePts}"/><polyline fill="none" stroke="#6D7787" stroke-width="1.8" stroke-dasharray="2 3" points="${agPts}"/><polyline fill="none" stroke="#1744B8" stroke-width="2.6" points="${verPts}"/>
+                <line x1="${xM1.toFixed(1)}" y1="${(yVerM1 - 24).toFixed(1)}" x2="${xM1.toFixed(1)}" y2="${yVerM1.toFixed(1)}" stroke="#1744B8" stroke-width="1"/><circle cx="${xM1.toFixed(1)}" cy="${yVerM1.toFixed(1)}" r="4" fill="#1744B8" stroke="#FFFFFF" stroke-width="2"/><rect x="${(xM1 - 6).toFixed(1)}" y="${(yVerM1 - 44).toFixed(1)}" width="116" height="20" rx="5" fill="#EEF2FA" stroke="rgba(23,68,184,0.28)"/><text x="${(xM1 + 2).toFixed(1)}" y="${(yVerM1 - 30.5).toFixed(1)}" fill="#1744B8" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600">Day 28: Live &amp; owned</text>
+                <circle cx="688" cy="${yVerEnd.toFixed(1)}" r="8" fill="rgba(23,68,184,0.14)"/><circle cx="688" cy="${yVerEnd.toFixed(1)}" r="4" fill="#1744B8" stroke="#FFFFFF" stroke-width="2"/><rect x="574" y="${(yVerEnd - 30).toFixed(1)}" width="108" height="20" rx="10" ry="10" fill="#15803D"/><text x="628" y="${(yVerEnd - 16.5).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Save EUR ${Math.round(saved / 1000)}k</text>
+                <line id="c3b-line" x1="52" y1="28" x2="52" y2="194" stroke="#1744B8" stroke-width="1" stroke-dasharray="3 2" style="display:none;"/><circle id="c3b-dot-fte" cx="52" cy="194" r="4.5" fill="#11151C" stroke="#FFFFFF" stroke-width="2" style="display:none;"/><circle id="c3b-dot-ag" cx="52" cy="194" r="4.5" fill="#6D7787" stroke="#FFFFFF" stroke-width="2" style="display:none;"/><circle id="c3b-dot-ver" cx="52" cy="194" r="4.5" fill="#1744B8" stroke="#FFFFFF" stroke-width="2" style="display:none;"/>
+                <line x1="702" y1="${yFteEnd.toFixed(1)}" x2="716" y2="${yFteEnd.toFixed(1)}" stroke="#11151C" stroke-width="2" stroke-dasharray="4 2"/><text x="722" y="${(yFteEnd + 3.5).toFixed(1)}" fill="#11151C" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="500">EU Hire</text><text x="872" y="${(yFteEnd + 3.5).toFixed(1)}" text-anchor="end" fill="#11151C" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">EUR ${Math.round(fteM12 / 1000)}k</text>
+                <line x1="702" y1="${yAgEnd.toFixed(1)}" x2="716" y2="${yAgEnd.toFixed(1)}" stroke="#6D7787" stroke-width="1.8" stroke-dasharray="2 2"/><text x="722" y="${(yAgEnd + 3.5).toFixed(1)}" fill="#475160" font-family="IBM Plex Sans, sans-serif" font-size="11">Agency</text><text x="872" y="${(yAgEnd + 3.5).toFixed(1)}" text-anchor="end" fill="#475160" font-family="IBM Plex Mono, monospace" font-size="11">EUR 72k</text>
+                <line x1="702" y1="${yVerEnd.toFixed(1)}" x2="716" y2="${yVerEnd.toFixed(1)}" stroke="#1744B8" stroke-width="2.6"/><text x="722" y="${(yVerEnd + 3.5).toFixed(1)}" fill="#1744B8" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">Verluna</text><text x="872" y="${(yVerEnd + 3.5).toFixed(1)}" text-anchor="end" fill="#1744B8" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">EUR 8k</text>
+                ${[0, 3, 6, 9, 12].map((mo) => `<text x="${mapX(mo).toFixed(1)}" y="212" text-anchor="middle" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="10">Month ${mo}</text>`).join('')}
+              </svg>
+            </div>
+          </div>
+          <div class="ws-footer num"><div class="ws-foot-segs"><span class="ws-foot-seg">50% kickoff, 50% Net-7 after 5 checks</span><span class="ws-foot-seg">14-day Hypercare + 12-mo warranty</span><span class="ws-foot-seg">EUR 1M German IT cover</span></div><button type="button" class="ws-foot-link" onclick="setWsTab('pipeline', 0)">Inspect European pipeline ${ICONS.arrowRight}</button></div>`;
+      }
+    }
+
+    function scrubWarm(ev) {
+      const svg = document.getElementById('warm-svg'), xline = document.getElementById('warm-xline'), dot = document.getElementById('warm-dot'), tip = document.getElementById('warm-tip');
+      if (!svg || !xline || !dot || !tip) return;
+      const isoOn = inboxMode === 'isolated', data = isoOn ? WARM_SAFE : WARM_CHAOS, rect = svg.getBoundingClientRect();
+      const dayRaw = -5 + ((((ev.clientX - rect.left) / rect.width) * 452 - 38) / 392) * 33;
+      let best = data[0], bestDist = Infinity;
+      for (const p of data) { const dist = Math.abs(p.day - dayRaw); if (dist < bestDist) { bestDist = dist; best = p; } }
+      const cx = 38 + ((best.day + 5) / 33) * 392, cy = 136 - (best.sends / 160) * 112;
+      xline.setAttribute('x1', cx.toFixed(1)); xline.setAttribute('x2', cx.toFixed(1)); xline.style.display = 'block';
+      dot.setAttribute('cx', cx.toFixed(1)); dot.setAttribute('cy', cy.toFixed(1)); dot.style.display = 'block';
+      const pxLeft = (cx / 452) * rect.width;
+      tip.style.display = 'block';
+      tip.style.left = best.day >= 14 ? `${Math.max(6, pxLeft - 190)}px` : `${Math.min(rect.width - 186, pxLeft + 14)}px`;
+      tip.innerHTML = `<div class="mono" style="font-weight:600;color:var(--ink-1);margin-bottom:4px;">${best.label} (${isoOn ? 'Isolated fleet' : 'Main domain'})</div><div style="display:flex;justify-content:space-between;gap:12px;"><span>Daily volume</span><strong class="mono" style="color:var(--ink-1);">${best.sends}/day</strong></div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:2px;"><span>Bounce rate</span><strong class="mono" style="color:${isoOn ? 'var(--pass)' : 'var(--deny)'};">${best.bounce}</strong></div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:2px;"><span>Primary inbox</span><strong class="mono" style="color:${isoOn ? 'var(--accent)' : 'var(--deny)'};">${best.primary}</strong></div>`;
+    }
+    function clearWarm() { ['warm-xline', 'warm-dot', 'warm-tip'].forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = 'none'; }); }
+
+    function scrub3B(ev) {
+      const svg = document.getElementById('c3b-svg'), wrap = document.getElementById('cfo-chart-wrap'), line = document.getElementById('c3b-line'), dFte = document.getElementById('c3b-dot-fte'), dAg = document.getElementById('c3b-dot-ag'), dVer = document.getElementById('c3b-dot-ver'), tip = document.getElementById('cfo-tip');
+      if (!svg || !wrap || !line || !tip) return;
+      const rect = svg.getBoundingClientRect(), wrapRect = wrap.getBoundingClientRect();
+      const mo = Math.max(0, Math.min(12, Math.round(((((ev.clientX - rect.left) / rect.width) * 880 - 52) / 636) * 12)));
+      const reg = FTE_BY_REG[curveRegion], fteVal = fteAtMonth(mo, reg.salary), agVal = 6000 * mo, verVal = 3800 + 350 * mo, saved = fteVal - verVal;
+      const x = 52 + (mo / 12) * 636;
+      line.setAttribute('x1', x.toFixed(1)); line.setAttribute('x2', x.toFixed(1)); line.style.display = 'block';
+      dFte.setAttribute('cx', x.toFixed(1)); dFte.setAttribute('cy', (194 - (fteVal / 160000) * 162).toFixed(1)); dFte.style.display = 'block';
+      dAg.setAttribute('cx', x.toFixed(1)); dAg.setAttribute('cy', (194 - (agVal / 160000) * 162).toFixed(1)); dAg.style.display = 'block';
+      dVer.setAttribute('cx', x.toFixed(1)); dVer.setAttribute('cy', (194 - (verVal / 160000) * 162).toFixed(1)); dVer.style.display = 'block';
+      const pxLeft = (rect.left - wrapRect.left) + (x / 880) * rect.width;
+      tip.style.display = 'block';
+      tip.style.left = mo >= 7 ? `${Math.max(12, pxLeft - 236)}px` : `${Math.min(wrapRect.width - 230, pxLeft + 16)}px`;
+      tip.innerHTML = `<div class="mono" style="font-size:11.5px;font-weight:600;color:var(--ink-1);padding-bottom:6px;border-bottom:1px solid var(--hairline-soft);">Month ${mo} (${reg.label})</div><div class="cfo-tip-row"><span><span class="cfo-swatch" style="background:#11151C;"></span>EU Hire</span><strong class="mono">EUR ${fteVal.toLocaleString('en-US')}</strong></div><div class="cfo-tip-row"><span><span class="cfo-swatch" style="background:#6D7787;"></span>Agency</span><strong class="mono" style="color:var(--ink-2);">EUR ${agVal.toLocaleString('en-US')}</strong></div><div class="cfo-tip-row"><span><span class="cfo-swatch" style="background:#1744B8;"></span>Verluna</span><strong class="mono" style="color:var(--accent);">EUR ${verVal.toLocaleString('en-US')}</strong></div><div class="cfo-tip-row" style="margin-top:7px;padding-top:6px;border-top:1px solid var(--hairline-soft);"><span style="color:var(--ink-3);">Saved vs hire</span><strong class="mono" style="color:${saved >= 0 ? 'var(--pass)' : 'var(--ink-2)'};">${saved >= 0 ? '+' : ''}EUR ${saved.toLocaleString('en-US')}</strong></div>`;
+    }
+    function clear3B() { ['c3b-line', 'c3b-dot-fte', 'c3b-dot-ag', 'c3b-dot-ver', 'cfo-tip'].forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = 'none'; }); }
+
+    /* ==================== LOCKED SECTION 2: MARBLE EUROPE MAP (2F) ==================== */
+    const S2F_PINS = {
+      DE: { city: 'Berlin', country: 'Germany', iso: 'DE', tier: 1, x: 54.0, y: 52.8, lblPos: '', rule: 'UWG §7', channel: 'Warm intro + AE brief', outcome: 'Active pipeline, 0 fines', risk: 'Cold blast into German CEOs triggers UWG §7 legal warnings and brand damage.', safe: 'Tracks Berlin buying signals in HubSpot/Attio, maps warm intro paths, and captures lawful UWG §7 opt-in.' },
+      CH: { city: 'Zurich', country: 'Switzerland', iso: 'CH', tier: 1, x: 48.6, y: 73.5, lblPos: '', rule: 'Art. 23', channel: 'Executive brief + referral', outcome: 'Active Swiss deals', risk: 'Automated cold blasts violate Swiss opt-in law and trigger enterprise domain blocks.', safe: 'Detects Swiss hiring & stack signals, stages executive dossiers, and routes warm referrals safely.' },
+      NL: { city: 'Amsterdam', country: 'Netherlands', iso: 'NL', tier: 1, x: 45.4, y: 53.8, lblPos: 'lbl-top', rule: 'Telecom Act', channel: 'Referral + event routing', outcome: 'Active Benelux pipeline', risk: 'Unconsented Dutch blasts spike spam complaints and burn your European domain score.', safe: 'Enriches Benelux decision-makers in CRM and triggers fast warm-referral & event follow-up.' },
+      UK: { city: 'London', country: 'United Kingdom', iso: 'UK', tier: 2, x: 38.0, y: 55.0, lblPos: 'lbl-left', rule: 'PECR B2B', channel: 'Direct verified outbound', outcome: '99.8% Primary inbox', risk: 'Unverified UK lists spike bounces and push finance invoices into Gmail Spam.', safe: 'Verified corporate email (<2% bounce), isolated UK fleet, and 20-second rep approval.' },
+      SE: { city: 'Stockholm', country: 'Sweden', iso: 'SE', tier: 2, x: 60.2, y: 34.0, lblPos: '', rule: 'Art. 14 B2B', channel: 'Direct outbound + Art. 14', outcome: 'EUR 0.11/verified lead', risk: 'Generic AI openers omit GDPR Art. 14 notice and alienate Nordic buyers.', safe: 'Tracks Nordic expansion signals, attaches GDPR Art. 14 notice, and stages clean rep drafts.' },
+      FR: { city: 'Paris', country: 'France', iso: 'FR', tier: 2, x: 40.4, y: 69.0, lblPos: 'lbl-left', rule: 'CNIL Role', channel: 'Role-matched outbound', outcome: 'CNIL safe, isolated fleet', risk: 'Spray-and-pray outreach breaches CNIL job-title relevance rules.', safe: 'Strict ICP role-match filter, GDPR Art. 14 disclosure, and warmed EU domain sending.' }
+    };
+    let s2fPin = 'DE', s2fMode = 'guard';
+
+    function renderSec2() {
+      const mount = document.getElementById('sec2-mount');
+      if (!mount) return;
+      const pin = S2F_PINS[s2fPin], isG = s2fMode === 'guard', isT1 = pin.tier === 1;
+      mount.innerHTML = `
+        <div class="container">
+          <div class="s2-top-row">
+            <div><h2 class="h2-display">Two European motions. Zero guesswork.</h2><p class="s2-lead">Direct verified outbound where law allows.<br class="br-desktop" /> Signal-driven warm intros where opt-in rules.</p></div>
+            <div class="s2-explicit-switch" role="tablist" aria-label="Compare unguarded outbound versus EU Signal Engine">
+              <button type="button" class="s2-sw-btn${!isG ? ' is-chaos' : ''}" role="tab" aria-selected="${!isG}" onclick="s2fMode='chaos';renderSec2()"><span class="dot-sm" style="background:${!isG ? '#F87171' : '#94A3B8'};"></span><span>Without guardrails</span></button>
+              <button type="button" class="s2-sw-btn${isG ? ' is-guard' : ''}" role="tab" aria-selected="${isG}" onclick="s2fMode='guard';renderSec2()"><span class="dot-sm" style="background:${isG ? '#93C5FD' : '#94A3B8'};"></span><span>With EU Signal Engine</span></button>
+            </div>
+          </div>
+          <div class="museum-stage${!isG ? ' chaos-lens' : ''}">
+            <img class="museum-img" src="/media/verluna_s2_europe_monolith_1797173787745.jpg" width="1344" height="768" alt="Carrara marble relief map of Europe recessed in dark slate with Prussian blue glass inlays" />
+            <div class="museum-wash ${isG ? 'calm-wash' : 'chaos-wash'}"></div>
+            <svg class="museum-vectors" viewBox="0 0 1132 492" preserveAspectRatio="none" aria-hidden="true">
+              ${Object.values(S2F_PINS).map((c) => {
+                const tx = (c.x / 100) * 1132, ty = (c.y / 100) * 492, sx = 234, sy = isG ? (c.tier === 2 ? 240 : 282) : 260;
+                const cx = (sx + tx) / 2, cy = (sy + ty) / 2 + (ty < sy ? -38 : 22);
+                const col = isG ? (c.tier === 2 ? 'rgba(96,165,250,0.82)' : 'rgba(255,255,255,0.74)') : (c.tier === 1 ? 'rgba(248,113,113,0.9)' : 'rgba(251,146,60,0.78)');
+                return `<path d="M ${sx} ${sy} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${isG ? 1.8 : (c.tier === 1 ? 2.1 : 1.7)}" class="${isG ? (c.tier === 2 ? 'vec-calm' : 'vec-warm') : 'vec-chaos'}"/>`;
+              }).join('')}
+            </svg>
+            <div class="source-hub">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="mono" style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:${isG ? '#93C5FD' : '#FCA5A5'};">${isG ? 'Your CRM + n8n EU' : 'Generic US Tool'}</span><span class="dot-sm" style="background:${isG ? '#6EE7B7' : '#EF4444'};"></span></div>
+              <div style="font-size:13px;font-weight:600;color:#FFFFFF;margin-top:3px;">${isG ? 'EU Signal Engine' : 'Unguarded Sequencer'}</div>
+              ${isG ? `<div class="hub-port blue-port"><span>Direct Outbound</span><span class="port-socket" style="background:#60A5FA;"></span></div><div class="hub-port"><span>Warm Signal Motion</span><span class="port-socket" style="background:#FFFFFF;"></span></div>` : `<div class="hub-port chaos-port"><span>1 unchecked blast lane</span><span class="port-socket" style="background:#EF4444;"></span></div><div style="font-size:11px;color:#FCA5A5;margin-top:7px;line-height:1.4;">Fires identical cold emails into every country with zero opt-in check.</div>`}
+            </div>
+            <div class="museum-status-pill${!isG ? ' chaos-pill' : ''}"><span class="dot-sm" style="background:${isG ? '#6EE7B7' : '#EF4444'};"></span><span class="mono">${isG ? 'PRECISION MODE: 2 compliant motions active' : 'ALERT: Cold blasts hitting strict opt-in markets'}</span></div>
+            <div class="museum-legend"><span class="m-leg-chip"><span class="dot-sm" style="background:${isG ? '#5B8FD9' : '#FB923C'};"></span>${isG ? 'Blue glass: Direct Outbound' : 'Domain bounce risk'}</span><span class="m-leg-chip"><span class="dot-sm" style="background:${isG ? '#FFFFFF' : '#EF4444'};"></span>${isG ? 'White marble: Warm Signal Motion' : 'UWG §7 / Art. 23 exposure'}</span></div>
+            ${Object.values(S2F_PINS).map((c) => {
+              const active = s2fPin === c.iso, dotCol = isG ? (c.tier === 2 ? '#60A5FA' : '#FFFFFF') : (c.tier === 1 ? '#EF4444' : '#FB923C');
+              return `<button type="button" class="map-pin${active ? ' active' : ''}${c.lblPos ? ' ' + c.lblPos : ''}" style="left:${c.x}%;top:${c.y}%;" onclick="s2fPin='${c.iso}';renderSec2()" aria-label="Inspect ${c.city}, ${c.country}"><span class="pin-core" style="background:${dotCol};color:${dotCol};"></span><span class="pin-lbl">${c.city} (${c.iso})</span></button>`;
+            }).join('')}
+            <div class="museum-hud">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><strong style="font-size:14.5px;color:#FFFFFF;">${pin.city}, ${pin.country}</strong><span class="mono" style="font-size:11px;color:#94A3B8;margin-left:6px;">${pin.rule}</span></div><span class="pill" style="background:${!isG ? 'rgba(239,68,68,0.24)' : isT1 ? 'rgba(255,255,255,0.14)' : 'rgba(96,165,250,0.22)'};color:${!isG ? '#FCA5A5' : isT1 ? '#FFFFFF' : '#93C5FD'};">${!isG ? (isT1 ? 'Legal exposure' : 'Spam risk') : (isT1 ? 'Warm Signal Motion' : 'Direct Outbound')}</span></div>
+              <p style="font-size:12.5px;color:${isG ? '#E2E8F0' : '#FCA5A5'};margin-top:8px;line-height:1.48;">${isG ? pin.safe : pin.risk}</p>
+              <div class="museum-hud-meta"><span style="color:#CBD5E1;font-weight:500;">${isG ? pin.channel : 'Unguarded US cold blast'}</span><span class="mono" style="color:${isG ? '#6EE7B7' : '#FCA5A5'};font-weight:500;">${isG ? pin.outcome : 'Fines + Spam folder'}</span></div>
+            </div>
+          </div>
+          <div class="motion-strip">
+            <div class="motion-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="display:inline-flex;align-items:center;gap:7px;"><span class="dot-sm" style="background:#FFFFFF;"></span><strong style="font-size:13.5px;color:#FFFFFF;">Warm Signal &amp; Opt-In Motion</strong></span><span class="mono" style="font-size:11px;color:#94A3B8;">DE, CH, AT, NL, DK, NO</span></div><div class="motion-steps"><span class="motion-step-pill">Buying signals</span><span class="motion-step-pill">Warm intro &amp; AE brief</span><span class="motion-step-pill">Event speed-to-lead</span><span class="motion-step-pill">Lawful UWG §7 opt-in</span></div></div>
+            <div class="motion-card blue-motion"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="display:inline-flex;align-items:center;gap:7px;"><span class="dot-sm" style="background:#60A5FA;"></span><strong style="font-size:13.5px;color:#FFFFFF;">Direct Verified B2B Outbound</strong></span><span class="mono" style="font-size:11px;color:#93C5FD;">UK, IE, SE, FI, FR (+ US)</span></div><div class="motion-steps"><span class="motion-step-pill">Buying signals</span><span class="motion-step-pill">SMTP verify (&lt;2%)</span><span class="motion-step-pill">Art. 14 + 20s rep draft</span><span class="motion-step-pill">Isolated 6-inbox fleet</span></div></div>
+          </div>
+        </div>`;
+    }
+
+    /* ==================== LOCKED SECTION 3: 5 CROSSFADING GOOGLE FLOW LOOPS (3A) ==================== */
+    const S3_WEEKS = [
+      { id: 't5', vid: '/media/s3_t5.mp4', poster: '/media/s3_t5.jpg', dayRange: 'DAY -5 TO 0', short: 'T-5 Warmup', sub: 'Day -5', title: 'Domain air-gap & DNS warmup', desc: 'Provision 2 isolated outbound domains and 6 mailboxes inside your Google Workspace or M365 tenant. Configure SPF, DKIM, and DMARC so warmup starts 5 days before build kickoff.', output: '2 isolated domains, 6 warming inboxes' },
+      { id: 'w1', vid: '/media/s3_w1.mp4', poster: '/media/s3_w1.jpg', dayRange: 'DAYS 1 TO 7', short: 'W1 CRM Lock', sub: 'Week 1', title: 'CRM deal locks & EU routing rules', desc: 'Connect HubSpot or Attio via visual n8n Cloud EU. Lock active renewals read-only, suppress existing and churned accounts, and enforce Two-Tier European jurisdiction presets.', output: 'Active deals locked, 0 overwrites' },
+      { id: 'w2', vid: '/media/s3_w2.mp4', poster: '/media/s3_w2.jpg', dayRange: 'DAYS 8 TO 14', short: 'W2 Waterfall', sub: 'Week 2', title: 'Signal & enrichment waterfall', desc: 'Wire up to 2 live buying signals and a deterministic 3-API enrichment waterfall (EUR 0.11 avg/lead) gated behind multi-step SMTP verification (<2% hard bounce ceiling).', output: 'EUR 0.11/lead verified pipeline' },
+      { id: 'w3', vid: '/media/s3_w3.mp4', poster: '/media/s3_w3.jpg', dayRange: 'DAYS 15 TO 21', short: 'W3 Rep Drafts', sub: 'Week 3', title: '20-second rep drafts & DACH briefs', desc: 'Stage verified Tier-2 prospects with GDPR Art. 14 notices for 20-second rep approval, and route Tier-1 DACH/CH/NL accounts into Warm Intro & AE brief queues inside your CRM.', output: '20-second rep approval flow live' },
+      { id: 'w4', vid: '/media/s3_w4.mp4', poster: '/media/s3_w4.jpg', dayRange: 'DAYS 22 TO 28', short: 'W4 Sign-Off', sub: 'Week 4', title: 'Supervised launch & 5/5 verified handover', desc: 'Launch the first 50-100 approved prospects under live supervision, verify all 5 acceptance checks in front of your team, and hand over 100% ownership + 14-day Hypercare.', output: '50-100 launch + 100% client handover' }
+    ];
+    const S3_CHECKS = [
+      { num: '01', title: 'DNS & Warmup Health', short: 'SPF, DKIM, DMARC & 6 inboxes', proof: 'RFC 7208 SPF, 2048-bit DKIM, and DMARC pass live verification; all 6 isolated mailboxes reach healthy warmup thresholds.' },
+      { num: '02', title: 'Zero-Duplicate CRM Sync', short: 'Golden dataset passes 0 dups', proof: 'Bidirectional HubSpot or Attio sync and idempotency keys pass the golden test dataset with zero duplicates and active renewals locked.' },
+      { num: '03', title: 'Fail-Closed EU Policy', short: 'Strict opt-in & opt-outs held', proof: 'Negative test cases confirm DACH/CH/NL cold blasts and opt-out records are blocked automatically before any draft is queued.' },
+      { num: '04', title: 'Supervised Launch Batch', short: '50-100 leads, <2% bounce', proof: 'First 50 to 100 approved Tier-2 prospects launch cleanly with under 2% hard bounce and 0% authentication or routing errors.' },
+      { num: '05', title: '100% Client Handover', short: 'n8n EU runbook & Looms', proof: 'Visual n8n Cloud EU configuration docs, operational runbook, EU AI Act handover note, and Loom walkthroughs delivered to your team.' }
+    ];
+    let s3aWeek = 0, s3aCheck = 0;
+
+    function initSec3() {
+      const mount = document.getElementById('sec3-mount');
+      if (!mount) return;
+      mount.innerHTML = `
+        <div class="container">
+          <div class="s3-head">
+            <div>
+              <div class="s3-badge">FIXED-FEE INSTALL · 21-28 DAYS · ZERO LOCK-IN</div>
+              <h2 class="h2-light">EU Signal Engine:<br class="br-desktop" /> installed inside your CRM in 28 days</h2>
+              <p class="s3-lead">Deterministic, EU-safe outbound built inside your own HubSpot or Attio.<br class="br-desktop" /> You own the entire system. Zero retainer.</p>
+            </div>
+            <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary btn-sm">Scope Your EU Signal Engine</a>
+          </div>
+          <div class="rail-stage">
+            ${S3_WEEKS.map((wk, idx) => `<video id="s3-vid-${idx}" class="rail-vid${idx === s3aWeek ? ' active' : ''}" src="${wk.vid}" poster="${wk.poster}" loop muted playsinline preload="${idx === s3aWeek ? 'auto' : 'metadata'}" aria-label="${wk.title}"></video>`).join('')}
+            <div class="rail-hud" id="s3-hud"></div>
+            <div class="rail-dock">
+              <div class="rail-track-wrap" aria-hidden="true"><div id="s3-track-fill" class="rail-track-fill" style="width:0%;"></div></div>
+              <div class="rail-nodes" role="tablist" aria-label="28-day installation milestones">
+                ${S3_WEEKS.map((wk, idx) => `<button type="button" id="s3-node-${idx}" class="rail-node-btn" role="tab" aria-selected="false" onclick="setS3Week(${idx})"><span class="rail-node-lbl">${wk.short}</span><span class="rail-node-day">${wk.sub}</span></button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="rail-checks-shell">
+            <div class="rail-checks-head"><div><strong style="color:var(--ink-1);">5 Objective Sign-Off Checks</strong> before your final 50% Net-7 invoice</div><span class="pill pill-pass mono">50% upfront -> 5/5 verified -> 50% Net-7</span></div>
+            <div class="rail-checks-grid" role="tablist" aria-label="Five objective acceptance checks">
+              ${S3_CHECKS.map((chk, idx) => `<button type="button" id="s3-chk-${idx}" class="rail-chk-btn" role="tab" aria-selected="false" onclick="setS3Check(${idx})"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span class="mono s3-chk-num" style="font-size:11px;font-weight:600;">CHECK ${chk.num}</span><span style="color:var(--pass);display:inline-flex;">${ICONS.check}</span></div><div style="font-size:13px;font-weight:600;color:var(--ink-1);margin-top:5px;">${chk.title}</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${chk.short}</div></button>`).join('')}
+            </div>
+            <div class="rail-chk-detail" id="s3-chk-detail"></div>
+          </div>
+        </div>`;
+      setS3Week(0);
+      setS3Check(0);
+    }
+
+    function setS3Week(idx) {
+      s3aWeek = idx;
+      const W = S3_WEEKS[idx], isDone = idx === 4, fillPct = (idx / (S3_WEEKS.length - 1)) * 100;
+      S3_WEEKS.forEach((_, i) => {
+        const v = document.getElementById(`s3-vid-${i}`), n = document.getElementById(`s3-node-${i}`);
+        if (v) {
+          v.classList.toggle('active', i === idx);
+          if (i === idx && s3InView) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+          else { v.pause(); }
+        }
+        if (n) { n.classList.toggle('active', i === idx); n.classList.toggle('is-complete', i === 4); n.setAttribute('aria-selected', i === idx ? 'true' : 'false'); }
+      });
+      const fill = document.getElementById('s3-track-fill');
+      if (fill) { fill.style.width = `${fillPct}%`; fill.classList.toggle('complete', isDone); }
+      const hud = document.getElementById('s3-hud');
+      if (hud) {
+        hud.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="mono" style="font-size:11px;font-weight:600;color:${isDone ? 'var(--pass)' : 'var(--accent)'};">${W.dayRange}</span>
+            <div class="hud-steppers">
+              <button type="button" class="hud-step-btn" onclick="stepS3Week(-1)" aria-label="Previous milestone"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg></button>
+              <button type="button" class="hud-step-btn" onclick="stepS3Week(1)" aria-label="Next milestone"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+            </div>
+          </div>
+          <div style="font-size:15.5px;font-weight:600;color:var(--ink-1);margin-top:4px;">${W.title}</div>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.48;">${W.desc}</p>
+          <div class="hud-out-pill"><span class="mono" style="font-size:11px;color:var(--ink-3);">Deliverable</span><strong style="color:${isDone ? 'var(--pass)' : 'var(--ink-1)'};font-weight:600;">${W.output}</strong></div>`;
+      }
+    }
+    function stepS3Week(delta) { setS3Week((s3aWeek + delta + S3_WEEKS.length) % S3_WEEKS.length); }
+    function setS3Check(idx) {
+      s3aCheck = idx;
+      const C = S3_CHECKS[idx];
+      S3_CHECKS.forEach((_, i) => {
+        const b = document.getElementById(`s3-chk-${i}`);
+        if (b) { b.classList.toggle('active', i === idx); b.setAttribute('aria-selected', i === idx ? 'true' : 'false'); const numEl = b.querySelector('.s3-chk-num'); if (numEl) numEl.style.color = i === idx ? 'var(--accent)' : 'var(--ink-3)'; }
+      });
+      const det = document.getElementById('s3-chk-detail');
+      if (det) det.innerHTML = `<div><strong style="color:var(--accent);">Check ${C.num} Verification:</strong> ${C.proof}</div><span class="mono" style="font-size:11px;color:var(--ink-3);white-space:nowrap;">Verified live with your team</span>`;
+    }
+
+    let s3InView = true;
+    renderActivePanel();
+    renderSec2();
+    initSec3();
+
+    if ('IntersectionObserver' in window) {
+      const s2El = document.getElementById('sec2-mount');
+      const s3El = document.getElementById('sec3-mount');
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.target === s2El) {
+            s2El.classList.toggle('off-screen', !e.isIntersecting);
+          } else if (e.target === s3El) {
+            s3InView = e.isIntersecting;
+            const activeVid = document.getElementById(`s3-vid-${s3aWeek}`);
+            if (activeVid) {
+              if (s3InView) { const pr = activeVid.play(); if (pr && pr.catch) pr.catch(() => {}); }
+              else { activeVid.pause(); }
+            }
+          }
+        }
+      }, { rootMargin: '120px 0px' });
+      if (s2El) io.observe(s2El);
+      if (s3El) io.observe(s3El);
+    }
+
+    /* ==================== LOCKED SECTION 4: 3-TIER SWISS LADDER (4A REFINED) ==================== */
+    function renderSec4() {
+      const mount = document.getElementById('pricing');
+      if (!mount) return;
+      mount.innerHTML = `
+        <div class="container">
+          <div class="s4-head">
+            <div>
+              <h2 class="h2-light">Fixed-fee European GTM infrastructure.<br class="br-desktop" /> Zero retainers.</h2>
+              <p class="s4-sub">Start with the EU Signal Engine under your EUR 10k PO limit, or install the full stack.<br class="br-desktop" /> Every tier vests 100% inside your own workspace.</p>
+            </div>
+            <span class="pill pill-neutral mono">All prices Netto / excl. VAT</span>
+          </div>
+
+          <div class="tier-grid-3 num">
+            <!-- TIER 1: ENTRY FLAGSHIP -->
+            <div class="tier-card featured">
+              <div class="tier-head-block">
+                <div>
+                  <div class="tier-meta-row">
+                    <span class="tier-meta">21-28 DAYS · FIXED-FEE</span>
+                    <span class="tier-badge-sm" style="background:var(--pass-tint);color:var(--pass);">2 Founding slots</span>
+                  </div>
+                  <div class="tier-name">EU Signal Engine</div>
+                </div>
+                <div>
+                  <div class="tier-price-row">
+                    <span class="tier-price">EUR 3,800</span>
+                    <span class="tier-price-note">Founding / excl. VAT</span>
+                  </div>
+                  <div class="tier-std-line">EUR 5,500 Standard (case-study addendum on Founding)</div>
+                </div>
+              </div>
+
+              <div class="tier-body-block">
+                <div class="tier-plus">Core fixed-fee outbound install</div>
+                <ul class="tier-list">
+                  <li>${ICONS.check}<span><strong>Owned CRM stack:</strong> Built inside your HubSpot or Attio + visual n8n Cloud EU</span></li>
+                  <li>${ICONS.check}<span><strong>Domain air-gap:</strong> Up to 2 isolated domains, 4-6 warmed inboxes, 1 Tier-2 ICP</span></li>
+                  <li>${ICONS.check}<span><strong>Signal waterfall:</strong> Up to 2 buying signals, 1 waterfall (&lt;=3 APIs), 1-2 sequences</span></li>
+                  <li>${ICONS.check}<span><strong>Supervised launch:</strong> Fail-closed EU geo-gates, 50-100 leads, 5 live checks</span></li>
+                </ul>
+              </div>
+
+              <div class="tier-foot-block">
+                <div class="tier-proof-strip">
+                  <div><strong>Payment &amp; risk lock:</strong> 50% upfront at T-0, 50% Net-7 only after all 5 live checks pass. Includes 14-day Hypercare + 12-month B2B warranty.</div>
+                </div>
+                <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary" style="width:100%;justify-content:center;">Scope Your EU Signal Engine</a>
+              </div>
+            </div>
+
+            <!-- TIER 2: FULL STACK -->
+            <div class="tier-card">
+              <div class="tier-head-block">
+                <div>
+                  <div class="tier-meta-row">
+                    <span class="tier-meta">35-42 DAYS · 1 SLOT / MONTH</span>
+                    <span class="tier-badge-sm" style="background:var(--bg-strip);color:var(--ink-2);">Under EUR 10k PO</span>
+                  </div>
+                  <div class="tier-name">Full GTM System</div>
+                </div>
+                <div>
+                  <div class="tier-price-row">
+                    <span class="tier-price">EUR 9,800</span>
+                    <span class="tier-price-note">excl. VAT</span>
+                  </div>
+                  <div class="tier-std-line">Single-signature PO under EUR 10,000 approval limit</div>
+                </div>
+              </div>
+
+              <div class="tier-body-block">
+                <div class="tier-plus">Everything in EU Signal Engine, plus</div>
+                <ul class="tier-list">
+                  <li>${ICONS.check}<span><strong>CRM hygiene:</strong> Native deduplication and deterministic data normalization</span></li>
+                  <li>${ICONS.check}<span><strong>Inbound &amp; speed-to-lead:</strong> Instant routing across Tier-1 and Tier-2 markets</span></li>
+                  <li>${ICONS.check}<span><strong>Safe AI Dossiers:</strong> Account briefs written strictly to draft CRM properties</span></li>
+                  <li>${ICONS.check}<span><strong>Bulk-write gates:</strong> Human-in-the-loop review on n8n Cloud EU + managed EU PaaS</span></li>
+                </ul>
+              </div>
+
+              <div class="tier-foot-block">
+                <div class="tier-proof-strip">
+                  <div><strong>Full-stack ownership:</strong> Eliminates overlapping enrichment and RevOps point tools. 100% foreground IP vests inside your own EU workspace.</div>
+                </div>
+                <a href="/tools/scope-builder#tier=full_gtm" class="btn btn-quiet" style="width:100%;justify-content:center;">Scope Full GTM System</a>
+              </div>
+            </div>
+
+            <!-- TIER 3: TOP TIER ANCHOR -->
+            <div class="tier-card anchor-dark">
+              <div class="tier-head-block">
+                <div>
+                  <div class="tier-meta-row">
+                    <span class="tier-meta">6-8 WEEKS · 1 SLOT / QUARTER</span>
+                    <span class="tier-badge-sm" style="background:rgba(96,165,250,0.18);color:#93C5FD;">By application</span>
+                  </div>
+                  <div class="tier-name">Bespoke GTM Cockpit</div>
+                </div>
+                <div>
+                  <div class="tier-price-row">
+                    <span class="tier-price">EUR 14,500+</span>
+                    <span class="tier-price-note">excl. VAT</span>
+                  </div>
+                  <div class="tier-std-line">Scoped by role count (starts with 1-2 core roles)</div>
+                </div>
+              </div>
+
+              <div class="tier-body-block">
+                <div class="tier-plus">Everything in Full GTM System, plus</div>
+                <ul class="tier-list">
+                  <li>${ICONS.check}<span><strong>Role-native cockpit:</strong> Clean-room Sales UI built on your EU infra (AE + SDR)</span></li>
+                  <li>${ICONS.check}<span><strong>Account command canvas:</strong> Signals, CRM context, and next actions in one view</span></li>
+                  <li>${ICONS.check}<span><strong>Call intelligence:</strong> Rep-approved follow-up drafts synced cleanly to CRM</span></li>
+                  <li>${ICONS.check}<span><strong>Pipeline radar:</strong> Deal-risk alerts, renewal tracking, and cohort telemetry</span></li>
+                </ul>
+              </div>
+
+              <div class="tier-foot-block">
+                <div class="tier-proof-strip">
+                  <div><strong>Prior career track record:</strong> Tolga Oral architected Beacon (<span class="mono">201+</span> daily users, <span class="mono">EUR 3M+</span> 30d pipeline, <span class="mono">3.7x</span> faster follow-up). <strong style="color:#93C5FD;">100% clean-room bespoke build</strong> on your stack; zero prior-employer code reused.</div>
+                </div>
+                <button type="button" class="btn" style="width:100%;background:#FFFFFF;color:#11151C;">Apply for Architecture Call</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subordinate Post-Install Care & Scoped Modifiers -->
+          <div class="sub-sec-lbl">Optional post-install care &amp; standalone scoped modifiers</div>
+
+          <div class="care-bar">
+            <div style="max-width:680px;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <strong style="font-size:14px;color:var(--ink-1);">Reliability Pass</strong>
+                <span class="pill pill-neutral">Optional · Dienstvertrag · Cancel anytime</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.46;">Available after any install: 30-day rolling, 1-business-day SLA, 4-5h/mo monitoring and workflow evolution. <strong style="color:var(--ink-1);font-weight:500;">Never required. Zero retainer lock-in.</strong></p>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono" style="font-size:15.5px;font-weight:600;color:var(--ink-1);">EUR 1,200/mo <span style="font-size:11.5px;font-weight:400;color:var(--ink-3);">Launch</span></div>
+              <div class="mono" style="font-size:11px;color:var(--ink-3);">EUR 1,500/mo Post-Proof (excl. VAT)</div>
+            </div>
+          </div>
+
+          <div class="mod-strip num">
+            <div class="mod-cell">
+              <div><div style="font-size:12.5px;font-weight:600;color:var(--ink-1);">Dossier Engine (Standalone)</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">CRM RevOps + AI Briefs, if outbound exists</div></div>
+              <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--ink-1);">EUR 4,800 Founding / EUR 6,800 Std</span>
+            </div>
+            <div class="mod-cell">
+              <div><div style="font-size:12.5px;font-weight:600;color:var(--ink-1);">Inbound Engine (Standalone)</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">Tier-1 DACH/NL/Nordics inbound &amp; events</div></div>
+              <span class="mono" style="font-size:11.5px;font-weight:500;color:var(--ink-2);">EUR 4,500 - 5,500 (Q2)</span>
+            </div>
+            <div class="mod-cell">
+              <div><div style="font-size:12.5px;font-weight:600;color:var(--ink-1);">Legacy Stack Adapter</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">Salesforce Enterprise / Pipedrive / Make</div></div>
+              <span class="mono" style="font-size:11.5px;font-weight:500;color:var(--ink-2);">+EUR 2,000 (+7d)</span>
+            </div>
+            <div class="mod-cell">
+              <div><div style="font-size:12.5px;font-weight:600;color:var(--ink-1);">Workflow Repair</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">Single broken workflow / deliverability (&lt;=3h)</div></div>
+              <span class="mono" style="font-size:11.5px;font-weight:500;color:var(--ink-2);">EUR 1,250</span>
+            </div>
+          </div>
+
+          <div class="procure-foot num">
+            <span>All prices Netto (excl. VAT). 50% upfront at T-0, 50% Net-7 after 5 objective acceptance checks.</span>
+            <span>14-day Hypercare + 12-month B2B warranty + Art. 28 GDPR AVV + EUR 1M German IT-Haftpflicht</span>
+          </div>
+        </div>
+      `;
+    }
+
+    renderSec4();
+
+    /* ==================== LOCKED SECTION 5: COMPACT EXECUTIVE COMMAND SPLIT & § 5 DDG FOOTER (5C) ==================== */
+    const VERLUNA_WORDMARK_SVG = `<svg class="brand-logo" viewBox="52 241 738 113" fill="currentColor" aria-hidden="true"><path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/><path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/><path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/><path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/><path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/><path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/><polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/></svg>`;
+
+    function renderSec5() {
+      const mount = document.getElementById('sec5-mount');
+      if (!mount) return;
+      mount.innerHTML = `
+        <footer class="dark-close-band">
+          <div class="container">
+            <div class="close-split">
+              <div class="close-left">
+                <div>
+                  <h2 class="h2-display" style="font-size:clamp(28px,3vw,36px);">Verify your stack<br class="br-desktop" /> before you spend a euro.</h2>
+                  <p class="s2-lead" style="max-width:490px;margin-top:10px;">Principal-built inside your HubSpot or Attio in 21 to 28 days.<br class="br-desktop" /> 50% upfront at kickoff, 50% Net-7 only after all 5 checks pass.</p>
+                  <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+                    <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary">Scope Your EU Signal Engine</a>
+                    <a href="/survive-eu" class="btn" style="background:rgba(255,255,255,0.07);color:#FFFFFF;border-color:rgba(255,255,255,0.16);">Play Survive EU (60s Demo)</a>
+                  </div>
+                </div>
+
+                <div class="close-assure-bar num">
+                  <div class="close-assure-item">
+                    <span class="mono" style="font-size:15px;font-weight:600;color:#6EE7B7;">50% / 50%</span>
+                    <span style="font-size:11.5px;color:#94A3B8;">Net-7 only after 5 live checks</span>
+                  </div>
+                  <div class="close-assure-item">
+                    <span class="mono" style="font-size:15px;font-weight:600;color:#FFFFFF;">100% Owned</span>
+                    <span style="font-size:11.5px;color:#94A3B8;">Inside your HubSpot or Attio</span>
+                  </div>
+                  <div class="close-assure-item">
+                    <span class="mono" style="font-size:15px;font-weight:600;color:#93C5FD;">EUR 1M Cover</span>
+                    <span style="font-size:11.5px;color:#94A3B8;">German IT-Haftpflicht + AVV</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dark-lab-card">
+                <div class="dark-lab-head">
+                  <strong style="color:#FFFFFF;font-weight:600;">Verluna Lab</strong>
+                  <span class="mono" style="font-size:10.5px;">Free EU edge tools · Zero gated PDFs</span>
+                </div>
+
+                <div class="dark-lab-shelf">Interactive Demos</div>
+                <button type="button" class="dark-lab-row is-demo">
+                  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                    <span class="dark-lab-icon">${ICONS.globe}</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px;font-weight:600;color:#FFFFFF;">Can your outbound survive Europe?</div>
+                      <div style="font-size:12px;color:#94A3B8;margin-top:1px;">60-second playable test of 6 real EU outbound traps</div>
+                    </div>
+                  </div>
+                  <span class="lab-action-btn">Play demo ${ICONS.arrowRight}</span>
+                </button>
+
+                <div class="dark-lab-shelf">Free Diagnostics</div>
+                <button type="button" class="dark-lab-row">
+                  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                    <span class="dark-lab-icon">${ICONS.shield}</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px;font-weight:600;color:#FFFFFF;">Company Inbox Health Check</div>
+                      <div style="font-size:12px;color:#94A3B8;margin-top:1px;">Live SPF, DKIM, DMARC &amp; invoice spam risk audit</div>
+                    </div>
+                  </div>
+                  <span class="lab-action-btn">Run check ${ICONS.arrowRight}</span>
+                </button>
+
+                <button type="button" class="dark-lab-row">
+                  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                    <span class="dark-lab-icon">${ICONS.chart}</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px;font-weight:600;color:#FFFFFF;">12-Month CFO Cost Model</div>
+                      <div style="font-size:12px;color:#94A3B8;margin-top:1px;">Compare EU hire vs. agency vs. EU Signal Engine</div>
+                    </div>
+                  </div>
+                  <span class="lab-action-btn">Open model ${ICONS.arrowRight}</span>
+                </button>
+
+                <button type="button" class="dark-lab-row">
+                  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                    <span class="dark-lab-icon">${ICONS.table}</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:13.5px;font-weight:600;color:#FFFFFF;">EU Signal Engine Scope Builder</div>
+                      <div style="font-size:12px;color:#94A3B8;margin-top:1px;">Configure CRM, target EU markets &amp; fixed-fee scope</div>
+                    </div>
+                  </div>
+                  <span class="lab-action-btn">Build scope ${ICONS.arrowRight}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ft-grid">
+              <div>
+                <div>${VERLUNA_WORDMARK_SVG}</div>
+                <p style="font-size:12.5px;color:#94A3B8;margin-top:12px;max-width:280px;line-height:1.5;">Fixed-fee European GTM infrastructure built inside your own HubSpot or Attio. Engineered in Berlin, Germany.</p>
+              </div>
+              <div>
+                <div class="ft-col-h">Systems</div>
+                <ul class="ft-links">
+                  <li><a href="#pricing">EU Signal Engine</a></li>
+                  <li><a href="#pricing">Full GTM System</a></li>
+                  <li><a href="#pricing">Bespoke GTM Cockpit</a></li>
+                  <li><a href="#pricing">Reliability Pass</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="ft-col-h">Verluna Lab</div>
+                <ul class="ft-links">
+                  <li><a href="/survive-eu">Survive EU (Demo)</a></li>
+                  <li><a href="/tools/preflight">Inbox Health Check</a></li>
+                  <li><a href="/tools/tco">12-Month CFO Cost Model</a></li>
+                  <li><a href="/tools/scope-builder">EU Signal Engine Scope Builder</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="ft-col-h">Legal &amp; Trust</div>
+                <ul class="ft-links">
+                  <li><a href="/impressum">Impressum (§ 5 DDG)</a></li>
+                  <li><a href="/datenschutz">Datenschutz (DSGVO)</a></li>
+                  <li><a href="/datenschutz#avv">Art. 28 GDPR AVV</a></li>
+                  <li><a href="/proof">Proof &amp; Benchmarks</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="ft-bottom">
+              <span>&copy; 2026 Verluna, Berlin, Germany.</span>
+              <span>Engineered in Berlin · Hosted on EU edge infrastructure</span>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    renderSec5();
+  
+    function toggleMega(id, btn) {
+      const target = document.getElementById(id);
+      const isOpen = target && target.classList.contains('open');
+      closeMegas();
+      if (!isOpen && target) {
+        target.classList.add('open');
+        if (btn) { btn.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      }
+    }
+    function closeMegas() {
+      document.querySelectorAll('.mega-pop.open').forEach((el) => el.classList.remove('open'));
+      document.querySelectorAll('.dark-labs-pill.open, .nav-btn.open').forEach((b) => {
+        b.classList.remove('open'); b.setAttribute('aria-expanded', 'false');
+      });
+    }
+    document.addEventListener('click', (e) => { if (!e.target.closest('.pop-wrap')) closeMegas(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMegas(); });
+
+  </script>
+</body>
+</html>

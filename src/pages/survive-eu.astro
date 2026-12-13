@@ -1,0 +1,2568 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Can Your Outbound Survive Europe? | Verluna Interactive Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style is:inline>
+    :root {
+      --bg-page: #F5F6F7;
+      --bg-sheet: #FFFFFF;
+      --bg-strip: #ECEEF1;
+      --bg-subtle: #FAFBFD;
+      --bg-dark: #0F131C;
+      --bg-dark-2: #111621;
+      --hairline: rgba(17, 21, 28, 0.085);
+      --hairline-soft: rgba(17, 21, 28, 0.055);
+      --hairline-strong: rgba(17, 21, 28, 0.16);
+      --dark-hairline: rgba(255, 255, 255, 0.09);
+      --dark-hairline-strong: rgba(255, 255, 255, 0.17);
+      --ink-1: #11151C;
+      --ink-2: #475160;
+      --ink-3: #6D7787;
+      --accent: #1744B8;
+      --accent-hover: #103496;
+      --accent-tint: rgba(23, 68, 184, 0.08);
+      --accent-dark: #60A5FA;
+      --accent-dark-soft: #93C5FD;
+      --pass: #15803D;
+      --pass-tint: rgba(21, 128, 61, 0.09);
+      --pass-dark: #6EE7B7;
+      --deny: #C81E1E;
+      --deny-tint: rgba(200, 30, 30, 0.08);
+      --deny-dark: #F87171;
+      --warn: #9A5B13;
+      --warn-tint: rgba(154, 91, 19, 0.09);
+      --warn-dark: #FBBF24;
+      --shadow-stage: 0 0 0 1px rgba(17, 21, 28, 0.07), 0 28px 64px rgba(17, 21, 28, 0.13), 0 4px 12px rgba(17, 21, 28, 0.05);
+      --shadow-pop: 0 0 0 1px rgba(17, 21, 28, 0.07), 0 18px 40px rgba(17, 21, 28, 0.14), 0 2px 6px rgba(17, 21, 28, 0.05);
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--bg-page);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(23, 68, 184, 0.16); color: var(--ink-1); }
+    body { margin: 0; min-height: 100dvh; overflow-x: clip; background: var(--bg-page); }
+    h1, h2, h3, h4, p { margin: 0; }
+    button { font-family: inherit; font-size: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button:focus:not(:focus-visible) { outline: none; }
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .br-desktop { display: inline; }
+
+    /* ==================== LOCKED SINGLE HEADER ==================== */
+    .site-hdr {
+      height: 66px;
+      background: rgba(245, 246, 247, 0.97);
+      border-bottom: 1px solid var(--hairline);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .hdr-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand-logo { height: 17px; width: auto; display: block; color: var(--ink-1); }
+    .nav-row { display: flex; align-items: center; gap: 28px; }
+    .nav-btn {
+      background: none; border: none; padding: 8px 0; font-size: 14px; color: var(--ink-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: color 140ms var(--ease);
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--ink-1); font-weight: 500; }
+    .pop-wrap { position: relative; }
+    .pop-menu {
+      position: absolute; top: calc(100% + 10px); left: -12px; width: 344px;
+      background: #FFFFFF; border-radius: 12px; box-shadow: var(--shadow-pop); padding: 8px;
+      display: none; z-index: 60;
+    }
+    .pop-menu.open { display: block; animation: fadeDown 160ms var(--ease); }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .pop-item {
+      width: 100%; text-align: left; background: transparent; border: none; border-radius: 8px;
+      padding: 10px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      transition: background-color 120ms var(--ease);
+    }
+    .pop-item:hover { background: var(--bg-page); }
+    .pop-t { font-size: 13.5px; font-weight: 500; color: var(--ink-1); }
+    .pop-d { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 42px; padding: 0 18px; border-radius: 9px; font-size: 14px; font-weight: 500;
+      white-space: nowrap; cursor: pointer; border: 1px solid transparent; touch-action: manipulation;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-sm { height: 35px; padding: 0 13px; font-size: 12.5px; }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-quiet { background: #FFFFFF; color: var(--ink-1); border-color: var(--hairline-strong); }
+    .btn-quiet:hover { background: var(--bg-strip); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .pill-accent { background: var(--accent-tint); color: var(--accent); }
+    .pill-pass { background: var(--pass-tint); color: var(--pass); }
+    .pill-deny { background: var(--deny-tint); color: var(--deny); }
+    .pill-warn { background: var(--warn-tint); color: var(--warn); }
+    .pill-neutral { background: var(--bg-strip); color: var(--ink-2); }
+
+    /* ==================== OPTION C v4: CINEMATIC INDIE EDITION ==================== */
+    .game-wrap { padding: 30px 0 64px; background: var(--bg-page); min-height: calc(100dvh - 66px); }
+    .game-shell {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 392px minmax(0, 1fr);
+      border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-stage);
+      background: #FFFFFF; min-height: 644px; contain: layout paint style;
+      transition: box-shadow 260ms var(--ease);
+    }
+    .game-shell.hit-fail { box-shadow: 0 0 0 2px rgba(200, 30, 30, 0.58), 0 28px 64px rgba(200, 30, 30, 0.18); }
+    .game-shell.hit-pass { box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.42), 0 28px 64px rgba(21, 128, 61, 0.12); }
+    .game-shell.shake { animation: microShake 220ms ease-in-out; }
+    @keyframes microShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      55% { transform: translateX(4px); }
+      80% { transform: translateX(-2px); }
+    }
+
+    /* Left Dark Dossier Rail */
+    .c-rail {
+      position: relative; background: var(--bg-dark); color: #FFFFFF;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .c-rail-map {
+      position: relative; height: 186px; overflow: hidden; border-bottom: 1px solid var(--dark-hairline);
+      background: #0B0F17;
+    }
+    .c-rail-map img { width: 100%; height: 100%; object-fit: cover; opacity: 0.72; display: block; }
+    .c-rail-map-grad {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(15, 19, 28, 0.42) 0%, rgba(15, 19, 28, 0.18) 40%, rgba(15, 19, 28, 0.94) 100%);
+    }
+    .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+    .map-arc {
+      fill: none; stroke-width: 1.6; stroke-dasharray: 4 3; opacity: 0.85;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    @keyframes dashFlow { to { stroke-dashoffset: -14; } }
+    .map-shock {
+      fill: none; stroke: #F87171; stroke-width: 1.8; opacity: 0;
+      animation: shockRing 1.3s var(--ease) infinite;
+    }
+    @keyframes shockRing { 0% { r: 4; opacity: 0.85; } 100% { r: 24; opacity: 0; } }
+
+    .map-topbar {
+      position: absolute; top: 12px; left: 16px; right: 16px; z-index: 4;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .map-pill {
+      display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+      border-radius: 999px; background: rgba(15, 19, 28, 0.92); border: 1px solid var(--dark-hairline-strong);
+      font-family: var(--font-mono); font-size: 10.5px; color: #E2E8F0;
+    }
+    .sound-btn {
+      width: 28px; height: 28px; border-radius: 8px; background: rgba(15, 19, 28, 0.92);
+      border: 1px solid var(--dark-hairline-strong); color: #CBD5E1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .sound-btn:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.34); }
+    .sound-btn.muted { color: #64748B; }
+
+    .map-beacons { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    .beacon { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 4px; }
+    .beacon-dot {
+      width: 7px; height: 7px; border-radius: 99px; background: #94A3B8;
+      box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.22);
+      transition: background-color 240ms var(--ease), box-shadow 240ms var(--ease);
+    }
+    .beacon-lbl {
+      font-family: var(--font-mono); font-size: 8.5px; color: rgba(226, 232, 240, 0.72);
+      letter-spacing: 0.02em; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    .beacon.is-pass .beacon-dot { background: var(--pass-dark); box-shadow: 0 0 0 4px rgba(110, 231, 183, 0.26); }
+    .beacon.is-guard .beacon-dot { background: var(--accent-dark); box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.26); }
+    .beacon.is-warn .beacon-dot { background: var(--warn-dark); box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.28); }
+    .beacon.is-fail .beacon-dot { background: var(--deny-dark); box-shadow: 0 0 0 5px rgba(248, 113, 113, 0.36); }
+
+    .c-rail-title-wrap {
+      position: absolute; left: 18px; right: 18px; bottom: 12px; z-index: 4;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+    }
+    .clock-state-tag {
+      font-family: var(--font-mono); font-size: 9px; color: #94A3B8;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .clock-state-tag.paused { color: var(--warn-dark); }
+    .c-rail-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+
+    .c-gauge-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 13px; border-radius: 12px; background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--dark-hairline);
+    }
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.06); color: #94A3B8;
+    }
+    .streak-pill.hot { background: rgba(110, 231, 183, 0.16); color: var(--pass-dark); }
+
+    /* Stat Rows + Hover Risk Dots + Quota Bar */
+    .c-stat-list { display: flex; flex-direction: column; gap: 9px; }
+    .c-stat-row {
+      display: flex; flex-direction: column; gap: 5px;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 13px;
+    }
+    .c-stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .c-stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .c-stat-lbl { display: inline-flex; align-items: center; gap: 7px; color: #94A3B8; }
+    .risk-dot {
+      width: 7px; height: 7px; border-radius: 99px; background: var(--accent-dark);
+      opacity: 0; transform: scale(0.5); transition: opacity 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .c-stat-row.will-change .risk-dot { opacity: 1; transform: scale(1); box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.28); }
+    .c-stat-row.will-change .c-stat-lbl { color: #FFFFFF; }
+    .c-stat-right { display: inline-flex; align-items: center; gap: 6px; }
+    .stat-float {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 4px;
+      animation: floatPop 280ms var(--ease);
+    }
+    .stat-float.up { background: rgba(110, 231, 183, 0.16); color: var(--pass-dark); }
+    .stat-float.down { background: rgba(248, 113, 113, 0.18); color: var(--deny-dark); }
+    @keyframes floatPop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .quota-track { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+    .quota-fill { height: 100%; border-radius: 99px; background: var(--accent-dark); transition: width 320ms var(--ease), background-color 240ms var(--ease); }
+    .quota-fill.met { background: var(--pass-dark); }
+
+    .bomb-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 8px;
+      background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.34);
+      font-family: var(--font-mono); font-size: 10.5px; color: #FCA5A5;
+    }
+
+    .emg-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .emg-btn {
+      text-align: left; padding: 8px 10px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.045); border: 1px solid var(--dark-hairline-strong);
+      color: #E2E8F0; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), opacity 140ms var(--ease);
+    }
+    .emg-btn:hover:not(:disabled) { background: rgba(96, 165, 250, 0.14); border-color: var(--accent-dark); }
+    .emg-btn:disabled { opacity: 0.36; cursor: not-allowed; }
+    .emg-btn.urgent:not(:disabled) { border-color: rgba(251, 191, 36, 0.6); background: rgba(251, 191, 36, 0.1); }
+    .emg-t { font-size: 11.5px; font-weight: 600; color: #FFFFFF; }
+    .emg-d { font-family: var(--font-mono); font-size: 10px; color: #94A3B8; }
+
+    .c-q-dots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .c-q-dot {
+      height: 26px; border-radius: 6px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--dark-hairline); font-family: var(--font-mono); font-size: 10.5px;
+      color: #94A3B8; display: flex; align-items: center; justify-content: center;
+    }
+    .c-q-dot.active { border-color: var(--accent-dark); color: #FFFFFF; background: rgba(96, 165, 250, 0.18); }
+    .c-q-dot.pass { border-color: rgba(110, 231, 183, 0.48); color: var(--pass-dark); background: rgba(110, 231, 183, 0.12); }
+    .c-q-dot.warn { border-color: rgba(251, 191, 36, 0.48); color: var(--warn-dark); background: rgba(251, 191, 36, 0.12); }
+    .c-q-dot.fail { border-color: rgba(248, 113, 113, 0.48); color: var(--deny-dark); background: rgba(248, 113, 113, 0.14); }
+
+    /* Right White Decision Canvas */
+    .c-main {
+      padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; background: #FFFFFF;
+    }
+    .fade-in { animation: stageIn 200ms var(--ease); }
+    @keyframes stageIn { from { opacity: 0.25; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==================== ITEM 1: BULLETED COLOR-CODED PLAYBOOK CARDS ==================== */
+    .pb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-top: 20px; }
+    .pb-card {
+      text-align: left; padding: 14px 14px; border-radius: 12px; background: #FFFFFF;
+      border: 1px solid var(--hairline-strong); cursor: pointer;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+    .pb-card:hover { border-color: var(--accent); }
+    .pb-card.active {
+      border-color: var(--accent); background: #F5F8FE;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .pb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pb-name { font-size: 14px; font-weight: 600; color: var(--ink-1); }
+    .pb-tag {
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+      background: var(--bg-strip); color: var(--ink-2);
+    }
+    .pb-card.active .pb-tag { background: var(--accent-tint); color: var(--accent); }
+    .pb-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    .pb-bullets li {
+      display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.38; color: var(--ink-2);
+    }
+    .pb-bdot {
+      width: 15px; height: 15px; border-radius: 4px; font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .pb-bdot.pro { background: var(--pass-tint); color: var(--pass); }
+    .pb-bdot.spec { background: var(--accent-tint); color: var(--accent); }
+    .pb-bdot.risk { background: var(--warn-tint); color: var(--warn); }
+    .pb-bdot.hard { background: var(--deny-tint); color: var(--deny); }
+
+    /* ==================== ITEMS 3 & 6: SLACK ZOOM-IN DISPATCH -> DOCKED TOP BAR ==================== */
+    .incoming-stage {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: stretch;
+      padding: 10px 0; animation: zoomInMsg 280ms var(--ease);
+    }
+    @keyframes zoomInMsg {
+      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .slack-zoom-card {
+      border: 1px solid var(--hairline-strong); border-radius: 16px; background: #FFFFFF;
+      box-shadow: 0 18px 44px rgba(17, 21, 28, 0.08), 0 2px 8px rgba(17, 21, 28, 0.04);
+      padding: 24px 26px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .slack-zoom-card.is-wildcard {
+      border-color: rgba(154, 91, 19, 0.42); background: #FFFCF8;
+    }
+    .slack-zoom-head {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .role-av-lg {
+      width: 72px; height: 72px; border-radius: 16px; object-fit: cover; flex-shrink: 0;
+      border: 2px solid var(--hairline); box-shadow: 0 6px 16px rgba(17, 21, 28, 0.12);
+    }
+    .slack-live-badge {
+      display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono);
+      font-size: 10.5px; font-weight: 600; color: var(--accent); background: var(--accent-tint);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .slack-live-badge.warn { color: var(--warn); background: var(--warn-tint); }
+    .slack-zoom-quote {
+      font-size: 18.5px; font-weight: 500; line-height: 1.48; color: var(--ink-1);
+      letter-spacing: -0.015em;
+    }
+    .read-bar-wrap {
+      display: flex; flex-direction: column; gap: 8px; padding-top: 6px;
+      border-top: 1px solid var(--hairline-soft);
+    }
+    .read-bar-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--ink-3);
+    }
+    .read-track { height: 5px; border-radius: 99px; background: var(--bg-strip); overflow: hidden; }
+    .read-fill { height: 100%; border-radius: 99px; background: var(--accent); transition: width 100ms linear; }
+
+    /* Docked Compact Dispatch Bar (After Zoom-In Shrinks Up) */
+    .dispatch-box {
+      border: 1px solid var(--hairline); background: var(--bg-subtle); border-radius: 12px;
+      padding: 12px 14px; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px;
+      animation: dockShrink 300ms var(--ease);
+    }
+    @keyframes dockShrink {
+      0% { opacity: 0.4; transform: translateY(28px) scale(1.04); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dispatch-box.is-wildcard { border-color: rgba(154, 91, 19, 0.34); background: #FDF8F2; }
+    .role-av-sm {
+      width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+      border: 1px solid var(--hairline);
+    }
+    .dispatch-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .dispatch-quote { margin-top: 3px; font-size: 13.5px; color: var(--ink-1); line-height: 1.46; }
+
+    .q-title { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--ink-1); line-height: 1.2; }
+    .q-choices { display: flex; flex-direction: column; gap: 9px; margin-top: 13px; }
+    .choice-card {
+      width: 100%; text-align: left; background: #FFFFFF; border: 1px solid var(--hairline-strong);
+      border-radius: 11px; padding: 13px 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease), transform 120ms var(--ease);
+      animation: choiceIn 220ms var(--ease) both;
+    }
+    .choice-card:nth-child(2) { animation-delay: 45ms; }
+    .choice-card:nth-child(3) { animation-delay: 90ms; }
+    @keyframes choiceIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .choice-card:hover:not(:disabled) { border-color: var(--accent); background: #F7F9FE; transform: translateY(-1px); }
+    .choice-card:disabled { cursor: default; opacity: 0.45; }
+    .choice-card.picked-pass { opacity: 1; border-color: var(--pass); background: #F2FBF5; }
+    .choice-card.picked-warn { opacity: 1; border-color: var(--warn); background: #FDF8F2; }
+    .choice-card.picked-fail { opacity: 1; border-color: var(--deny); background: #FEF3F3; }
+    .choice-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .choice-title { font-size: 14px; font-weight: 500; color: var(--ink-1); line-height: 1.38; }
+    .choice-tradeoff {
+      display: inline-block; width: fit-content;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+      padding: 2px 7px; border-radius: 5px; background: var(--bg-strip); color: var(--ink-2);
+    }
+    .choice-keycap {
+      width: 26px; height: 26px; border-radius: 6px; background: var(--bg-page);
+      border: 1px solid var(--hairline-strong); font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ==================== ITEM 4: ANIMATED REACTION EMOTES ON CONSEQUENCE ==================== */
+    .conseq-bar {
+      border-radius: 12px; padding: 14px 16px; border: 1px solid var(--hairline);
+      background: var(--bg-subtle); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .conseq-bar.is-pass { border-color: rgba(21, 128, 61, 0.30); background: #F2FBF5; }
+    .conseq-bar.is-warn { border-color: rgba(154, 91, 19, 0.30); background: #FDF8F2; }
+    .conseq-bar.is-fail { border-color: rgba(200, 30, 30, 0.30); background: #FEF3F3; }
+    .emote-badge {
+      position: relative; width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 24px;
+      background: #FFFFFF; border: 1px solid var(--hairline);
+      box-shadow: 0 4px 12px rgba(17, 21, 28, 0.08);
+    }
+    .emote-badge.is-pass { animation: emotePop 360ms cubic-bezier(0.18, 0.89, 0.32, 1.35); border-color: rgba(21, 128, 61, 0.28); }
+    .emote-badge.is-warn { animation: emoteWobble 420ms ease-in-out; border-color: rgba(154, 91, 19, 0.3); }
+    .emote-badge.is-fail { animation: emoteJolt 340ms ease-in-out; border-color: rgba(200, 30, 30, 0.34); }
+    .emote-spark {
+      position: absolute; top: -8px; right: -8px; font-size: 13px;
+      animation: sparkRise 600ms var(--ease) forwards;
+    }
+    @keyframes emotePop { 0% { transform: scale(0.45) rotate(-10deg); } 65% { transform: scale(1.14) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+    @keyframes emoteWobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 55% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
+    @keyframes emoteJolt { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px) scale(1.08); } 45% { transform: translateX(5px) scale(1.08); } 75% { transform: translateX(-3px); } }
+    @keyframes sparkRise { 0% { opacity: 0; transform: translateY(6px) scale(0.6); } 40% { opacity: 1; transform: translateY(-4px) scale(1.1); } 100% { opacity: 0; transform: translateY(-14px) scale(0.9); } }
+
+    .delta-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 6px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    }
+    .delta-up { background: var(--pass-tint); color: var(--pass); }
+    .delta-down { background: var(--deny-tint); color: var(--deny); }
+    .delta-flat { background: var(--bg-strip); color: var(--ink-2); }
+    .delta-speed { background: var(--accent-tint); color: var(--accent); }
+
+    /* ==================== ITEM 5: TIGHT, BALANCED RESULTS PAGE ==================== */
+    .res-verdict-band { padding-bottom: 14px; border-bottom: 1px solid var(--hairline-soft); }
+    .stamp-slam {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 7px;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em;
+      border: 1.5px solid currentColor;
+      animation: slamIn 260ms cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    @keyframes slamIn { 0% { opacity: 0; transform: scale(1.32) rotate(-3deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+    .stamp-slam.pass { color: var(--pass); background: #F2FBF5; }
+    .stamp-slam.warn { color: var(--warn); background: #FDF8F2; }
+    .stamp-slam.fail { color: var(--deny); background: #FEF3F3; }
+    .stamp-slam.accent { color: var(--accent); background: #F2F6FE; }
+
+    .stamp-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .stamp {
+      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      border: 1px solid var(--hairline); background: var(--bg-subtle); color: var(--ink-2);
+    }
+    .stamp.pass { border-color: rgba(21, 128, 61, 0.28); color: var(--pass); background: #F2FBF5; }
+    .stamp.fail { border-color: rgba(200, 30, 30, 0.28); color: var(--deny); background: #FEF3F3; }
+    .stamp.accent { border-color: rgba(23, 68, 184, 0.28); color: var(--accent); background: #F2F6FE; }
+
+    .res-showcase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+    .infographic-card {
+      background: var(--bg-subtle); border: 1px solid var(--hairline); border-radius: 12px;
+      padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .info-hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .share-col { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .share-card-mini {
+      flex: 1; border-radius: 12px; background: var(--bg-dark); color: #FFFFFF;
+      border: 1px solid var(--dark-hairline-strong); padding: 14px 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .share-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    /* Single-row aligned 3-button action bar (zero orphan wrapping!) */
+    .share-actions {
+      display: grid; grid-template-columns: 1.25fr 1fr auto; gap: 7px; align-items: center;
+    }
+    .share-actions .btn { padding: 0 10px; font-size: 12px; height: 34px; }
+
+    .bridge-card {
+      padding: 14px 16px; border-radius: 12px; border: 1px solid var(--hairline);
+      background: var(--bg-subtle); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* ==================== LOCKED DARK FOOTER ==================== */
+    .s5-band {
+      background: #0F131C; color: #FFFFFF; padding: 52px 0 38px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ft-grid { display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: 28px; }
+    .ft-col-h { font-size: 12px; font-weight: 600; color: #FFFFFF; margin-bottom: 12px; }
+    .ft-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #94A3B8; }
+    .ft-links a:hover { color: #FFFFFF; }
+    .ft-bottom {
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12px; color: #64748B;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .stat-float, .stamp-slam, .game-shell.shake, .map-arc, .map-shock,
+      .incoming-stage, .dispatch-box, .choice-card, .emote-badge, .emote-spark { animation: none !important; }
+      .choice-card:hover { transform: none !important; }
+    }
+    @media (max-width: 980px) {
+      .nav-row { display: none; }
+      .game-shell, .res-showcase-grid, .pb-grid, .ft-grid { grid-template-columns: 1fr; }
+      .c-main { padding: 22px 18px; }
+      .c-rail-map { height: 170px; }
+    }
+    @media (max-width: 720px) {
+      .br-desktop { display: none; }
+      .hdr-secondary-cta { display: none; }
+      .q-title { font-size: 20px; }
+      .slack-zoom-quote { font-size: 16px; }
+      .role-av-lg { width: 58px; height: 58px; }
+      .game-wrap { padding: 18px 0 46px; }
+    }
+  
+    /* ==================== UNIFIED VERLUNA LABS DARK HEADER ==================== */
+    .labs-nav {
+      position: sticky; top: 0; z-index: 60;
+      background: #0B0F17; border-bottom: 1px solid #232C3F;
+      contain: layout paint style;
+    }
+    .labs-nav-in {
+      max-width: 1240px; margin: 0 auto; padding: 13px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .labs-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; }
+    .labs-wordmark { height: 19px; width: auto; fill: #FFFFFF; display: block; }
+    .labs-div { width: 1px; height: 20px; background: #2A354D; }
+    .labs-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px;
+      background: #15213B; border: 1px solid #263D6E;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; color: #93C5FD; text-transform: uppercase;
+    }
+    .labs-badge svg { width: 12px; height: 12px; }
+    .labs-links { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 500; }
+    .labs-links a { color: #94A3B8; text-decoration: none; transition: color .14s ease; }
+    .labs-links a:hover { color: #FFFFFF; }
+    .labs-links a.active { color: #FFFFFF; position: relative; }
+    .labs-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -17px;
+      height: 2px; background: #60A5FA;
+    }
+    .labs-back {
+      font-size: 12px; color: #94A3B8 !important;
+      padding: 6px 11px; border-radius: 7px; border: 1px solid #253047; background: #121826;
+    }
+    .labs-back:hover { border-color: #3E4F73; color: #FFFFFF !important; }
+    @media (max-width: 720px) { .labs-links { display: none; } .labs-nav-in { padding: 12px 16px; } }
+
+  
+    /* PIXEL-LOCKED LABS HEADER PARITY WITH MAIN SITE (1180px, 66px height, 17px logo) */
+    .labs-nav { height: 66px !important; background: #0B0F17 !important; border-bottom: 1px solid #232C3F !important; }
+    .labs-nav-in { max-width: 1180px !important; height: 100% !important; padding: 0 24px !important; margin: 0 auto !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 24px !important; }
+    .labs-wordmark { height: 17px !important; width: auto !important; display: block !important; color: #FFFFFF !important; fill: #FFFFFF !important; }
+    .labs-links a.active::after { bottom: -24px !important; }
+    @media (max-width: 720px) { .labs-nav-in { padding: 0 16px !important; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <!-- Locked Single-Row Header -->
+  
+  <header class="labs-nav">
+    <div class="labs-nav-in">
+      <a class="labs-brand" href="/" aria-label="Verluna Labs Home">
+        <svg class="labs-wordmark" viewBox="52 241 738 113" fill="currentColor" aria-hidden="true">
+          <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+          <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+          <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+          <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+          <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+          <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+          <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+        </svg>
+        <span class="labs-div"></span>
+        <span class="labs-badge">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 2.5h4M7 2.5v3.8L3.6 12.2a1 1 0 0 0 .87 1.5h7.06a1 1 0 0 0 .87-1.5L9 6.3V2.5"/>
+            <path d="M5.3 10.5h5.4"/>
+          </svg>
+          LABS
+        </span>
+      </a>
+      <nav class="labs-links" aria-label="Verluna Labs tools">
+        <a href="/" class="labs-back">&larr; Main Site</a>
+        <a href="/survive-eu" class="active">Survive EU</a>
+        <a href="/tools/preflight">Inbox Check</a>
+        <a href="/tools/tco">CFO Cost Model</a>
+        <a href="/tools/scope-builder">Scope Builder</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Option C v4 Stage -->
+  <main class="game-wrap">
+    <div class="container">
+      <div id="game-shell" class="game-shell"></div>
+    </div>
+  </main>
+
+  <!-- Locked Dark Footer -->
+  <footer class="s5-band">
+    <div class="container">
+      <div class="ft-grid">
+        <div>
+          <div>
+            <svg style="height:17px;width:auto;display:block;color:#FFFFFF;" viewBox="52 241 738 113" fill="currentColor" aria-label="Verluna">
+              <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+              <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+              <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+              <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+              <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+              <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+              <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+            </svg>
+          </div>
+          <p style="font-size:12.5px;color:#94A3B8;margin-top:12px;max-width:280px;line-height:1.5;">Fixed-fee European GTM infrastructure built inside your own HubSpot or Attio. Engineered in Berlin, Germany.</p>
+        </div>
+        <div>
+          <div class="ft-col-h">Systems</div>
+          <ul class="ft-links">
+            <li><a href="/#pricing">EU Signal Engine</a></li>
+            <li><a href="/#pricing">Full GTM System</a></li>
+            <li><a href="/#pricing">Bespoke GTM Cockpit</a></li>
+            <li><a href="/#pricing">Reliability Pass</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-col-h">Verluna Lab</div>
+          <ul class="ft-links">
+            <li><a href="#top" onclick="return false">Survive EU (Demo)</a></li>
+            <li><a href="/tools/preflight">Company Inbox Health Check</a></li>
+            <li><a href="/tools/tco">12-Month CFO Cost Model</a></li>
+            <li><a href="/tools/scope-builder">EU Signal Engine Scope Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-col-h">Legal &amp; Trust</div>
+          <ul class="ft-links">
+            <li><a href="/impressum">Impressum (§ 5 DDG)</a></li>
+            <li><a href="/datenschutz">Datenschutz (DSGVO)</a></li>
+            <li><a href="/datenschutz#avv">Art. 28 GDPR AVV</a></li>
+            <li><a href="/proof">Proof &amp; Benchmarks</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span>&copy; 2026 Verluna, Berlin, Germany.</span>
+        <span>Educational GTM engineering simulation · Not individualized legal advice</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    /* ==================== HEADER POPOVER ==================== */
+    function togglePop(btn) {
+      const menu = document.getElementById('pop-tools');
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function closePops() {
+      const menu = document.getElementById('pop-tools');
+      if (menu) menu.classList.remove('open');
+    }
+    document.addEventListener('click', (e) => { if (!e.target.closest('.pop-wrap')) closePops(); });
+
+    /* ==================== SYNTHESIZED MECHANICAL AUDIO ==================== */
+    let audioCtx = null;
+    let soundMuted = false;
+
+    function playTone(type) {
+      if (soundMuted) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'ping') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(680, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.start(now); osc.stop(now + 0.12);
+        } else if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.032);
+          gain.gain.setValueAtTime(0.038, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+          osc.start(now); osc.stop(now + 0.04);
+        } else if (type === 'pass') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.07);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (type === 'rescue') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(587.33, now + 0.06);
+          osc.frequency.setValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === 'warn') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.linearRampToValueAtTime(230, now + 0.14);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now); osc.stop(now + 0.17);
+        } else if (type === 'fail' || type === 'stamp') {
+          osc.type = type === 'stamp' ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime(type === 'stamp' ? 140 : 185, now);
+          osc.frequency.exponentialRampToValueAtTime(type === 'stamp' ? 58 : 85, now + 0.22);
+          gain.gain.setValueAtTime(0.065, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.25);
+        }
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundMuted = !soundMuted;
+      if (!soundMuted) playTone('click');
+      render(false);
+    }
+
+    /* ==================== EMOTE REACTION MAP (SWAPPABLE FOR CUSTOM HUMAN EMOTES) ==================== */
+    const REACTION_EMOTES = {
+      speedPass: { icon: '⚡', spark: '✨', label: 'Fast & clean' },
+      pass: { icon: '🛡️', spark: '✓', label: 'Guardrails held' },
+      warn: { icon: '😬', spark: '⚠️', label: 'Margin leaked' },
+      fail: { icon: '🚨', spark: '🔥', label: 'Critical incident' }
+    };
+
+    /* ==================== PERSONAL BEST STORAGE ==================== */
+    const PB_KEY = 'verluna_survive_eu_pb_v4';
+    function loadPB() {
+      try {
+        const raw = localStorage.getItem(PB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { bestPipeline: 0, fastestClean: null, bestIndex: 0, endings: [] };
+    }
+    function savePB(pb) {
+      try { localStorage.setItem(PB_KEY, JSON.stringify(pb)); } catch (_) {}
+    }
+
+    /* ==================== 3 STARTING PLAYBOOKS (BULLETED & COLOR-CODED) ==================== */
+    const PLAYBOOKS = {
+      bootstrap: {
+        id: 'bootstrap',
+        name: 'Bootstrap',
+        tag: 'Balanced',
+        budget: 42000,
+        domain: 100,
+        legal: 100,
+        quota: 320000,
+        pipeMult: 1.1,
+        legalFloor: 0,
+        bullets: [
+          { type: 'spec', sym: '•', text: 'EUR 42k cash · 320k quota' },
+          { type: 'pro', sym: '+', text: '100% clean domain & legal' },
+          { type: 'pro', sym: '+', text: '1.1x lean deal efficiency' }
+        ]
+      },
+      vc: {
+        id: 'vc',
+        name: 'VC Blitzscaler',
+        tag: 'High Quota',
+        budget: 75000,
+        domain: 78,
+        legal: 95,
+        quota: 450000,
+        pipeMult: 1.25,
+        legalFloor: 0,
+        bullets: [
+          { type: 'pro', sym: '+', text: 'EUR 75k cash war chest' },
+          { type: 'risk', sym: '!', text: '78% bruised domain start' },
+          { type: 'hard', sym: '!', text: '450k steep Board quota' }
+        ]
+      },
+      dach: {
+        id: 'dach',
+        name: 'DACH Enterprise',
+        tag: 'Strict Law',
+        budget: 50000,
+        domain: 100,
+        legal: 100,
+        quota: 380000,
+        pipeMult: 1.35,
+        legalFloor: 55,
+        bullets: [
+          { type: 'pro', sym: '+', text: '1.35x enterprise deal ACV' },
+          { type: 'spec', sym: '•', text: 'EUR 50k cash · 380k quota' },
+          { type: 'hard', sym: '!', text: '55% strict legal audit floor' }
+        ]
+      }
+    };
+
+    /* ==================== EUROPEAN MAP BEACONS ==================== */
+    const CITIES = [
+      { id: 'lon', name: 'LDN', x: 35, y: 45 },
+      { id: 'par', name: 'PAR', x: 43, y: 58 },
+      { id: 'ams', name: 'AMS', x: 48, y: 41 },
+      { id: 'ber', name: 'BER', x: 58, y: 42 },
+      { id: 'zur', name: 'ZRH', x: 53, y: 59 },
+      { id: 'sto', name: 'STO', x: 62, y: 22 }
+    ];
+
+    /* ==================== 12-SCENARIO EUROPEAN GTM POOL (6 DRAFTED PER RUN, 4-5 CHOICES EACH, 3 SAMPLED) ==================== */
+    /* Every choice is matched in length (~14-22 words) with neutral tactical tags so players must read and judge. */
+    const SCENARIO_POOL = [
+      {
+        id: 'deliverability_primary',
+        tag: 'Deliverability',
+        sender: 'Rex · VP Sales',
+        avatar: '/avatars/vp_sales.jpg',
+        channel: '#gtm-launch',
+        title: 'The Friday Outbound Deadline',
+        quote: () => '"Board wants 4,000 outbound emails live by Friday. IT says new sending domains take three weeks. Which rollout do we approve?"',
+        goodChoices: [
+          {
+            label: 'Register two lookalike domains, authenticate SPF, DKIM, and DMARC, and warm six inboxes for three weeks before launch.',
+            tradeoff: 'Infra Rollout',
+            tier: 'pass',
+            deltas: { budget: -4500, domain: 0, legal: 0, pipeline: 58000 },
+            log: '[PASS] Isolated fleet passed SPF/DKIM checks at 25/inbox/day. Corporate domain stayed untouched.',
+            beaconEffect: { lon: 'pass', sto: 'pass' },
+            mapPulse: 'route'
+          },
+          {
+            label: 'Delay the blast by 21 days to warm dedicated secondary domains and keep outbound strictly isolated from corporate mail.',
+            tradeoff: 'Phased Launch',
+            tier: 'pass',
+            deltas: { budget: -4500, domain: 0, legal: 0, pipeline: 58000 },
+            log: '[PASS] Warmup completed cleanly. Primary billing and customer emails stayed at 99.6% inbox placement.',
+            beaconEffect: { lon: 'pass', sto: 'pass' },
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Send from your primary corporate domain at 800 emails per day so sales hits Friday pipeline targets immediately.',
+            tradeoff: 'Direct Launch',
+            tier: 'warn',
+            deltas: { budget: -1500, domain: -35, legal: 0, pipeline: 92000 },
+            plantBomb: { type: 'spam', label: 'SPAM TRAP (LATER)', triggerOffset: 3 },
+            log: '[RISK] Early replies landed, but corporate invoices are starting to slip into Gmail Spam.',
+            beaconEffect: { lon: 'warn', par: 'warn', ber: 'warn' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Lease 40 pre-warmed reseller mailboxes from a cold-email agency and split the 4,000 sends across them tonight.',
+            tradeoff: 'Agency Fleet',
+            tier: 'fail',
+            deltas: { budget: -8000, domain: -60, legal: -20, pipeline: 35000 },
+            plantBomb: { type: 'spam', label: 'TENANT BLOCK', triggerOffset: 2 },
+            log: '[CRITICAL] Shared reseller IP reputation triggered a Microsoft 365 tenant block in 36 hours.',
+            beaconEffect: { lon: 'fail', par: 'fail', sto: 'fail', ber: 'fail' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Route the 4,000 cold prospects through your existing marketing newsletter subdomain to reuse its domain age.',
+            tradeoff: 'Subdomain Reuse',
+            tier: 'fail',
+            deltas: { budget: -2500, domain: -45, legal: -10, pipeline: 40000 },
+            log: '[ALERT] Cold bounces poisoned your root domain reputation and stalled product onboarding emails.',
+            beaconEffect: { lon: 'fail', par: 'warn' },
+            mapPulse: 'shock'
+          }
+        ]
+      },
+      {
+        id: 'dach_jurisdiction',
+        tag: 'EU Jurisdiction',
+        sender: 'Clara · General Counsel',
+        avatar: '/avatars/counsel.jpg',
+        channel: '#legal-dach',
+        title: 'The Berlin & Zurich Sequence',
+        quote: () => '"Growth uploaded 2,500 German GmbH and Swiss AG executives for an automated email and LinkedIn push. How should we route them?"',
+        goodChoices: [
+          {
+            label: 'Block automated cold outreach to DACH and Nordics by default, routing those accounts to warm opt-in while prospecting UK and France.',
+            tradeoff: 'Tiered Routing',
+            tier: 'pass',
+            deltas: { budget: -2500, domain: 0, legal: 0, pipeline: 85000 },
+            log: '[PASS] 1,140 Tier-1 leads routed to warm opt-in; 1,360 Tier-2 leads entered verified outbound.',
+            beaconEffect: { ber: 'guard', zur: 'guard', ams: 'guard', lon: 'pass', par: 'pass', sto: 'pass' },
+            mapPulse: 'route'
+          },
+          {
+            label: 'Enforce a strict country gate that halts cold DACH sends and limits automated sequences strictly to verified Tier-2 B2B markets.',
+            tradeoff: 'Geo Policy',
+            tier: 'pass',
+            deltas: { budget: -2500, domain: 0, legal: 0, pipeline: 85000 },
+            log: '[PASS] Zero unlawful DACH sends left the stack. Tier-2 markets generated clean SQLs.',
+            beaconEffect: { ber: 'guard', zur: 'guard', ams: 'guard', lon: 'pass', par: 'pass', sto: 'pass' },
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Launch the full automated email and LinkedIn sequence across Germany and Switzerland with a standard unsubscribe footer.',
+            tradeoff: 'Full TAM Push',
+            tier: 'fail',
+            deltas: { budget: -12000, domain: 0, legal: -60, pipeline: 60000 },
+            log: '[CRITICAL] German UWG §7 cease-and-desist received. Swiss Art. 23 UWG liability flagged.',
+            beaconEffect: { ber: 'fail', zur: 'fail', ams: 'fail' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Pause cold email in Germany, but run automated LinkedIn sales DMs to the same GmbH list instead of email.',
+            tradeoff: 'Social Channel',
+            tier: 'warn',
+            deltas: { budget: -5000, domain: 0, legal: -30, pipeline: 45000 },
+            plantBomb: { type: 'uwg', label: 'UWG AUDIT', triggerOffset: 2 },
+            log: '[ALERT] German courts classify unsolicited LinkedIn sales DMs as unlawful electronic mail under UWG §7.',
+            beaconEffect: { ber: 'fail', zur: 'warn' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Have SDRs send the German sequence manually from personal Gmail accounts so corporate domains stay separate.',
+            tradeoff: 'Manual Workaround',
+            tier: 'fail',
+            deltas: { budget: -6000, domain: -15, legal: -45, pipeline: 25000 },
+            log: '[CRITICAL] Unsolicited B2B outreach in Germany violates UWG §7 regardless of manual sending.',
+            beaconEffect: { ber: 'fail', zur: 'fail' },
+            mapPulse: 'shock'
+          }
+        ]
+      },
+      {
+        id: 'enrichment_burn',
+        tag: 'Unit Economics',
+        sender: 'Otto · CFO',
+        avatar: '/avatars/cfo.jpg',
+        channel: '#finance-burn',
+        title: 'The Enrichment Credit Bill',
+        quote: (st) => st.domain < 80
+          ? '"On top of our domain issues, our enrichment table just burned EUR 1,450 this month running five APIs on every raw row. What changes?"'
+          : '"Our enrichment workspace just burned EUR 1,450 this month calling five data APIs and an LLM on every raw contact. What is the fix?"',
+        goodChoices: [
+          {
+            label: 'Filter out non-ICP and personal domains first, then run a three-provider cascading waterfall with a hard monthly credit ceiling.',
+            tradeoff: 'Waterfall Cap',
+            tier: 'pass',
+            deltas: { budget: -3500, domain: 0, legal: 0, pipeline: 78000 },
+            log: '[PASS] Provider 1 hits 60%; residual lookups drop 68%. Effective cost locked at EUR 0.11/lead.',
+            mapPulse: 'route'
+          },
+          {
+            label: 'Move enrichment into a visual EU workflow that stops on first verified email match and enforces strict monthly spend caps.',
+            tradeoff: 'Lean Pipeline',
+            tier: 'pass',
+            deltas: { budget: -3500, domain: 0, legal: 0, pipeline: 78000 },
+            log: '[PASS] Monthly tool spend dropped from EUR 1,450 to EUR 340 with zero drop in verified dials.',
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Keep auto-top-up active across all five providers so account executives always receive maximum firmographic detail.',
+            tradeoff: 'Max Coverage',
+            tier: 'fail',
+            deltas: { budget: -16000, domain: 0, legal: 0, pipeline: 55000 },
+            log: '[BURN] Auto-top-up burned EUR 16k re-enriching duplicate records and non-ICP Gmail rows.'
+          },
+          {
+            label: 'Cancel all paid enrichment APIs immediately and ask account executives to verify prospect emails manually on LinkedIn.',
+            tradeoff: 'Zero Tool Spend',
+            tier: 'warn',
+            deltas: { budget: -1000, domain: 0, legal: 0, pipeline: -25000 },
+            log: '[DRAG] Senior AEs lost 11 hours per week to manual copy-pasting. Pipeline velocity stalled.'
+          },
+          {
+            label: 'Purchase a bulk 50,000-row static European contact CSV from a data broker to replace live API lookups.',
+            tradeoff: 'Static List',
+            tier: 'fail',
+            deltas: { budget: -7500, domain: -30, legal: -20, pipeline: 20000 },
+            log: '[ALERT] 19% of static broker emails bounced immediately, tripping spam filters across two domains.'
+          }
+        ]
+      },
+      {
+        id: 'ai_sdr_governance',
+        tag: 'CRM Governance',
+        sender: 'Kai · Head of RevOps',
+        avatar: '/avatars/revops.jpg',
+        channel: '#hubspot-ops',
+        title: 'The Autonomous AI SDR Pilot',
+        quote: () => '"A vendor wants full HubSpot write access so their AI SDR can update deal stages and reply to European prospects overnight. Your call?"',
+        goodChoices: [
+          {
+            label: 'Restrict AI outputs strictly to dedicated draft CRM properties and require explicit rep approval before any bulk CRM write.',
+            tradeoff: 'Draft Staging',
+            tier: 'pass',
+            deltas: { budget: -3000, domain: 0, legal: 0, pipeline: 92000 },
+            log: '[PASS] Zero production deal fields overwritten. Reps review clean pre-call briefs in 20 seconds.',
+            mapPulse: 'route'
+          },
+          {
+            label: 'Isolate AI research into read-only account dossiers inside HubSpot while keeping all live prospect replies human-approved.',
+            tradeoff: 'Supervised Ops',
+            tier: 'pass',
+            deltas: { budget: -3000, domain: 0, legal: 0, pipeline: 92000 },
+            log: '[PASS] Clean rep-approved follow-ups boosted reply quality with zero CRM corruption.',
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Grant full HubSpot admin permissions and turn on autonomous overnight replies to maximize speed-to-lead across time zones.',
+            tradeoff: 'Full Autonomy',
+            tier: 'fail',
+            deltas: { budget: 0, domain: -25, legal: -25, pipeline: -65000 },
+            log: '[MELTDOWN] Bot overwrote a EUR 120k renewal to Closed Lost and emailed a churned customer.',
+            beaconEffect: { lon: 'warn', par: 'fail' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Route every single AI email draft into a shared Slack channel for real-time manual click approval by account executives.',
+            tradeoff: 'Slack Queue',
+            tier: 'warn',
+            deltas: { budget: -4500, domain: 0, legal: 0, pipeline: 15000 },
+            log: '[FATIGUE] 140 Slack pings per day caused AEs to mute the channel by Wednesday.'
+          },
+          {
+            label: 'Let the AI agent write directly into HubSpot contact notes and lifecycle stages, but disable outbound email replies.',
+            tradeoff: 'Partial Write',
+            tier: 'warn',
+            deltas: { budget: -4000, domain: 0, legal: -10, pipeline: 20000 },
+            log: '[DRIFT] Unchecked lifecycle overwrites corrupted attribution reports and triggered duplicate alerts.'
+          }
+        ]
+      },
+      {
+        id: 'webhook_burst',
+        tag: 'Reliability',
+        sender: 'Maya · Event Marketing',
+        avatar: '/avatars/marketing.jpg',
+        channel: '#berlin-summit',
+        title: 'The 450-Lead Summit Burst',
+        quote: () => '"Our booth just scanned 450 badge leads at once. Our weekend Zapier script is queued to push all 450 directly into HubSpot. Go or refactor?"',
+        goodChoices: [
+          {
+            label: 'Buffer the webhook burst through an idempotent queue with exponential backoff and multi-key company and email deduplication.',
+            tradeoff: 'Queued Sync',
+            tier: 'pass',
+            deltas: { budget: -2500, domain: 0, legal: 0, pipeline: 82000 },
+            log: '[PASS] 450/450 leads synced cleanly in 14 seconds. Zero dropped leads, zero duplicates.',
+            mapPulse: 'route'
+          },
+          {
+            label: 'Throttle ingestion into batched EU worker queues with deterministic dedupe keys so HubSpot rate limits never drop hot leads.',
+            tradeoff: 'Batched Worker',
+            tier: 'pass',
+            deltas: { budget: -2500, domain: 0, legal: 0, pipeline: 82000 },
+            log: '[PASS] Every summit lead routed to the right AE within 90 seconds with zero HTTP 429 drops.',
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Let the weekend Zapier script fire all 450 requests immediately so sales reps receive alerts before leaving the venue.',
+            tradeoff: 'Instant Push',
+            tier: 'fail',
+            deltas: { budget: -4000, domain: -10, legal: 0, pipeline: -35000 },
+            log: '[HTTP 429] HubSpot rate limits dropped 112 hot badge leads silently and created 48 duplicates.'
+          },
+          {
+            label: 'Hold the badge export until Monday afternoon and let regional sales managers split the CSV manually in Google Sheets.',
+            tradeoff: 'Manual CSV',
+            tier: 'warn',
+            deltas: { budget: 0, domain: 0, legal: 0, pipeline: -20000 },
+            log: '[LAG] 68-hour speed-to-lead delay let competitors book the top 12 enterprise demos first.'
+          },
+          {
+            label: 'Upload the raw badge CSV straight into your cold outbound sequencer tonight without matching against active CRM deals.',
+            tradeoff: 'Direct Sequence',
+            tier: 'fail',
+            deltas: { budget: -1500, domain: -20, legal: -15, pipeline: 15000 },
+            log: '[ALERT] Sequencer blasted 19 existing customers and 3 active renewal threads with cold intros.'
+          }
+        ]
+      },
+      {
+        id: 'board_attribution',
+        tag: 'Board Proof',
+        sender: 'Vera · CEO',
+        avatar: '/avatars/ceo.jpg',
+        channel: '#board-prep',
+        title: 'The Board Attribution Audit',
+        quote: (st) => st.pipeline < st.quota
+          ? '"We are still under Board quota and investors want proof outbound is real before next month. What do we present?"'
+          : '"Pipeline looks strong, and the board wants rigorous proof outbound caused these deals before approving Q2 budget."',
+        goodChoices: [
+          {
+            label: 'Present objective hygiene metrics now alongside a deterministic 90/10 holdout cohort designed to measure lift over 90 days.',
+            tradeoff: 'Holdout Design',
+            tier: 'pass',
+            deltas: { budget: 0, domain: 0, legal: 0, pipeline: 72000 },
+            log: '[PASS] Board approved Q2 expansion based on verified hygiene and an honest 90-day holdout.',
+            mapPulse: 'route'
+          },
+          {
+            label: 'Show verified bounce and routing integrity today while committing to a clean 90-day control group for incremental pipeline proof.',
+            tradeoff: 'Control Cohort',
+            tier: 'pass',
+            deltas: { budget: 0, domain: 0, legal: 0, pipeline: 72000 },
+            log: '[PASS] CFO backed the transparent methodology and unlocked full Q2 outbound budget.',
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Run a two-week A/B split across 80 accounts and present the early +400% reply variance as statistical pipeline proof.',
+            tradeoff: 'Rapid A/B',
+            tier: 'warn',
+            deltas: { budget: -3000, domain: 0, legal: -10, pipeline: 10000 },
+            log: '[THEATER] CFO spotted the underpowered sample size (n=80) in ten seconds. Credibility hit.'
+          },
+          {
+            label: 'Retain an external RevOps agency at EUR 10k per month to assemble a 40-slide multi-touch attribution model.',
+            tradeoff: 'Agency Model',
+            tier: 'fail',
+            deltas: { budget: -18000, domain: 0, legal: 0, pipeline: 0 },
+            log: '[LOCK-IN] Six-month agency retainer drained cash while adding zero new qualified pipeline.'
+          },
+          {
+            label: 'Credit every closed-won deal touched by any outbound email in the last 90 days as 100% outbound-sourced revenue.',
+            tradeoff: 'First-Touch Credit',
+            tier: 'warn',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: -15000 },
+            log: '[FRICTION] Marketing challenged the inflated numbers mid-meeting and stalled budget sign-off.'
+          }
+        ]
+      },
+      {
+        id: 'doi_safelinks',
+        tag: 'Opt-In Infra',
+        sender: 'Clara · General Counsel',
+        avatar: '/avatars/counsel.jpg',
+        channel: '#legal-dach',
+        title: 'The SafeLinks Opt-In Glitch',
+        quote: () => '"Our German double opt-in confirmation links are getting auto-clicked by corporate Microsoft SafeLinks scanners before humans even open the email."',
+        goodChoices: [
+          {
+            label: 'Switch confirmation links to a two-step POST confirmation page so security scanners can never auto-confirm opt-in consent.',
+            tradeoff: 'POST Confirm',
+            tier: 'pass',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: 64000 },
+            log: '[PASS] SafeLinks-proof POST DOI preserved valid audit timestamps for German opt-in proof.',
+            beaconEffect: { ber: 'guard', zur: 'guard' },
+            mapPulse: 'route'
+          },
+          {
+            label: 'Replace one-click GET verification URLs with an explicit button-click confirmation page that logs verified human consent.',
+            tradeoff: 'Human Gate',
+            tier: 'pass',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: 64000 },
+            log: '[PASS] Eliminated false bot opt-ins and kept German consent logs court-defensible.',
+            beaconEffect: { ber: 'guard', zur: 'guard' },
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Keep the one-click GET link live because the extra auto-confirmations boost our reported German opt-in conversion rate.',
+            tradeoff: 'Keep Funnel',
+            tier: 'fail',
+            deltas: { budget: -3000, domain: -10, legal: -35, pipeline: 40000 },
+            plantBomb: { type: 'uwg', label: 'INVALID DOI AUDIT', triggerOffset: 2 },
+            log: '[ALERT] Unverified bot clicks invalidated DACH opt-in records during a compliance complaint.',
+            beaconEffect: { ber: 'fail' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Remove double opt-in entirely for German B2B forms and rely on a pre-checked newsletter consent box instead.',
+            tradeoff: 'Single Opt-In',
+            tier: 'fail',
+            deltas: { budget: -1000, domain: 0, legal: -45, pipeline: 50000 },
+            log: '[CRITICAL] Pre-checked consent boxes violate German UWG §7 and GDPR Art. 7 standards.',
+            beaconEffect: { ber: 'fail', zur: 'fail' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Require German leads to reply with a manual confirmation phrase by email before entering any nurture sequence.',
+            tradeoff: 'Reply Confirm',
+            tier: 'warn',
+            deltas: { budget: -1000, domain: 0, legal: 0, pipeline: -18000 },
+            log: '[DROP-OFF] 74% of warm German inbound buyers abandoned the manual reply step.'
+          }
+        ]
+      },
+      {
+        id: 'nordic_linkedin_bot',
+        tag: 'Channel Risk',
+        sender: 'Rex · VP Sales',
+        avatar: '/avatars/vp_sales.jpg',
+        channel: '#nordics-growth',
+        title: 'The Nordic LinkedIn Cloud Bot',
+        quote: () => '"A growth agency pitched a cloud bot that logs into our 8 AEs LinkedIn cookies to send 600 automated DMs per week across Sweden, Denmark, and Norway."',
+        goodChoices: [
+          {
+            label: 'Reject cookie-scraping bots, keep Denmark and Norway on warm inbound, and run verified B2B email outreach in Sweden only.',
+            tradeoff: 'Compliant Split',
+            tier: 'pass',
+            deltas: { budget: -2500, domain: 0, legal: 0, pipeline: 74000 },
+            log: '[PASS] Sweden verified outbound booked 14 demos while AE LinkedIn accounts stayed 100% safe.',
+            beaconEffect: { sto: 'pass' },
+            mapPulse: 'route'
+          },
+          {
+            label: 'Keep AE LinkedIn outreach strictly manual for warm accounts while running role-relevant email sequences into Sweden and Finland.',
+            tradeoff: 'Clean Channel',
+            tier: 'pass',
+            deltas: { budget: -2500, domain: 0, legal: 0, pipeline: 74000 },
+            log: '[PASS] Zero LinkedIn account bans and clean Nordic pipeline across Sweden and Finland.',
+            beaconEffect: { sto: 'pass' },
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Connect all eight AE LinkedIn cookies to the cloud bot immediately to capture Nordic decision-makers before Q3.',
+            tradeoff: 'Scale Automation',
+            tier: 'fail',
+            deltas: { budget: -6000, domain: 0, legal: -35, pipeline: 45000 },
+            log: '[CRITICAL] LinkedIn restricted 5 of 8 AE profiles and Denmark flagged unsolicited DM rules.',
+            beaconEffect: { sto: 'fail' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Create four synthetic SDR LinkedIn personas using stock photos so the agency bot never touches real AE profiles.',
+            tradeoff: 'Burner Profiles',
+            tier: 'fail',
+            deltas: { budget: -5000, domain: -10, legal: -30, pipeline: 20000 },
+            log: '[ALERT] Enterprise buyers exposed the fake profiles publicly, damaging brand trust across Nordics.'
+          },
+          {
+            label: 'Run the cloud bot only on the founder LinkedIn profile at half speed to test reply rates across Denmark and Norway.',
+            tradeoff: 'Founder Pilot',
+            tier: 'warn',
+            deltas: { budget: -3500, domain: 0, legal: -25, pipeline: 30000 },
+            log: '[ALERT] LinkedIn locked the founder profile for 14 days right before a Series A press announcement.'
+          }
+        ]
+      },
+      {
+        id: 'uk_fr_role_relevance',
+        tag: 'Targeting',
+        sender: 'Maya · Event Marketing',
+        avatar: '/avatars/marketing.jpg',
+        channel: '#uk-fr-outbound',
+        title: 'The UK & France Broad Scrape',
+        quote: () => '"We can scrape every employee at 1,200 UK and French SaaS companies to hit volume fast, or narrow down to verified VP titles. Which list runs?"',
+        goodChoices: [
+          {
+            label: 'Filter strictly to role-relevant VP and Head titles with transparent GDPR Art. 14 notice and one-click opt-out suppression.',
+            tradeoff: 'Role-Verified',
+            tier: 'pass',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: 84000 },
+            log: '[PASS] UK PECR and French CNIL B2B role-relevance standards met; reply rate hit 4.8%.',
+            beaconEffect: { lon: 'pass', par: 'pass' },
+            mapPulse: 'route'
+          },
+          {
+            label: 'Restrict outreach to verified functional buyers in UK and France with clear data-source disclosure and instant suppression.',
+            tradeoff: 'Targeted ICP',
+            tier: 'pass',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: 84000 },
+            log: '[PASS] Clean Tier-2 targeting kept spam complaints under 0.05% across London and Paris.',
+            beaconEffect: { lon: 'pass', par: 'pass' },
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Email every employee at all 1,200 companies including HR and interns so internal forwards surface the right buyer.',
+            tradeoff: 'Org-Wide Blast',
+            tier: 'fail',
+            deltas: { budget: -3000, domain: -30, legal: -30, pipeline: 35000 },
+            log: '[CRITICAL] Non-role-relevant blasts violated French CNIL B2B rules and spiked spam reports.',
+            beaconEffect: { par: 'fail', lon: 'warn' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Include sole traders and personal Gmail addresses in the UK list to expand total reachable contacts by 40%.',
+            tradeoff: 'Expanded TAM',
+            tier: 'fail',
+            deltas: { budget: -2500, domain: -20, legal: -35, pipeline: 30000 },
+            log: '[ALERT] UK PECR restricts cold email to sole traders and personal accounts; ICO complaint filed.',
+            beaconEffect: { lon: 'fail' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Strip out the opt-out link and privacy notice so the cold emails look more like casual one-to-one founder notes.',
+            tradeoff: 'Plain-Text Look',
+            tier: 'warn',
+            deltas: { budget: -1000, domain: -15, legal: -25, pipeline: 45000 },
+            log: '[ALERT] Missing GDPR Art. 14 notice and opt-out mechanism triggered immediate DPO escalations.'
+          }
+        ]
+      },
+      {
+        id: 'crm_duplicate_merge',
+        tag: 'CRM Hygiene',
+        sender: 'Kai · Head of RevOps',
+        avatar: '/avatars/revops.jpg',
+        channel: '#hubspot-ops',
+        title: 'The Subsidiary Collision',
+        quote: () => '"Our enrichment script matched Siemens Energy and Siemens Healthineers by fuzzy company name and is about to merge 140 active AE contacts."',
+        goodChoices: [
+          {
+            label: 'Halt fuzzy name matching and enforce deterministic domain plus normalized email idempotency keys before any CRM merge.',
+            tradeoff: 'Deterministic Key',
+            tier: 'pass',
+            deltas: { budget: -2500, domain: 0, legal: 0, pipeline: 76000 },
+            log: '[PASS] Separate EU subsidiaries stayed cleanly isolated. Zero active AE deals disrupted.',
+            mapPulse: 'route'
+          },
+          {
+            label: 'Route uncertain subsidiary matches into a human review queue while locking automated syncs to exact root-domain keys.',
+            tradeoff: 'Review Gate',
+            tier: 'pass',
+            deltas: { budget: -2500, domain: 0, legal: 0, pipeline: 76000 },
+            log: '[PASS] RevOps resolved 14 edge cases cleanly in 10 minutes with zero lost account ownership.',
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Approve the fuzzy auto-merge across all 140 contacts so duplicate counts drop before the Friday RevOps dashboard review.',
+            tradeoff: 'Auto-Merge',
+            tier: 'fail',
+            deltas: { budget: -5000, domain: 0, legal: -10, pipeline: -55000 },
+            log: '[MELTDOWN] Merged two separate enterprise buying committees; two AEs pitched the wrong legal entity.'
+          },
+          {
+            label: 'Disable CRM deduplication completely and let outbound create fresh contact records for every new campaign wave.',
+            tradeoff: 'Append Only',
+            tier: 'warn',
+            deltas: { budget: -4000, domain: -15, legal: -10, pipeline: -15000 },
+            log: '[BLOAT] 38% duplicate rate caused prospects to receive three overlapping sequences simultaneously.'
+          },
+          {
+            label: 'Delete all contacts without recent email opens before running the merge to shrink the dataset quickly.',
+            tradeoff: 'Bulk Purge',
+            tier: 'fail',
+            deltas: { budget: -3000, domain: 0, legal: -15, pipeline: -40000 },
+            log: '[LOSS] Bulk purge wiped 22 active enterprise champions and erased global opt-out suppression flags.'
+          }
+        ]
+      },
+      {
+        id: 'eu_ai_act_transparency',
+        tag: 'AI Governance',
+        sender: 'Clara · General Counsel',
+        avatar: '/avatars/counsel.jpg',
+        channel: '#ai-compliance',
+        title: 'The AI Voice Clone Pitch',
+        quote: () => '"Sales wants to deploy AI-cloned founder voice notes and deepfake video intros to European prospects without disclosing they are synthetic."',
+        goodChoices: [
+          {
+            label: 'Skip undisclosed deepfakes, document AI literacy and Art. 50 transparency rules, and keep AI strictly in internal research drafts.',
+            tradeoff: 'Transparent AI',
+            tier: 'pass',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: 70000 },
+            log: '[PASS] Clean EU AI Act Art. 4/50 handover note completed. Enterprise security reviews passed.',
+            mapPulse: 'route'
+          },
+          {
+            label: 'Use AI strictly for internal account research and rep-edited text drafts while keeping all buyer-facing video and voice authentic.',
+            tradeoff: 'Internal Copilot',
+            tier: 'pass',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: 70000 },
+            log: '[PASS] Authentic rep outreach paired with fast AI research lifted enterprise demo rates cleanly.',
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Launch undisclosed AI founder voice clones across UK and DACH prospects to stand out in crowded enterprise inboxes.',
+            tradeoff: 'Synthetic Voice',
+            tier: 'fail',
+            deltas: { budget: -6000, domain: -10, legal: -40, pipeline: 30000 },
+            log: '[CRITICAL] Buyers spotted the synthetic voice immediately; EU AI Act Art. 50 transparency flagged.',
+            beaconEffect: { ber: 'fail', lon: 'warn' },
+            mapPulse: 'shock'
+          },
+          {
+            label: 'Deploy AI deepfake video intros for every Tier-2 prospect and bury a tiny synthetic disclosure in the email footer.',
+            tradeoff: 'Footer Disclosure',
+            tier: 'warn',
+            deltas: { budget: -5000, domain: -10, legal: -20, pipeline: 20000 },
+            log: '[BACKLASH] C-level buyers called out the uncanny AI video on LinkedIn; reply rates tanked.'
+          },
+          {
+            label: 'Ban all AI tools across the entire GTM team, including internal account research and call summarization.',
+            tradeoff: 'Total AI Ban',
+            tier: 'warn',
+            deltas: { budget: -1000, domain: 0, legal: 0, pipeline: -20000 },
+            log: '[DRAG] Reps spent 6 extra hours per week manually prepping account briefs.'
+          }
+        ]
+      },
+      {
+        id: 'zapier_sprawl',
+        tag: 'Architecture',
+        sender: 'Otto · CFO',
+        avatar: '/avatars/cfo.jpg',
+        channel: '#stack-audit',
+        title: 'The 14-Zap Black Box',
+        quote: () => '"Our previous agency left 14 chained Zapier scripts inside their own account. Every time an API hiccups, leads vanish silently. What is the play?"',
+        goodChoices: [
+          {
+            label: 'Consolidate into visual client-owned n8n Cloud EU workflows with error alerts, retries, and full runbook handover.',
+            tradeoff: 'Owned Stack',
+            tier: 'pass',
+            deltas: { budget: -3800, domain: 0, legal: 0, pipeline: 80000 },
+            log: '[PASS] 14 brittle zaps consolidated into 3 visual EU workflows owned 100% inside your account.',
+            mapPulse: 'route'
+          },
+          {
+            label: 'Migrate all routing into your own EU workflow workspace with dead-letter logging so RevOps can inspect every node live.',
+            tradeoff: 'Client Migration',
+            tier: 'pass',
+            deltas: { budget: -3800, domain: 0, legal: 0, pipeline: 80000 },
+            log: '[PASS] Zero agency lock-in, 70% lower task fees, and instant visibility when any webhook fails.',
+            mapPulse: 'route'
+          }
+        ],
+        trapChoices: [
+          {
+            label: 'Keep paying the agency EUR 5,500 per month to maintain the 14 Zaps inside their workspace so nothing changes this quarter.',
+            tradeoff: 'Keep Retainer',
+            tier: 'fail',
+            deltas: { budget: -16500, domain: 0, legal: 0, pipeline: 25000 },
+            log: '[LOCK-IN] Paid EUR 16.5k in retainer fees while still owning zero workflow IP.'
+          },
+          {
+            label: 'Have a junior developer rewrite all 14 Zaps as custom undocumented Python scripts on a personal cloud server.',
+            tradeoff: 'Custom Scripts',
+            tier: 'warn',
+            deltas: { budget: -6000, domain: -5, legal: -10, pipeline: 15000 },
+            log: '[SILO] Developer left in month two; RevOps could not edit a single routing rule without engineering.'
+          },
+          {
+            label: 'Turn off error notifications on the Zapier account and run a manual weekly reconciliation export in spreadsheets.',
+            tradeoff: 'Weekly Patch',
+            tier: 'warn',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: -25000 },
+            log: '[LEAK] Silent webhook failures dropped 31 high-intent demo requests over three weeks.'
+          }
+        ]
+      }
+    ];
+
+    /* Build a randomized 6-quarter deck from the 12-scenario bank, sampling 1 random good wording + 2 random traps per quarter */
+    function buildRandomizedDeck() {
+      const pickedScenarios = shuffleArr(SCENARIO_POOL).slice(0, 6);
+      return pickedScenarios.map((sc, idx) => {
+        const good = sc.goodChoices[Math.floor(Math.random() * sc.goodChoices.length)];
+        const traps = shuffleArr(sc.trapChoices).slice(0, 2);
+        const choices = shuffleArr([good, ...traps]);
+        return {
+          ...sc,
+          id: 'Q' + (idx + 1),
+          quarter: `Quarter ${idx + 1} of 6`,
+          choices
+        };
+      });
+    }
+
+    const WILDCARDS = [
+      {
+        id: 'wc_dmarc',
+        sender: 'Milo · EU Market Intel',
+        avatar: '/avatars/shock.jpg',
+        channel: '#market-alerts',
+        title: 'Wildcard: Stricter DMARC Enforcement',
+        quote: '"Major EU inbox providers just tightened DMARC alignment and complaint thresholds overnight. How do we react?"',
+        choices: [
+          {
+            label: 'Audit DMARC alignment across sending domains and throttle daily sends to 20 per inbox for one week.',
+            tradeoff: 'Throttle Sends',
+            tier: 'pass',
+            deltas: { budget: -1500, domain: 5, legal: 0, pipeline: 20000 },
+            log: '[WILDCARD PASS] Clean DMARC alignment kept primary inbox placement at 98.4%.'
+          },
+          {
+            label: 'Maintain current daily volume across all mailboxes so weekly meeting targets stay uninterrupted.',
+            tradeoff: 'Hold Velocity',
+            tier: 'fail',
+            deltas: { budget: 0, domain: -20, legal: 0, pipeline: 40000 },
+            log: '[WILDCARD HIT] Soft bounces spiked to 6.8% across Google Workspace recipients.'
+          }
+        ]
+      },
+      {
+        id: 'wc_leak',
+        sender: 'Milo · EU Market Intel',
+        avatar: '/avatars/shock.jpg',
+        channel: '#market-alerts',
+        title: 'Wildcard: Rival Hit With UWG Fine',
+        quote: '"Your top rival just took a public German UWG §7 injunction and paused all European outbound for 60 days."',
+        choices: [
+          {
+            label: 'Focus immediately on capturing their open UK and Nordic enterprise accounts through verified B2B email.',
+            tradeoff: 'Tier-2 Play',
+            tier: 'pass',
+            deltas: { budget: -2000, domain: 0, legal: 0, pipeline: 55000 },
+            log: '[WILDCARD PASS] Captured 18 enterprise demos in UK and Sweden while rival stayed dark.'
+          },
+          {
+            label: 'Launch an immediate outbound wave into their abandoned German enterprise list while they are offline.',
+            tradeoff: 'DACH Capture',
+            tier: 'fail',
+            deltas: { budget: -5000, domain: 0, legal: -30, pipeline: 65000 },
+            log: '[WILDCARD HIT] Same DACH regulator flagged your outbound domain within 48 hours.'
+          }
+        ]
+      },
+      {
+        id: 'wc_freeze',
+        sender: 'Otto · CFO',
+        avatar: '/avatars/cfo.jpg',
+        channel: '#finance-flash',
+        title: 'Wildcard: Discretionary Spend Freeze',
+        quote: '"Macro headwinds hit. Every GTM team needs to trim software bloat or justify pipeline ROI today."',
+        choices: [
+          {
+            label: 'Cut redundant enrichment seats and lock lean n8n Cloud EU cap.',
+            tradeoff: 'Protect cash',
+            tier: 'pass',
+            deltas: { budget: 4000, domain: 0, legal: 0, pipeline: 15000 },
+            log: '[WILDCARD PASS] Reclaimed EUR 4,000 in unused SaaS licenses without losing send quality.'
+          },
+          {
+            label: 'Keep full tool stack and promise an extra push before quarter-end.',
+            tradeoff: 'Hold stack',
+            tier: 'warn',
+            deltas: { budget: -6000, domain: -5, legal: 0, pipeline: 45000 },
+            log: '[WILDCARD WARN] CFO approved spend reluctantly; cash cushion tightened.'
+          }
+        ]
+      }
+    ];
+
+    function shuffleArr(arr) {
+      const copy = arr.map((x) => ({ ...x }));
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* ==================== GAME STATE ==================== */
+    let selectedPlaybook = 'bootstrap';
+    let pbData = loadPB();
+    let state = createInitialState('bootstrap');
+    let timerHandle = null;
+    let readTimerHandle = null;
+    let copyToastTimer = null;
+    let flashTimer = null;
+    let mapPulseTimer = null;
+
+    function createInitialState(pbId) {
+      const pb = PLAYBOOKS[pbId] || PLAYBOOKS.bootstrap;
+      const scenarios = buildRandomizedDeck();
+      const wc = WILDCARDS[Math.floor(Math.random() * WILDCARDS.length)];
+      return {
+        phase: 'intro', // 'intro' | 'playing' | 'wildcard' | 'ended'
+        turnPhase: 'deciding', // 'reading' | 'deciding' | 'resolved'
+        readTotalSec: 4.0,
+        readLeftSec: 4.0,
+        playbook: pb,
+        scenarios,
+        wildcard: { ...wc, choices: shuffleArr(wc.choices) },
+        wildcardDone: false,
+        qIndex: 0,
+        pickedIdx: null,
+        budget: pb.budget,
+        domain: pb.domain,
+        legal: pb.legal,
+        pipeline: 0,
+        quota: pb.quota,
+        prevStats: { budget: pb.budget, domain: pb.domain, legal: pb.legal, pipeline: 0 },
+        elapsed: 0.0,
+        qStartElapsed: 0.0,
+        streak: 0,
+        maxStreak: 0,
+        speedBonuses: 0,
+        lastDeltas: null,
+        lastEmoteKey: 'pass',
+        activeBomb: null,
+        bombDetonatedMsg: null,
+        usedCounsel: false,
+        usedWarmup: false,
+        shellFlash: '',
+        mapPulse: '',
+        beacons: { lon: '', par: '', ams: '', ber: '', zur: '', sto: '' },
+        history: [],
+        deathReason: null,
+        copied: false
+      };
+    }
+
+    function selectPlaybook(id) {
+      playTone('click');
+      selectedPlaybook = id;
+      state = createInitialState(id);
+      render(false);
+    }
+
+    function getStreakMultiplier(streak) {
+      if (streak >= 4) return 1.5;
+      if (streak === 3) return 1.25;
+      if (streak === 2) return 1.15;
+      return 1.0;
+    }
+
+    function stopAllTimers() {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      if (readTimerHandle) { clearInterval(readTimerHandle); readTimerHandle = null; }
+    }
+
+    function startStopwatch() {
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        if ((state.phase !== 'playing' && state.phase !== 'wildcard') || state.turnPhase !== 'deciding') return;
+        state.elapsed = +(state.elapsed + 0.1).toFixed(1);
+        document.querySelectorAll('[data-clock]').forEach((el) => {
+          el.textContent = formatClock(state.elapsed);
+        });
+      }, 100);
+    }
+
+    /* Calculate European reading time (~210 WPM = 3.5 words/sec, clamped 3.2s - 5.8s) */
+    function computeReadSeconds(text) {
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(3.2, Math.min(5.8, +(words / 3.5 + 1.0).toFixed(1)));
+    }
+
+    function beginReadingPhase() {
+      if (readTimerHandle) { clearInterval(readTimerHandle); readTimerHandle = null; }
+      const isWc = state.phase === 'wildcard';
+      const sc = isWc ? state.wildcard : state.scenarios[state.qIndex];
+      const quoteText = typeof sc.quote === 'function' ? sc.quote(state) : sc.quote;
+      const secs = computeReadSeconds(quoteText);
+
+      state.turnPhase = 'reading';
+      state.readTotalSec = secs;
+      state.readLeftSec = secs;
+      playTone('ping');
+      render(false);
+
+      readTimerHandle = setInterval(() => {
+        if (state.turnPhase !== 'reading') {
+          clearInterval(readTimerHandle);
+          readTimerHandle = null;
+          return;
+        }
+        state.readLeftSec = Math.max(0, +(state.readLeftSec - 0.1).toFixed(1));
+        const pct = Math.max(0, Math.min(100, (state.readLeftSec / state.readTotalSec) * 100));
+        const fill = document.getElementById('read-fill');
+        const lbl = document.getElementById('read-sec-lbl');
+        if (fill) fill.style.width = pct.toFixed(1) + '%';
+        if (lbl) lbl.textContent = state.readLeftSec.toFixed(1) + 's';
+        if (state.readLeftSec <= 0) {
+          finishReadingPhase();
+        }
+      }, 100);
+    }
+
+    function finishReadingPhase() {
+      if (readTimerHandle) { clearInterval(readTimerHandle); readTimerHandle = null; }
+      if (state.turnPhase !== 'reading') return;
+      state.turnPhase = 'deciding';
+      state.qStartElapsed = state.elapsed;
+      render(false);
+    }
+
+    function formatClock(sec) { return sec.toFixed(1).padStart(4, '0') + 's'; }
+    function fmtEur(n) { return 'EUR ' + Math.round(n).toLocaleString('en-US'); }
+
+    function startGame() {
+      playTone('click');
+      stopAllTimers();
+      state = createInitialState(selectedPlaybook);
+      state.phase = 'playing';
+      startStopwatch();
+      beginReadingPhase();
+    }
+
+    function resetGame(toIntro) {
+      playTone('click');
+      stopAllTimers();
+      state = createInitialState(selectedPlaybook);
+      state.phase = toIntro ? 'intro' : 'playing';
+      if (toIntro) {
+        render(false);
+      } else {
+        startStopwatch();
+        beginReadingPhase();
+      }
+    }
+
+    function previewChoiceRisk(idx) {
+      if (state.turnPhase !== 'deciding') return;
+      const list = state.phase === 'wildcard' ? state.wildcard.choices : state.scenarios[state.qIndex].choices;
+      const ch = list[idx];
+      if (!ch) return;
+      ['budget', 'domain', 'legal', 'pipeline'].forEach((key) => {
+        const row = document.getElementById('stat-row-' + key);
+        if (row) row.classList.toggle('will-change', ch.deltas[key] !== 0);
+      });
+    }
+    function clearChoiceRisk() {
+      ['budget', 'domain', 'legal', 'pipeline'].forEach((key) => {
+        const row = document.getElementById('stat-row-' + key);
+        if (row) row.classList.remove('will-change');
+      });
+    }
+
+    function useEmergencyCard(type) {
+      if ((state.phase !== 'playing' && state.phase !== 'wildcard') || state.budget < 4000) return;
+      state.prevStats = { budget: state.budget, domain: state.domain, legal: state.legal, pipeline: state.pipeline };
+      if (type === 'counsel' && !state.usedCounsel) {
+        state.usedCounsel = true;
+        state.budget = Math.max(0, state.budget - 4000);
+        state.legal = Math.min(100, state.legal + 25);
+        if (state.activeBomb && state.activeBomb.type === 'uwg') state.activeBomb = null;
+        state.lastDeltas = { budget: -4000, domain: 0, legal: 25, pipeline: 0, speedBonus: 0, mult: 1 };
+        playTone('rescue');
+        triggerFlash('hit-pass', false);
+        render(true);
+      } else if (type === 'warmup' && !state.usedWarmup) {
+        state.usedWarmup = true;
+        state.budget = Math.max(0, state.budget - 4000);
+        state.domain = Math.min(100, state.domain + 25);
+        if (state.activeBomb && state.activeBomb.type === 'spam') state.activeBomb = null;
+        state.lastDeltas = { budget: -4000, domain: 25, legal: 0, pipeline: 0, speedBonus: 0, mult: 1 };
+        playTone('rescue');
+        triggerFlash('hit-pass', false);
+        render(true);
+      }
+    }
+
+    function triggerFlash(cls, doShake) {
+      state.shellFlash = cls + (doShake ? ' shake' : '');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => {
+        state.shellFlash = '';
+        const shell = document.getElementById('game-shell');
+        if (shell) shell.classList.remove('hit-fail', 'hit-pass', 'shake');
+      }, 650);
+    }
+
+    function triggerMapPulse(type) {
+      state.mapPulse = type || '';
+      clearTimeout(mapPulseTimer);
+      if (type) mapPulseTimer = setTimeout(() => { state.mapPulse = ''; }, 1800);
+    }
+
+    function checkDeath() {
+      if (state.legal <= state.playbook.legalFloor) state.deathReason = 'legal';
+      else if (state.domain <= 0) state.deathReason = 'domain';
+      else if (state.budget <= 0) state.deathReason = 'budget';
+    }
+
+    function pickChoice(choiceIdx) {
+      if ((state.phase !== 'playing' && state.phase !== 'wildcard') || state.turnPhase !== 'deciding') return;
+      const isWc = state.phase === 'wildcard';
+      const sc = isWc ? state.wildcard : state.scenarios[state.qIndex];
+      const ch = sc.choices[choiceIdx];
+      if (!ch) return;
+
+      clearChoiceRisk();
+      state.prevStats = { budget: state.budget, domain: state.domain, legal: state.legal, pipeline: state.pipeline };
+      const splitSec = +(state.elapsed - state.qStartElapsed).toFixed(1);
+      state.pickedIdx = choiceIdx;
+      state.turnPhase = 'resolved'; // Stopwatch pauses immediately!
+
+      let speedBonus = 0;
+      if (ch.tier === 'pass') {
+        state.streak += 1;
+        state.maxStreak = Math.max(state.maxStreak, state.streak);
+        if (!isWc && splitSec <= 8.0) {
+          speedBonus = 10000;
+          state.speedBonuses += 1;
+        }
+        state.lastEmoteKey = speedBonus > 0 ? 'speedPass' : 'pass';
+        playTone('pass');
+        triggerFlash('hit-pass', false);
+      } else {
+        state.streak = 0;
+        state.lastEmoteKey = ch.tier === 'warn' ? 'warn' : 'fail';
+        const heavy = ch.deltas.domain <= -25 || ch.deltas.legal <= -25;
+        playTone(ch.tier === 'warn' ? 'warn' : 'fail');
+        triggerFlash(ch.tier === 'fail' ? 'hit-fail' : '', heavy);
+      }
+
+      const mult = ch.tier === 'pass' ? getStreakMultiplier(state.streak) * state.playbook.pipeMult : 1.0;
+      const effPipe = ch.deltas.pipeline > 0 ? Math.round(ch.deltas.pipeline * mult) + speedBonus : ch.deltas.pipeline;
+
+      const effDeltas = {
+        budget: ch.deltas.budget,
+        domain: ch.deltas.domain,
+        legal: ch.deltas.legal,
+        pipeline: effPipe,
+        speedBonus,
+        mult: ch.tier === 'pass' ? getStreakMultiplier(state.streak) : 1.0
+      };
+
+      state.budget = Math.max(0, state.budget + effDeltas.budget);
+      state.domain = Math.max(0, Math.min(100, state.domain + effDeltas.domain));
+      state.legal = Math.max(0, Math.min(100, state.legal + effDeltas.legal));
+      state.pipeline = Math.max(0, state.pipeline + effDeltas.pipeline);
+      state.lastDeltas = effDeltas;
+
+      if (ch.plantBomb && !state.activeBomb) {
+        const triggerQ = Math.min(5, state.qIndex + (ch.plantBomb.triggerOffset || 2));
+        state.activeBomb = { type: ch.plantBomb.type, label: `${ch.plantBomb.label} (Q${triggerQ + 1})`, triggerQ };
+      }
+      if (ch.beaconEffect) Object.keys(ch.beaconEffect).forEach((k) => { state.beacons[k] = ch.beaconEffect[k]; });
+      triggerMapPulse(ch.mapPulse || (ch.tier === 'pass' ? 'route' : 'shock'));
+
+      if (!isWc) {
+        state.history.push({ qId: sc.id, title: sc.title, tier: ch.tier, log: ch.log, deltas: effDeltas });
+      }
+
+      checkDeath();
+      render(true);
+    }
+
+    function nextStep() {
+      if (state.turnPhase !== 'resolved') return;
+      playTone('click');
+      state.bombDetonatedMsg = null;
+
+      if (state.deathReason) { finishRun(); return; }
+
+      if (state.phase === 'wildcard') {
+        state.wildcardDone = true;
+        state.phase = 'playing';
+        state.qIndex = 3;
+        state.pickedIdx = null;
+        state.lastDeltas = null;
+        if (checkTimeBomb()) return;
+        beginReadingPhase();
+        return;
+      }
+
+      if (state.qIndex >= state.scenarios.length - 1) { finishRun(); return; }
+
+      if (state.qIndex === 2 && !state.wildcardDone) {
+        state.phase = 'wildcard';
+        state.pickedIdx = null;
+        state.lastDeltas = null;
+        playTone('warn');
+        beginReadingPhase();
+        return;
+      }
+
+      state.qIndex += 1;
+      state.pickedIdx = null;
+      state.lastDeltas = null;
+      if (checkTimeBomb()) return;
+      beginReadingPhase();
+    }
+
+    function checkTimeBomb() {
+      if (state.activeBomb && state.qIndex >= state.activeBomb.triggerQ) {
+        const b = state.activeBomb;
+        state.prevStats = { budget: state.budget, domain: state.domain, legal: state.legal, pipeline: state.pipeline };
+        state.activeBomb = null;
+        if (b.type === 'spam') {
+          state.domain = Math.max(0, state.domain - 25);
+          state.budget = Math.max(0, state.budget - 4000);
+          state.bombDetonatedMsg = 'DELAYED DETONATION: Your Q1 domain shortcut triggered a Spamhaus listing (-25% Domain, -EUR 4k).';
+        } else {
+          state.legal = Math.max(0, state.legal - 30);
+          state.budget = Math.max(0, state.budget - 6000);
+          state.bombDetonatedMsg = 'DELAYED DETONATION: Your Q2 DACH shortcut triggered a UWG §7 audit (-30% Legal, -EUR 6k).';
+        }
+        playTone('fail');
+        triggerFlash('hit-fail', true);
+        triggerMapPulse('shock');
+        checkDeath();
+        if (state.deathReason) { finishRun(); return true; }
+      }
+      return false;
+    }
+
+    function finishRun() {
+      stopAllTimers();
+      state.phase = 'ended';
+      playTone('stamp');
+      const rank = getRankInfo();
+      const idx = getSurvivalIndex();
+      if (!pbData.endings.includes(rank.id)) pbData.endings.push(rank.id);
+      if (state.pipeline > pbData.bestPipeline) pbData.bestPipeline = state.pipeline;
+      if (idx > pbData.bestIndex) pbData.bestIndex = idx;
+      if (!state.deathReason && state.pipeline >= state.quota) {
+        if (pbData.fastestClean === null || state.elapsed < pbData.fastestClean) pbData.fastestClean = state.elapsed;
+      }
+      savePB(pbData);
+      render(false);
+    }
+
+    function getSurvivalIndex() {
+      const budgetScore = Math.min(100, Math.round((state.budget / state.playbook.budget) * 100));
+      const pipeScore = Math.min(100, Math.round((state.pipeline / state.quota) * 100));
+      return Math.max(0, Math.min(100, Math.round(state.domain * 0.34 + state.legal * 0.34 + budgetScore * 0.14 + pipeScore * 0.18)));
+    }
+
+    function getRankInfo() {
+      if (state.deathReason === 'legal' || state.legal <= state.playbook.legalFloor) {
+        return {
+          id: 'abmahnung', title: 'ABMAHNUNG MAGNET', tone: 'fail',
+          summary: state.playbook.legalFloor > 0
+            ? 'Legal Shield breached the 55% DACH Enterprise compliance floor. Pipeline frozen.'
+            : 'A German UWG §7 cease-and-desist halted your European pipeline before Q6.',
+          percentile: 14,
+          caption: `My EU outbound halted under German UWG §7 in ${state.elapsed.toFixed(1)}s. Try surviving Europe: verluna.de/survive-eu`
+        };
+      }
+      if (state.deathReason === 'domain' || state.domain <= 0 || state.deathReason === 'budget' || state.budget <= 0) {
+        const isDom = state.deathReason === 'domain' || state.domain <= 0;
+        return {
+          id: 'exile', title: isDom ? 'SPAMHAUS EXILE' : 'CREDIT CASUALTY', tone: 'fail',
+          summary: isDom
+            ? 'Your primary corporate domain burned out. Customer invoices now land in spam.'
+            : 'Unguarded enrichment loops and retainers drained your GTM budget to zero.',
+          percentile: 12,
+          caption: `My EU outbound crashed out in ${state.elapsed.toFixed(1)}s on Verluna's survival simulator. Beat my run: verluna.de/survive-eu`
+        };
+      }
+      if (state.pipeline < state.quota) {
+        return {
+          id: 'recall', title: 'BOARD RECALL (MISSED QUOTA)', tone: 'warn',
+          summary: `You kept domains and legal intact, but finished at ${fmtEur(state.pipeline)} against the ${fmtEur(state.quota)} Board quota.`,
+          percentile: 44,
+          caption: `Survived Europe safely, but missed Board quota (${fmtEur(state.pipeline)} / ${fmtEur(state.quota)}): verluna.de/survive-eu`
+        };
+      }
+      if (state.domain < 60 || state.legal < 60) {
+        return {
+          id: 'reckless', title: 'RECKLESS CLOSER', tone: 'warn',
+          summary: `Crushed quota (${fmtEur(state.pipeline)}) in ${state.elapsed.toFixed(1)}s, but left your domain or legal shield hanging by a thread.`,
+          percentile: 68,
+          caption: `Hit ${fmtEur(state.pipeline)} EU pipeline as a Reckless Closer with ${state.domain}% Domain Health: verluna.de/survive-eu`
+        };
+      }
+      if (state.elapsed < 25.0 && state.domain >= 85 && state.legal >= 85) {
+        return {
+          id: 'speedrunner', title: 'THE SPEEDRUNNER', tone: 'accent',
+          summary: `Secret ending unlocked! Cleared all 6 quarters + quota (${fmtEur(state.pipeline)}) cleanly in ${state.elapsed.toFixed(1)}s.`,
+          percentile: 98,
+          caption: `Unlocked The Speedrunner ending in ${state.elapsed.toFixed(1)}s with ${fmtEur(state.pipeline)} EU pipeline and 100% guardrails: verluna.de/survive-eu`
+        };
+      }
+      return {
+        id: 'architect', title: 'PRINCIPAL EU GTM ARCHITECT', tone: 'pass',
+        summary: `Cleared all 6 quarters + ${fmtEur(state.quota)} quota in ${state.elapsed.toFixed(1)}s with fail-closed routing and clean domains.`,
+        percentile: 94,
+        caption: `Cleared Europe in ${state.elapsed.toFixed(1)}s with ${state.legal}% Legal Shield, ${state.domain}% Domain Health, and ${fmtEur(state.pipeline)} pipeline: verluna.de/survive-eu`
+      };
+    }
+
+    function getEarnedStamps() {
+      const stamps = [];
+      if (state.pipeline >= state.quota) stamps.push({ label: 'QUOTA CLEARED', cls: 'pass' });
+      else stamps.push({ label: 'UNDER QUOTA', cls: 'fail' });
+      if (state.domain >= 95 && !state.deathReason) stamps.push({ label: 'ZERO-BOUNCE FLEET', cls: 'pass' });
+      else if (state.domain < 60) stamps.push({ label: 'DOMAIN DAMAGED', cls: 'fail' });
+      if (state.legal >= 95 && !state.deathReason) stamps.push({ label: 'DACH FAIL-CLOSED', cls: 'pass' });
+      else if (state.legal < 60) stamps.push({ label: 'UWG §7 EXPOSURE', cls: 'fail' });
+      if (state.speedBonuses >= 3) stamps.push({ label: `SPEED-TO-LEAD (${state.speedBonuses}x)`, cls: 'accent' });
+      if (state.usedCounsel || state.usedWarmup) stamps.push({ label: 'CLUTCH RESCUE', cls: 'accent' });
+      return stamps.slice(0, 3);
+    }
+
+    function getDynamicBridge() {
+      if (state.domain < 85) {
+        return {
+          title: 'Your domain took a hit. Audit your real sending domain next.',
+          desc: 'Run live RFC 7208 SPF, DMARC, and DKIM checks in 10 seconds with zero email gate.',
+          primaryLabel: 'Run Inbox Health Check', secondaryLabel: 'Scope Engine'
+        };
+      }
+      if (state.budget < 22000) {
+        return {
+          title: 'Tool burn drained cash. Model your real 12-month EU GTM cost.',
+          desc: 'Compare an EU hire and retainers against a fixed-fee EU Signal Engine.',
+          primaryLabel: 'Open 12-Month CFO Model', secondaryLabel: 'Scope Engine'
+        };
+      }
+      return {
+        title: 'Install this exact fail-closed architecture inside your own CRM.',
+        desc: 'Fixed-fee EU Signal Engine built inside your HubSpot or Attio in 21 to 28 days.',
+        primaryLabel: 'Scope Your EU Signal Engine', secondaryLabel: 'Inbox Health Check'
+      };
+    }
+
+    /* ==================== SVG WIDGETS ==================== */
+    function renderPercentileCurveSVG(percentile) {
+      const bars = 19;
+      const activeBar = Math.max(0, Math.min(bars - 1, Math.round((percentile / 100) * (bars - 1))));
+      let rects = '';
+      for (let i = 0; i < bars; i++) {
+        const norm = (i - (bars - 1) / 2) / 3.9;
+        const h = Math.max(10, Math.round(62 * Math.exp(-0.5 * norm * norm)));
+        const x = 12 + i * 19;
+        const y = 82 - h;
+        const isHit = i === activeBar;
+        const fill = isHit ? '#1744B8' : i < activeBar ? 'rgba(23,68,184,0.22)' : 'rgba(17,21,28,0.09)';
+        rects += `<rect x="${x}" y="${y}" width="11" height="${h}" rx="5" fill="${fill}" />`;
+      }
+      const hitX = 12 + activeBar * 19 + 5.5;
+      return `
+        <svg viewBox="0 0 382 102" style="width:100%;height:auto;display:block;" role="img" aria-label="EU B2B Benchmark Distribution showing ${percentile}th percentile">
+          ${rects}
+          <line x1="${hitX}" y1="18" x2="${hitX}" y2="82" stroke="#1744B8" stroke-width="1.4" stroke-dasharray="3 2" />
+          <rect x="${Math.max(6, Math.min(286, hitX - 45))}" y="2" width="90" height="17" rx="8.5" fill="#1744B8" />
+          <text x="${Math.max(51, Math.min(331, hitX))}" y="13.5" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">Top ${100 - percentile}%</text>
+          <text x="12" y="97" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="9">Halted Q1</text>
+          <text x="191" y="97" text-anchor="middle" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="9">EU Median</text>
+          <text x="370" y="97" text-anchor="end" fill="#6D7787" font-family="IBM Plex Mono, monospace" font-size="9">Architect</text>
+        </svg>
+      `;
+    }
+
+    function renderArcGaugeSVG(score) {
+      const r = 31;
+      const circ = Math.PI * r;
+      const offset = circ * (1 - score / 100);
+      const col = score >= 80 ? '#6EE7B7' : score >= 50 ? '#FBBF24' : '#F87171';
+      return `
+        <svg width="78" height="48" viewBox="0 0 78 48" aria-label="Survival Index ${score} of 100">
+          <path d="M 8 42 A 31 31 0 0 1 70 42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 8 42 A 31 31 0 0 1 70 42" fill="none" stroke="${col}" stroke-width="6.5" stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+                style="transition:stroke-dashoffset 320ms cubic-bezier(0.22,1,0.36,1),stroke 240ms ease;" />
+          <text x="39" y="38" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">${score}</text>
+        </svg>
+      `;
+    }
+
+    function animateNumbers() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targets = [
+        { id: 'num-budget', from: state.prevStats.budget, to: state.budget, fmt: fmtEur },
+        { id: 'num-domain', from: state.prevStats.domain, to: state.domain, fmt: (v) => Math.round(v) + '%' },
+        { id: 'num-legal', from: state.prevStats.legal, to: state.legal, fmt: (v) => Math.round(v) + '%' },
+        { id: 'num-pipeline', from: state.prevStats.pipeline, to: state.pipeline, fmt: fmtEur }
+      ].filter((t) => t.from !== t.to);
+      if (targets.length === 0) return;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - start) / 320);
+        const eased = 1 - Math.pow(1 - p, 3);
+        targets.forEach((t) => {
+          const el = document.getElementById(t.id);
+          if (el) el.textContent = t.fmt(t.from + (t.to - t.from) * eased);
+        });
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ==================== SHARE CARD EXPORT (1200x630 PNG) ==================== */
+    function downloadShareCard() {
+      playTone('click');
+      const rank = getRankInfo();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200; canvas.height = 630;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0F131C'; ctx.fillRect(0, 0, 1200, 630);
+      const accentColor = rank.tone === 'pass' ? '#6EE7B7' : rank.tone === 'accent' ? '#93C5FD' : rank.tone === 'warn' ? '#FBBF24' : '#F87171';
+      ctx.fillStyle = accentColor; ctx.fillRect(0, 0, 1200, 6);
+      ctx.strokeStyle = 'rgba(255,255,255,0.11)'; ctx.lineWidth = 1.5; ctx.strokeRect(48, 48, 1104, 534);
+      ctx.fillStyle = '#94A3B8'; ctx.font = '500 18px "IBM Plex Mono", monospace';
+      ctx.fillText(`VERLUNA · ${state.playbook.name.toUpperCase()} PLAYBOOK · ${state.elapsed.toFixed(1)}s`, 92, 112);
+      ctx.fillStyle = '#60A5FA'; ctx.textAlign = 'right'; ctx.fillText('verluna.de/survive-eu', 1108, 112); ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(92, 148, 470, 42);
+      ctx.fillStyle = accentColor; ctx.font = '600 18px "IBM Plex Mono", monospace'; ctx.fillText('RANK: ' + rank.title, 110, 175);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '600 44px "IBM Plex Sans", sans-serif';
+      ctx.fillText(state.deathReason ? 'Outbound Halted in Europe.' : `Cleared Europe in ${state.elapsed.toFixed(1)}s.`, 92, 256);
+      ctx.fillStyle = '#CBD5E1'; ctx.font = '400 20px "IBM Plex Sans", sans-serif';
+      ctx.fillText(`Top ${100 - rank.percentile}% of EU B2B runs · Endings ${pbData.endings.length}/6 · Survival Index ${getSurvivalIndex()}/100`, 92, 300);
+      const metrics = [
+        { lbl: 'REMAINING BUDGET', val: fmtEur(state.budget), col: '#FFFFFF' },
+        { lbl: 'DOMAIN HEALTH', val: state.domain + '%', col: state.domain >= 80 ? '#6EE7B7' : '#F87171' },
+        { lbl: 'LEGAL SHIELD', val: state.legal + '%', col: state.legal >= 80 ? '#6EE7B7' : '#F87171' },
+        { lbl: 'PIPELINE / QUOTA', val: fmtEur(state.pipeline), col: state.pipeline >= state.quota ? '#6EE7B7' : '#93C5FD' }
+      ];
+      metrics.forEach((m, i) => {
+        const x = 92 + i * 260, y = 356;
+        ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fillRect(x, y, 240, 128);
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.strokeRect(x, y, 240, 128);
+        ctx.fillStyle = '#94A3B8'; ctx.font = '500 13px "IBM Plex Mono", monospace'; ctx.fillText(m.lbl, x + 18, y + 36);
+        ctx.fillStyle = m.col; ctx.font = '600 27px "IBM Plex Mono", monospace'; ctx.fillText(m.val, x + 18, y + 88);
+      });
+      ctx.fillStyle = '#64748B'; ctx.font = '400 16px "IBM Plex Sans", sans-serif';
+      ctx.fillText('Fixed-fee European GTM infrastructure built inside your HubSpot or Attio · Berlin, Germany', 92, 540);
+      const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = 'verluna-survive-eu-scorecard.png'; a.click();
+    }
+
+    function copyBlurb() {
+      playTone('click');
+      const rank = getRankInfo();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(rank.caption).catch(() => {});
+      state.copied = true;
+      render(false);
+      clearTimeout(copyToastTimer);
+      copyToastTimer = setTimeout(() => { state.copied = false; render(false); }, 2200);
+    }
+
+    function renderDeltaPills(d) {
+      const items = [];
+      if (d.budget !== 0) items.push(`<span class="delta-pill ${d.budget > 0 ? 'delta-up' : 'delta-down'}">Budget ${d.budget > 0 ? '+' : '-'}${fmtEur(Math.abs(d.budget))}</span>`);
+      if (d.domain !== 0) items.push(`<span class="delta-pill ${d.domain > 0 ? 'delta-up' : 'delta-down'}">Domain ${d.domain > 0 ? '+' : ''}${d.domain}%</span>`);
+      else items.push(`<span class="delta-pill delta-flat">Domain held</span>`);
+      if (d.legal !== 0) items.push(`<span class="delta-pill ${d.legal > 0 ? 'delta-up' : 'delta-down'}">Legal ${d.legal > 0 ? '+' : ''}${d.legal}%</span>`);
+      if (d.pipeline !== 0) items.push(`<span class="delta-pill ${d.pipeline > 0 ? 'delta-up' : 'delta-down'}">Pipeline ${d.pipeline > 0 ? '+' : '-'}${fmtEur(Math.abs(d.pipeline))}</span>`);
+      if (d.speedBonus > 0) items.push(`<span class="delta-pill delta-speed">Speed +EUR 10k</span>`);
+      if (d.mult > 1) items.push(`<span class="delta-pill delta-up">${d.mult}x Streak</span>`);
+      return items.join('');
+    }
+
+    /* ==================== MASTER RENDER (OPTION C v4) ==================== */
+    function render(shouldAnimate) {
+      const shell = document.getElementById('game-shell');
+      shell.className = 'game-shell' + (state.shellFlash ? ' ' + state.shellFlash : '');
+
+      const isWc = state.phase === 'wildcard';
+      const sc = isWc ? state.wildcard : state.scenarios[state.qIndex];
+      const idxScore = getSurvivalIndex();
+      const domCol = state.domain >= 80 ? '#93C5FD' : state.domain >= 45 ? '#FBBF24' : '#F87171';
+      const legCol = state.legal >= 80 ? '#6EE7B7' : state.legal >= 55 ? '#FBBF24' : '#F87171';
+      const mult = getStreakMultiplier(state.streak);
+      const ld = state.lastDeltas;
+      const quotaPct = Math.min(100, Math.round((state.pipeline / state.quota) * 100));
+      const quotaMet = state.pipeline >= state.quota;
+
+      const isClockPaused = (state.phase === 'playing' || state.phase === 'wildcard') && state.turnPhase !== 'deciding';
+
+      const soundIcon = soundMuted
+        ? `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6h2.8L9 3v10L5.3 10H2.5V6z"/><path d="M11.5 6l3 4m0-4l-3 4"/></svg>`
+        : `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6h2.8L9 3v10L5.3 10H2.5V6z"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5"/><path d="M13.5 3.5a6.2 6.2 0 0 1 0 9"/></svg>`;
+
+      const canAct = (state.phase === 'playing' || state.phase === 'wildcard') && state.turnPhase !== 'reading';
+      const counselDisabled = !canAct || state.usedCounsel || state.budget < 4000;
+      const warmupDisabled = !canAct || state.usedWarmup || state.budget < 4000;
+      const counselUrgent = !counselDisabled && (state.legal <= 70 || (state.activeBomb && state.activeBomb.type === 'uwg'));
+      const warmupUrgent = !warmupDisabled && (state.domain <= 70 || (state.activeBomb && state.activeBomb.type === 'spam'));
+
+      let rightContent = '';
+      if (state.phase === 'intro') {
+        rightContent = `
+          <div class="fade-in" style="margin:auto 0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span class="pill pill-accent mono">EUROPEAN GTM STRATEGY GAME · STOPWATCH RUN</span>
+              <span class="mono" style="font-size:11.5px;color:var(--ink-3);">Endings ${pbData.endings.length}/6${pbData.bestPipeline ? ' · PB ' + fmtEur(pbData.bestPipeline) : ''}</span>
+            </div>
+            <h1 style="margin-top:12px;font-size:clamp(30px,3.2vw,40px);font-weight:500;letter-spacing:-0.03em;line-height:1.09;color:var(--ink-1);">
+              Can your outbound<br class="br-desktop" /> survive Europe?
+            </h1>
+            <p style="margin-top:12px;font-size:15.5px;color:var(--ink-2);line-height:1.55;max-width:560px;">
+              Six European quarters. One surprise market shock.<br class="br-desktop" />
+              Clear your Board quota without burning your domain or triggering German UWG §7.
+            </p>
+
+            <div class="pb-grid" role="radiogroup" aria-label="Choose starting playbook">
+              ${Object.values(PLAYBOOKS).map((pb) => `
+                <button type="button" class="pb-card ${selectedPlaybook === pb.id ? 'active' : ''}" onclick="selectPlaybook('${pb.id}')">
+                  <div class="pb-top">
+                    <span class="pb-name">${pb.name}</span>
+                    <span class="pb-tag">${pb.tag}</span>
+                  </div>
+                  <ul class="pb-bullets">
+                    ${pb.bullets.map((b) => `<li><span class="pb-bdot ${b.type}">${b.sym}</span><span>${b.text}</span></li>`).join('')}
+                  </ul>
+                </button>
+              `).join('')}
+            </div>
+
+            <div style="margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="startGame()">Start ${state.playbook.name} Run</button>
+              <span class="mono" style="font-size:12px;color:var(--ink-3);">Stopwatch pauses while reading · Keys 1, 2, 3</span>
+            </div>
+          </div>
+          <div style="padding-top:12px;border-top:1px solid var(--hairline-soft);display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);">
+            <span>2 Emergency Rescue cards available mid-run</span>
+            <span class="mono">Zero email gate · Verluna Lab</span>
+          </div>
+        `;
+      } else if ((state.phase === 'playing' || state.phase === 'wildcard') && state.turnPhase === 'reading') {
+        const quoteText = typeof sc.quote === 'function' ? sc.quote(state) : sc.quote;
+        const pct = Math.max(0, Math.min(100, (state.readLeftSec / state.readTotalSec) * 100));
+        rightContent = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span class="mono" style="font-size:12px;font-weight:600;color:${isWc ? 'var(--warn)' : 'var(--accent)'};">${isWc ? 'SURPRISE MARKET SHOCK' : sc.quarter.toUpperCase()}</span>
+            <span class="pill ${isWc ? 'pill-warn' : 'pill-neutral'}">${isWc ? 'Wildcard' : sc.tag}</span>
+          </div>
+
+          <div class="incoming-stage">
+            ${state.bombDetonatedMsg ? `
+              <div style="margin-bottom:14px;padding:10px 13px;border-radius:10px;background:#FEF3F3;border:1px solid rgba(200,30,30,0.34);font-family:var(--font-mono);font-size:11.5px;color:var(--deny);">
+                ${state.bombDetonatedMsg}
+              </div>
+            ` : ''}
+            <div class="slack-zoom-card ${isWc ? 'is-wildcard' : ''}">
+              <div class="slack-zoom-head">
+                <img class="role-av-lg" src="${sc.avatar}" alt="${sc.sender}" />
+                <div style="min-width:0;">
+                  <span class="slack-live-badge ${isWc ? 'warn' : ''}">INCOMING MESSAGE · ${sc.channel}</span>
+                  <div style="font-size:17px;font-weight:600;color:var(--ink-1);margin-top:5px;">${sc.sender}</div>
+                  <div style="font-size:12.5px;color:var(--ink-3);margin-top:1px;">${sc.title}</div>
+                </div>
+              </div>
+              <p class="slack-zoom-quote">${quoteText}</p>
+              <div class="read-bar-wrap">
+                <div class="read-bar-top">
+                  <span class="mono">Stopwatch paused while reading · Choices in <strong id="read-sec-lbl">${state.readLeftSec.toFixed(1)}s</strong></span>
+                  <button type="button" class="btn btn-quiet btn-sm" onclick="finishReadingPhase()">Decide Now &rarr;</button>
+                </div>
+                <div class="read-track"><div id="read-fill" class="read-fill" style="width:${pct.toFixed(1)}%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding-top:11px;border-top:1px solid var(--hairline-soft);display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);">
+            <span>Press <strong class="mono">Space</strong> or <strong class="mono">Enter</strong> to skip reading countdown</span>
+            <span class="mono">Stopwatch paused</span>
+          </div>
+        `;
+      } else if (state.phase === 'playing' || state.phase === 'wildcard') {
+        const picked = state.pickedIdx !== null ? sc.choices[state.pickedIdx] : null;
+        const quoteText = typeof sc.quote === 'function' ? sc.quote(state) : sc.quote;
+        const emote = REACTION_EMOTES[state.lastEmoteKey] || REACTION_EMOTES.pass;
+        rightContent = `
+          <div>
+            ${state.bombDetonatedMsg ? `
+              <div style="margin-bottom:12px;padding:10px 13px;border-radius:10px;background:#FEF3F3;border:1px solid rgba(200,30,30,0.34);font-family:var(--font-mono);font-size:11.5px;color:var(--deny);">
+                ${state.bombDetonatedMsg}
+              </div>
+            ` : ''}
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+              <span class="mono" style="font-size:12px;font-weight:600;color:${isWc ? 'var(--warn)' : 'var(--accent)'};">${isWc ? 'SURPRISE MARKET SHOCK' : sc.quarter.toUpperCase()}</span>
+              <span class="pill ${isWc ? 'pill-warn' : 'pill-neutral'}">${isWc ? 'Wildcard' : sc.tag}</span>
+            </div>
+
+            <div class="dispatch-box ${isWc ? 'is-wildcard' : ''}">
+              <img class="role-av-sm" src="${sc.avatar}" alt="${sc.sender}" />
+              <div style="min-width:0;">
+                <div class="dispatch-meta">
+                  <strong style="color:var(--ink-1);font-weight:600;">${sc.sender}</strong>
+                  <span class="mono" style="color:var(--ink-3);font-size:11px;">${sc.channel}</span>
+                </div>
+                <p class="dispatch-quote">${quoteText}</p>
+              </div>
+            </div>
+
+            <h2 class="q-title">${sc.title}</h2>
+
+            <div class="q-choices">
+              ${sc.choices.map((ch, idx) => {
+                const pickedCls = state.pickedIdx === idx ? `picked-${ch.tier}` : '';
+                return `
+                  <button type="button" class="choice-card ${pickedCls}"
+                          ${state.pickedIdx !== null ? 'disabled' : ''}
+                          onmouseenter="previewChoiceRisk(${idx})" onmouseleave="clearChoiceRisk()"
+                          onfocus="previewChoiceRisk(${idx})" onblur="clearChoiceRisk()"
+                          onclick="pickChoice(${idx})">
+                    <div class="choice-body">
+                      <span class="choice-tradeoff">${ch.tradeoff}</span>
+                      <span class="choice-title">${ch.label}</span>
+                    </div>
+                    <span class="choice-keycap">${idx + 1}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${picked ? `
+            <div class="conseq-bar is-${picked.tier}">
+              <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
+                <div class="emote-badge is-${picked.tier}" title="${emote.label}" aria-label="${emote.label}">
+                  <span>${emote.icon}</span>
+                  <span class="emote-spark" aria-hidden="true">${emote.spark}</span>
+                </div>
+                <div style="min-width:0;">
+                  <div class="mono" style="font-size:12px;color:var(--ink-1);line-height:1.42;">${picked.log}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">${renderDeltaPills(state.lastDeltas)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="nextStep()">
+                ${state.deathReason ? 'Incident Report' : (!isWc && state.qIndex === state.scenarios.length - 1) ? 'Final Scorecard' : 'Next Message'} &rarr;
+              </button>
+            </div>
+          ` : `
+            <div style="padding-top:11px;border-top:1px solid var(--hairline-soft);display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);">
+              <span>Hover any card to preview affected meters on the left</span>
+              <span class="mono">Clean call &lt;= 8s = +EUR 10k</span>
+            </div>
+          `}
+        `;
+      } else {
+        const rank = getRankInfo();
+        const stamps = getEarnedStamps();
+        const bridge = getDynamicBridge();
+        rightContent = `
+          <div class="fade-in" style="display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between;">
+            <div class="res-verdict-band">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span class="stamp-slam ${rank.tone}">${rank.title}</span>
+                <span class="mono" style="font-size:11.5px;color:var(--ink-3);">${state.playbook.name} · ${state.elapsed.toFixed(1)}s · Endings ${pbData.endings.length}/6</span>
+              </div>
+              <h2 style="margin-top:10px;font-size:23px;font-weight:500;letter-spacing:-0.025em;line-height:1.18;color:var(--ink-1);">
+                ${state.deathReason ? 'Your European outbound halted early.' : state.pipeline < state.quota ? 'Survived six quarters, but missed Board quota.' : 'Six quarters cleared in Europe.'}
+              </h2>
+              <p style="margin-top:5px;font-size:13.5px;color:var(--ink-2);line-height:1.5;">${rank.summary}</p>
+              <div class="stamp-row">
+                ${stamps.map((st) => `<span class="stamp ${st.cls}">${st.label}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="res-showcase-grid">
+              <div class="infographic-card">
+                <div class="info-hdr">
+                  <span style="font-size:12px;font-weight:600;color:var(--ink-1);">EU B2B Benchmark</span>
+                  <span class="mono" style="font-size:11px;color:var(--accent);">${rank.percentile}th percentile</span>
+                </div>
+                ${renderPercentileCurveSVG(rank.percentile)}
+              </div>
+
+              <div class="share-col">
+                <div class="share-card-mini">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#94A3B8;" class="mono">
+                    <span>SCORE CARD (1200x630)</span>
+                    <span style="color:#93C5FD;">${state.elapsed.toFixed(1)}s</span>
+                  </div>
+                  <div class="share-2x2 num">
+                    <div><div style="font-size:9.5px;color:#94A3B8;">BUDGET</div><div class="mono" style="font-size:13px;font-weight:600;">${fmtEur(state.budget)}</div></div>
+                    <div><div style="font-size:9.5px;color:#94A3B8;">PIPELINE</div><div class="mono" style="font-size:13px;font-weight:600;color:${quotaMet ? '#6EE7B7' : '#93C5FD'};">${fmtEur(state.pipeline)}</div></div>
+                    <div><div style="font-size:9.5px;color:#94A3B8;">DOMAIN</div><div class="mono" style="font-size:13px;font-weight:600;color:${domCol};">${state.domain}%</div></div>
+                    <div><div style="font-size:9.5px;color:#94A3B8;">LEGAL</div><div class="mono" style="font-size:13px;font-weight:600;color:${legCol};">${state.legal}%</div></div>
+                  </div>
+                </div>
+                <div class="share-actions">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="downloadShareCard()">Download PNG</button>
+                  <button type="button" class="btn btn-quiet btn-sm" onclick="copyBlurb()">${state.copied ? 'Copied' : 'Copy Blurb'}</button>
+                  <button type="button" class="btn btn-quiet btn-sm" onclick="resetGame(true)">Replay</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bridge-card">
+              <div style="flex:1;min-width:210px;">
+                <div style="font-size:13.5px;font-weight:600;color:var(--ink-1);">${bridge.title}</div>
+                <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${bridge.desc}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-quiet btn-sm">${bridge.secondaryLabel}</button>
+                <a href="/#pricing" class="btn btn-primary btn-sm">${bridge.primaryLabel}</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const mapSvgVectors = state.mapPulse === 'route'
+        ? `<path class="map-arc" stroke="#6EE7B7" d="M 137 84 Q 190 42 243 41" /><path class="map-arc" stroke="#93C5FD" d="M 137 84 Q 152 100 169 108" />`
+        : state.mapPulse === 'shock'
+          ? `<circle class="map-shock" cx="227" cy="78" r="10" /><circle class="map-shock" cx="208" cy="110" r="10" />`
+          : '';
+
+      shell.innerHTML = `
+        <aside class="c-rail">
+          <div class="c-rail-map">
+            <img src="/media/verluna_survive_eu_basalt.jpg" alt="European topography architectural basalt relief" />
+            <div class="c-rail-map-grad"></div>
+            <svg class="map-svg" viewBox="0 0 392 186" preserveAspectRatio="none" aria-hidden="true">${mapSvgVectors}</svg>
+            <div class="map-topbar">
+              <span class="map-pill">
+                <span style="width:6px;height:6px;border-radius:99px;background:${state.deathReason ? '#F87171' : isClockPaused ? '#FBBF24' : (state.phase === 'playing' || state.phase === 'wildcard') ? '#6EE7B7' : '#60A5FA'};"></span>
+                <span>${state.deathReason ? 'HALTED' : isClockPaused ? 'PAUSED' : isWc ? 'SHOCK EVENT' : state.phase === 'playing' ? state.playbook.name.toUpperCase() : state.phase === 'ended' ? 'COMPLETE' : 'STANDBY'}</span>
+              </span>
+              <button type="button" class="sound-btn ${soundMuted ? 'muted' : ''}" onclick="toggleSound()" aria-label="${soundMuted ? 'Unmute audio feedback' : 'Mute audio feedback'}">
+                ${soundIcon}
+              </button>
+            </div>
+            <div class="map-beacons" aria-hidden="true">
+              ${CITIES.map((c) => {
+                const st = state.beacons[c.id] ? 'is-' + state.beacons[c.id] : '';
+                return `<div class="beacon ${st}" style="left:${c.x}%;top:${c.y}%;"><span class="beacon-dot"></span><span class="beacon-lbl">${c.name}</span></div>`;
+              }).join('')}
+            </div>
+            <div class="c-rail-title-wrap">
+              <div>
+                <div class="mono" style="font-size:10px;color:#93C5FD;">EU OUTBOUND DOSSIER</div>
+                <strong style="font-size:15.5px;font-weight:600;">Survive Europe</strong>
+              </div>
+              <div style="text-align:right;">
+                <div class="clock-state-tag ${isClockPaused ? 'paused' : ''}">${isClockPaused ? 'PAUSED' : 'STOPWATCH'}</div>
+                <span class="mono" data-clock style="font-size:15.5px;font-weight:600;color:#FFFFFF;">${formatClock(state.elapsed)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-rail-body num">
+            <div class="c-gauge-box">
+              <div style="display:flex;align-items:center;gap:11px;">
+                ${renderArcGaugeSVG(idxScore)}
+                <div>
+                  <div class="mono" style="font-size:10px;color:#94A3B8;">SURVIVAL INDEX</div>
+                  <div style="font-size:13px;font-weight:500;color:#FFFFFF;margin-top:2px;">
+                    ${idxScore >= 80 ? 'Architect Grade' : idxScore >= 50 ? 'At Risk Margin' : 'Critical Exposure'}
+                  </div>
+                </div>
+              </div>
+              <span class="streak-pill ${state.streak >= 2 ? 'hot' : ''}">${state.streak >= 2 ? `${mult}x STREAK` : '1.0x'}</span>
+            </div>
+
+            ${state.activeBomb ? `
+              <div class="bomb-strip">
+                <span>ACTIVE RISK: ${state.activeBomb.label}</span>
+                <span>DEFUSE BELOW</span>
+              </div>
+            ` : ''}
+
+            <div class="c-stat-list">
+              <div class="c-stat-row" id="stat-row-budget">
+                <div class="c-stat-top">
+                  <span class="c-stat-lbl"><span class="risk-dot"></span>Budget Remaining</span>
+                  <span class="c-stat-right">
+                    ${ld && ld.budget !== 0 ? `<span class="stat-float ${ld.budget > 0 ? 'up' : 'down'}">${ld.budget > 0 ? '+' : '-'}${Math.round(Math.abs(ld.budget)/1000)}k</span>` : ''}
+                    <strong class="mono" id="num-budget">${fmtEur(state.budget)}</strong>
+                  </span>
+                </div>
+              </div>
+              <div class="c-stat-row" id="stat-row-domain">
+                <div class="c-stat-top">
+                  <span class="c-stat-lbl"><span class="risk-dot"></span>Domain Health</span>
+                  <span class="c-stat-right">
+                    ${ld && ld.domain !== 0 ? `<span class="stat-float ${ld.domain > 0 ? 'up' : 'down'}">${ld.domain > 0 ? '+' : ''}${ld.domain}%</span>` : ''}
+                    <strong class="mono" id="num-domain" style="color:${domCol};">${state.domain}%</strong>
+                  </span>
+                </div>
+              </div>
+              <div class="c-stat-row" id="stat-row-legal">
+                <div class="c-stat-top">
+                  <span class="c-stat-lbl"><span class="risk-dot"></span>Legal Shield${state.playbook.legalFloor > 0 ? ` (Min ${state.playbook.legalFloor}%)` : ''}</span>
+                  <span class="c-stat-right">
+                    ${ld && ld.legal !== 0 ? `<span class="stat-float ${ld.legal > 0 ? 'up' : 'down'}">${ld.legal > 0 ? '+' : ''}${ld.legal}%</span>` : ''}
+                    <strong class="mono" id="num-legal" style="color:${legCol};">${state.legal}%</strong>
+                  </span>
+                </div>
+              </div>
+              <div class="c-stat-row" id="stat-row-pipeline">
+                <div class="c-stat-top">
+                  <span class="c-stat-lbl"><span class="risk-dot"></span>Pipeline / Quota (${Math.round(state.quota/1000)}k)</span>
+                  <span class="c-stat-right">
+                    ${ld && ld.pipeline !== 0 ? `<span class="stat-float ${ld.pipeline > 0 ? 'up' : 'down'}">${ld.pipeline > 0 ? '+' : '-'}${Math.round(Math.abs(ld.pipeline)/1000)}k</span>` : ''}
+                    <strong class="mono" id="num-pipeline" style="color:${quotaMet ? '#6EE7B7' : '#93C5FD'};">${fmtEur(state.pipeline)}</strong>
+                  </span>
+                </div>
+                <div class="quota-track"><div class="quota-fill ${quotaMet ? 'met' : ''}" style="width:${quotaPct}%;"></div></div>
+              </div>
+            </div>
+
+            <div class="emg-dock" aria-label="One-time emergency rescue cards">
+              <button type="button" class="emg-btn ${counselUrgent ? 'urgent' : ''}" ${counselDisabled ? 'disabled' : ''} onclick="useEmergencyCard('counsel')">
+                <span class="emg-t">${state.usedCounsel ? 'Counsel Used' : 'Call Counsel'}</span>
+                <span class="emg-d">-EUR 4k · +25% Legal</span>
+              </button>
+              <button type="button" class="emg-btn ${warmupUrgent ? 'urgent' : ''}" ${warmupDisabled ? 'disabled' : ''} onclick="useEmergencyCard('warmup')">
+                <span class="emg-t">${state.usedWarmup ? 'Warmup Used' : 'Warmup Rescue'}</span>
+                <span class="emg-d">-EUR 4k · +25% Domain</span>
+              </button>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="mono" style="font-size:10px;color:#94A3B8;">QUARTER STATUS</span>
+                <span class="mono" style="font-size:10px;color:#64748B;">${state.history.length} / 6</span>
+              </div>
+              <div class="c-q-dots">
+                ${state.scenarios.map((s, idx) => {
+                  const h = state.history[idx];
+                  const cls = h ? h.tier : (state.phase === 'playing' && idx === state.qIndex) ? 'active' : '';
+                  return `<div class="c-q-dot ${cls}">${s.id}</div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </aside>
+        <div class="c-main">${rightContent}</div>
+      `;
+
+      if (shouldAnimate) animateNumbers();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (state.phase === 'intro' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault(); startGame(); return;
+      }
+      if (state.phase === 'playing' || state.phase === 'wildcard') {
+        if (state.turnPhase === 'reading' && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault(); finishReadingPhase(); return;
+        }
+        if (state.turnPhase === 'deciding' && ['1', '2', '3'].includes(e.key)) {
+          e.preventDefault(); pickChoice(Number(e.key) - 1); return;
+        }
+        if (state.turnPhase === 'resolved' && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault(); nextStep(); return;
+        }
+      }
+      if (state.phase === 'ended' && (e.key === 'r' || e.key === 'R')) {
+        e.preventDefault(); resetGame(true);
+      }
+    });
+
+    render(false);
+  </script>
+</body>
+</html>
