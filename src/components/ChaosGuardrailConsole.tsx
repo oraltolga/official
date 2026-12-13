@@ -171,7 +171,7 @@ export const GUARDRAIL_PRESETS: GuardrailPreset[] = [
   },
   {
     id: 'duplicate',
-    label: 'Duplicate Record',
+    label: 'Duplicate',
     country: 'UK',
     action: 'MERGE',
     summary: 'Deterministic idempotency key caught existing HubSpot renewal; zero duplicates or stage overwrites.',
@@ -567,7 +567,7 @@ export function ChaosGuardrailConsole({ autoStart = false }: Props) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedPresetId(preset.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                         active
                           ? 'border-[#f59e2d] bg-[rgba(245,158,45,0.14)] text-[#edf2f8]'
                           : 'border-[rgba(226,236,248,0.12)] bg-[#070a0f] text-[#a5b5c9] hover:text-[#edf2f8]'

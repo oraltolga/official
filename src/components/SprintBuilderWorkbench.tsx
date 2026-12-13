@@ -302,20 +302,20 @@ export function SprintBuilderWorkbench() {
         {/* Right 5 Columns: Sticky Live Fixed-Scope Quote + Ungated A4 Print */}
         <div className="lg:col-span-5 lg:sticky lg:top-[88px] space-y-5">
           <div className="surface-cockpit p-6 space-y-5">
-            <div className="flex items-center justify-between gap-2 border-b border-[rgba(226,236,248,0.09)] pb-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[rgba(226,236,248,0.09)] pb-4">
               <div>
                 <div className="mono text-[11px] uppercase tracking-[0.14em] text-[#71839a]">
                   Live Fixed-Fee Quote (Netto)
                 </div>
-                <div className="mt-1 flex items-baseline gap-2">
-                  <span className="mono text-[38px] font-bold text-[#edf2f8]">
+                <div className="mt-1 flex items-baseline gap-2 whitespace-nowrap">
+                  <span className="mono text-[32px] xl:text-[36px] font-bold text-[#edf2f8]">
                     EUR {quote.totalFixedFeeEur.toLocaleString('en-US')}
                   </span>
                   <span className="mono text-[12px] text-[#71839a]">excl. VAT</span>
                 </div>
               </div>
               {quote.underTenKPoCap && (
-                <span className="rounded-md border border-[rgba(76,195,138,0.4)] bg-[rgba(76,195,138,0.10)] px-2.5 py-1 mono text-[10.5px] text-[#4cc38a]">
+                <span className="shrink-0 whitespace-nowrap rounded-md border border-[rgba(76,195,138,0.4)] bg-[rgba(76,195,138,0.10)] px-2.5 py-1 mono text-[10.5px] text-[#4cc38a]">
                   &lt; EUR 10k PO CAP
                 </span>
               )}

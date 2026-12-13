@@ -261,16 +261,16 @@ export function TcoWorkbench() {
                   <div className="flex gap-2">
                     {(
                       [
-                        ['DACH', 'DACH (135k)'],
-                        ['UK', 'UK (120k)'],
-                        ['NL_NORDICS', 'NL/Nordic (125k)'],
+                        ['DACH', 'DACH'],
+                        ['UK', 'UK'],
+                        ['NL_NORDICS', 'NL / Nordic'],
                       ] as [RegionPreset, string][]
                     ).map(([reg, label]) => (
                       <button
                         key={reg}
                         type="button"
                         onClick={() => patch({ region: reg })}
-                        className={`flex-1 rounded-lg border py-2 px-2 mono text-[11.5px] cursor-pointer ${
+                        className={`flex-1 rounded-lg border py-2 px-2.5 mono text-[12px] whitespace-nowrap cursor-pointer ${
                           state.region === reg
                             ? 'border-[#f59e2d] bg-[rgba(245,158,45,0.14)] text-[#edf2f8]'
                             : 'border-[rgba(226,236,248,0.12)] bg-[#070a0f] text-[#a5b5c9]'

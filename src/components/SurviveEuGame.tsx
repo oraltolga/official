@@ -173,9 +173,12 @@ export function SurviveEuGame() {
                   <div className="space-y-3">
                     {currentScenario.choices.map((choice, idx) => (
                       <button
-                        key={choice.id}
+                        key={`${currentScenario.id}-${choice.id}`}
                         type="button"
-                        onClick={() => setState((s) => applyChoice(s, choice.id))}
+                        onClick={(e) => {
+                          e.currentTarget.blur();
+                          setState((s) => applyChoice(s, choice.id));
+                        }}
                         className="w-full text-left rounded-xl border border-[rgba(226,236,248,0.14)] bg-[#070a0f] p-4 hover:border-[#f59e2d] hover:bg-[rgba(245,158,45,0.08)] active:scale-[0.99] transition-all cursor-pointer flex items-start gap-3.5"
                       >
                         <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[rgba(226,236,248,0.18)] bg-[#0b0f16] mono text-[12px] font-semibold text-[#f59e2d]">
@@ -299,7 +302,7 @@ export function SurviveEuGame() {
                   </div>
 
                   {/* Run Log Recap */}
-                  <div className="lg:col-span-5 surface-well p-4 space-y-2.5 max-h-[300px] overflow-y-auto">
+                  <div className="lg:col-span-5 surface-well p-4 space-y-2.5">
                     <div className="mono text-[11px] uppercase tracking-[0.12em] text-[#71839a]">
                       Run Post-Mortem ({state.logs.length} decisions)
                     </div>
