@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SurviveEuGame } from '../components/SurviveEuGame';
+---
+
+<BaseLayout
+  title="Can Your Outbound Survive Europe? | Verluna Interactive Game"
+  description="60-second playable B2B GTM survival game. Start with EUR 50,000, 100% Domain Health, and 100% Legal Shield. Navigate six real European outbound traps."
+>
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <SurviveEuGame client:load />
+    </div>
+  </section>
+</BaseLayout>

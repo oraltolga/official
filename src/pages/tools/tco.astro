@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TcoWorkbench } from '../../components/TcoWorkbench';
+---
+
+<BaseLayout
+  title="EU GTM Stack TCO & Build-vs-Hire Autopsy | Verluna"
+  description="Audit Clay credit burn against n8n Cloud EU and compare 12-month costs across a full-time EU GTM hire, retainer agency, and Verluna Sprint 1."
+>
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="no-print mb-8 max-w-3xl">
+        <h1 class="text-[32px] sm:text-[42px] font-bold leading-[1.08] text-[#edf2f8]">
+          EU GTM Stack TCO & Build-vs-Hire Autopsy
+        </h1>
+        <p class="mt-3 text-[15.5px] leading-relaxed text-[#a5b5c9]">
+          Quantify hidden Clay credit bloat and compare 12-month pipeline economics before signing an agency retainer or opening headcount.
+        </p>
+      </div>
+
+      <TcoWorkbench client:load />
+    </div>
+  </section>
+</BaseLayout>

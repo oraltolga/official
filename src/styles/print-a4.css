@@ -1,0 +1,71 @@
+/* Shared Executive Light-Mode A4 Print Sheet */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0b0f16 !important;
+    min-height: auto !important;
+  }
+
+  .no-print,
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    background: #ffffff !important;
+    color: #0b0f16 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+
+  .print-sheet h1,
+  .print-sheet h2,
+  .print-sheet h3 {
+    color: #0b0f16 !important;
+  }
+
+  .print-sheet .print-box {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 10px 12px !important;
+    break-inside: avoid;
+  }
+
+  .print-sheet .print-muted {
+    color: #475569 !important;
+  }
+
+  .print-sheet .print-accent {
+    color: #c26d08 !important;
+  }
+
+  .print-sheet .print-positive {
+    color: #15803d !important;
+  }
+}

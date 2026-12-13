@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Datenschutz (GDPR Art. 13) | Verluna"
+  description="Privacy policy and GDPR Art. 13 controller disclosure for verluna.de, covering zero-PII local tools, Cloudflare EU edge infrastructure, and Brevo SAS EU."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <div>
+        <h1 class="text-[34px] sm:text-[40px] font-bold text-[#edf2f8]">Datenschutzerklaerung</h1>
+        <p class="mt-2 mono text-[13px] text-[#71839a]">GDPR Art. 13 Controller Disclosure · Berlin, Germany</p>
+      </div>
+
+      <div class="space-y-6 text-[15px] leading-relaxed text-[#a5b5c9]">
+        <div>
+          <h2 class="text-[18px] font-semibold text-[#edf2f8] mb-2">1. Verantwortlicher (Controller)</h2>
+          <p>
+            Tolga Oral (Verluna), Voltairestrasse 11, 10179 Berlin, Deutschland. Kontakt:{' '}
+            <a href="mailto:legal@verluna.de" class="text-[#f59e2d] hover:underline">legal@verluna.de</a>.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-[18px] font-semibold text-[#edf2f8] mb-2">2. Zwei-Stufen-Datenschutzmodell</h2>
+          <p>
+            <strong class="text-[#edf2f8]">Stufe 1 (Lokale Browser-Diagnostik):</strong> Der Raw Header Decoder, der Warmup Planner, der EU GTM TCO Rechner, der Sprint 1 Konfigurator und das Spiel Survive EU laufen vollstaendig lokal im Browser. Es werden hierbei keine personenbezogenen Daten oder E-Mail-Header an unsere Server uebertragen.
+          </p>
+          <p class="mt-2">
+            <strong class="text-[#edf2f8]">Stufe 2 (Optionale transaktionale Kit-Zustellung & SOW-Anfragen):</strong> Wenn Sie aktiv ein DNS-Fix-Ticket, ein CFO-Paket oder eine SOW-Vorlage anfordern, verarbeiten wir Ihre Geschaefts-E-Mail-Adresse ausschliesslich zur Durchfuehrung dieser Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-[18px] font-semibold text-[#edf2f8] mb-2">3. Kein Marketing-Zwang & SafeLinks-sicheres Double Opt-In</h2>
+          <p>
+            Werbliche E-Mails werden niemals an einen Tool-Download gekoppelt (§ 7 UWG). Ein Newsletter-Bezug erfolgt nur bei gesonderter, aktiv gesetzter Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) und anschliessender ausdruecklicher POST-Bestaetigung im Double-Opt-In-Verfahren. Rein transaktionale Anfragen verbleiben in Cloudflare D1 (EU-Jurisdiktion) und werden nach 30 Tagen automatisch geloescht.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-[18px] font-semibold text-[#edf2f8] mb-2">4. Eingesetzte Auftragsverarbeiter (Art. 28 DSGVO)</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-[#edf2f8]">Cloudflare, Inc.</strong> (Workers, Turnstile, D1 EU, Queues, cookielose Web Analytics ohne Tracking-Cookies).</li>
+            <li><strong class="text-[#edf2f8]">Brevo SAS (Paris, EU)</strong> fuer den transaktionalen Versand ueber mail.verluna.de.</li>
+            <li><strong class="text-[#edf2f8]">Notion Labs, Inc.</strong> (CRM-Synchronisation ausschliesslich bei bestaetigtem DOI oder expliziter SOW-/Diagnose-Anfrage).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-[18px] font-semibold text-[#edf2f8] mb-2">5. Ihre Rechte (Art. 15-21 DSGVO)</h2>
+          <p>
+            Sie haben das Recht auf Auskunft, Berichtigung, Loeschung, Einschraenkung der Verarbeitung, Datenuebertragbarkeit sowie Widerruf erteilter Einwilligungen. Schreiben Sie hierzu jederzeit an{' '}
+            <a href="mailto:legal@verluna.de" class="text-[#f59e2d] hover:underline">legal@verluna.de</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

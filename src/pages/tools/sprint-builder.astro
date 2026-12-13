@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SprintBuilderWorkbench } from '../../components/SprintBuilderWorkbench';
+---
+
+<BaseLayout
+  title="Sprint 1 Scope & Fixed-Fee Configurator | Verluna"
+  description="Configure your EU Signal-to-Pipeline Engine scope, view live fixed-fee pricing and T-7 to Day-28 timeline, and print a 1-page executive brief."
+>
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="no-print mb-8 max-w-3xl">
+        <h1 class="text-[32px] sm:text-[42px] font-bold leading-[1.08] text-[#edf2f8]">
+          Sprint 1 Scope & Fixed-Fee Configurator
+        </h1>
+        <p class="mt-3 text-[15.5px] leading-relaxed text-[#a5b5c9]">
+          Configure your CRM, pricing cohort, and bounded add-ons. Print a 1-page A4 executive brief or copy a shareable quote link with zero email gate.
+        </p>
+      </div>
+
+      <SprintBuilderWorkbench client:load />
+    </div>
+  </section>
+</BaseLayout>

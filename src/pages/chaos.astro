@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ChaosGuardrailConsole } from '../components/ChaosGuardrailConsole';
+---
+
+<BaseLayout
+  title="Unleash a Rogue AI Agent on Your CRM | Verluna"
+  description="Watch 10 seconds of unguarded AI SDR writes corrupt a HubSpot renewal and violate EU Tier-1 rules, then flip Verluna Guardrails on."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-[32px] sm:text-[42px] font-bold leading-[1.08] text-[#edf2f8]">
+            Unleash a Rogue AI Agent on Your CRM
+          </h1>
+          <p class="mt-3 text-[15.5px] text-[#a5b5c9] max-w-[58ch]">
+            A live 10-second demonstration of why production European pipeline requires fail-closed policy gates, draft-property staging, and hard API credit caps.
+          </p>
+        </div>
+        <a href="/tools/sprint-builder" class="btn-amber px-4 py-2.5 text-[14px]">
+          Configure Sprint 1
+        </a>
+      </div>
+
+      <ChaosGuardrailConsole client:load autoStart={true} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,450 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ChaosGuardrailConsole } from '../components/ChaosGuardrailConsole';
+import { SprintTimeline } from '../components/SprintTimeline';
+
+const acceptanceGates = [
+  {
+    title: 'Domain Authentication & Warmup',
+    detail: 'SPF, DKIM, and DMARC pass verification and all sending mailboxes reach healthy warmup thresholds.',
+  },
+  {
+    title: 'Idempotent CRM Sync',
+    detail: 'Bidirectional HubSpot or Attio sync and go-forward deduplication pass the golden test dataset with zero duplicate records.',
+  },
+  {
+    title: 'Fail-Closed Policy Enforcement',
+    detail: 'Geo-fencing and opt-out suppression pass negative test cases matching your written jurisdiction preset.',
+  },
+  {
+    title: 'Supervised Launch Batch',
+    detail: 'First 50 to 100 approved prospects launch cleanly with under 2% hard bounce and 0% authentication or routing errors.',
+  },
+  {
+    title: 'Complete Ownership Handover',
+    detail: 'Visual n8n Cloud EU configuration docs, operational runbook, EU AI Act handover note, and Loom walkthroughs delivered.',
+  },
+];
+---
+
+<BaseLayout
+  title="Verluna | EU-Safe GTM Engineering Sprints in 21-28 Days"
+  description="Install deterministic, EU-safe outbound and HubSpot or Attio pipeline infrastructure in 21-28 days. Fixed fee, visual n8n Cloud EU handover, zero retainer lock-in."
+>
+  <!-- Section 1: Asymmetric 5/7 Hero + Interactive Rogue AI Chaos Switch -->
+  <section class="min-h-[calc(100dvh-68px)] flex items-center pt-10 pb-16 lg:pt-14 lg:pb-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5 flex flex-col items-start">
+          <h1 class="text-[38px] sm:text-[46px] lg:text-[54px] font-bold leading-[1.04] tracking-[-0.035em] text-[#edf2f8]">
+            Deterministic EU pipeline, installed in 28 days.
+          </h1>
+          <p class="mt-5 text-[16px] leading-[1.6] text-[#a5b5c9] max-w-[46ch]">
+            Skip the 75-day hire and EUR 10k agency lock-in. Own fail-closed HubSpot or Attio infrastructure with visual n8n handover.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="/tools/sprint-builder" class="btn-amber px-5 py-3 text-[15px]">
+              Configure Sprint 1
+            </a>
+            <a href="/survive-eu" class="btn-ghost px-5 py-3 text-[15px]">
+              Play Survive EU
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ChaosGuardrailConsole client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Economic Reality (Horizontal Tabular Rail) -->
+  <section class="border-t border-[rgba(226,236,248,0.08)] py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-[30px] sm:text-[38px] font-bold leading-[1.1] text-[#edf2f8]">
+          Built for teams between a EUR 140k hire and a broken DIY script.
+        </h2>
+        <p class="mt-4 text-[16px] leading-relaxed text-[#a5b5c9] max-w-[60ch]">
+          European B2B teams with 25 to 80 staff need production pipeline fast without permanent payroll or multi-month agency retainers.
+        </p>
+      </div>
+
+      <div class="mt-10 surface-well overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-[rgba(226,236,248,0.09)] text-[11px] uppercase tracking-[0.12em] text-[#71839a]">
+                <th class="px-6 py-4 font-medium">Execution Path</th>
+                <th class="px-6 py-4 font-medium">Time to Live</th>
+                <th class="px-6 py-4 font-medium">Year-1 Cost (Netto)</th>
+                <th class="px-6 py-4 font-medium">Ownership & Risk Profile</th>
+              </tr>
+            </thead>
+            <tbody class="text-[14px]">
+              <tr class="border-b border-[rgba(226,236,248,0.07)] text-[#a5b5c9]">
+                <td class="px-6 py-5 font-sans font-medium text-[#edf2f8]">Full-Time EU GTM Engineer</td>
+                <td class="px-6 py-5">75+ days hiring</td>
+                <td class="px-6 py-5 text-[#e57373]">EUR 110,000 - 160,000</td>
+                <td class="px-6 py-5 font-sans">High fixed payroll, slow ramp, scarce EU deliverability + API depth</td>
+              </tr>
+              <tr class="border-b border-[rgba(226,236,248,0.07)] text-[#a5b5c9]">
+                <td class="px-6 py-5 font-sans font-medium text-[#edf2f8]">DACH / US Retainer Agency</td>
+                <td class="px-6 py-5">30 - 45 days discovery</td>
+                <td class="px-6 py-5 text-[#e57373]">EUR 18,000 - 72,000+</td>
+                <td class="px-6 py-5 font-sans">3 to 12 month lock-in, junior handoffs, black-box agency accounts</td>
+              </tr>
+              <tr class="bg-[rgba(245,158,45,0.08)]">
+                <td class="px-6 py-5 font-sans font-bold text-[#f59e2d]">Verluna Sprint 1</td>
+                <td class="px-6 py-5 text-[#4cc38a] font-semibold">21 - 28 days (T-7 start)</td>
+                <td class="px-6 py-5 text-[#edf2f8] font-semibold">EUR 3,800 - 5,500</td>
+                <td class="px-6 py-5 font-sans text-[#edf2f8]">100% client-owned HubSpot/Attio + visual n8n Cloud EU, zero lock-in</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <a href="/tools/tco" class="inline-flex items-center gap-2 mono text-[13px] text-[#f59e2d] hover:underline">
+          Run the 12-month Build vs. Hire TCO model -&gt;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Sprint 1 Fixed-Scope Spec Box (Asymmetric 5-Cell Bento: 2 + 3) -->
+  <section id="scope" class="border-t border-[rgba(226,236,248,0.08)] py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="mono text-[11px] uppercase tracking-[0.18em] text-[#f59e2d]">
+          Q1 FLAGSHIP · SPRINT 1
+        </div>
+        <h2 class="mt-3 text-[30px] sm:text-[38px] font-bold leading-[1.1] text-[#edf2f8]">
+          EU Signal-to-Pipeline Engine. Fixed scope, zero ambiguity.
+        </h2>
+        <p class="mt-4 text-[16px] leading-relaxed text-[#a5b5c9] max-w-[60ch]">
+          Mirrored verbatim in your SOW. Built inside your own accounts for 500 to 1,500 net-new Tier-2 prospects per month.
+        </p>
+      </div>
+
+      <!-- Exact 5-cell Bento: Row 1 (7+5), Row 2 (4+4+4) -->
+      <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <!-- Cell 1 (Span 7): Fail-Closed Geo Topology Visual -->
+        <div class="lg:col-span-7 surface-cockpit p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <h3 class="text-[20px] font-bold text-[#edf2f8]">Fail-Closed Geo-Fenced Routing</h3>
+            <p class="mt-2.5 text-[14.5px] leading-relaxed text-[#a5b5c9] max-w-[58ch]">
+              Every jurisdiction defaults strictly to DENY. Tier-2 markets (UK, SE, FI, IE, FR, US) activate only upon your written executive policy sign-off, with automated suppression and role-relevance filters.
+            </p>
+          </div>
+          <div class="surface-well p-4">
+            <svg viewBox="0 0 640 132" class="w-full h-auto" role="img" aria-label="Fail-closed geo routing diagram separating Tier-1 DENY from Tier-2 ALLOW">
+              <rect x="8" y="34" width="152" height="64" rx="10" fill="#0b0f16" stroke="rgba(76,212,255,0.45)" stroke-width="1.2" />
+              <text x="24" y="59" fill="#4cd4ff" font-family="Geist Mono Variable, monospace" font-size="10">01 SIGNAL INTAKE</text>
+              <text x="24" y="80" fill="#edf2f8" font-family="Space Grotesk Variable, sans-serif" font-size="14" font-weight="600">Enriched EU Lead</text>
+
+              <line x1="160" y1="66" x2="226" y2="66" stroke="#4cd4ff" stroke-width="1.5" stroke-dasharray="5 5" class="animate-dash-flow" />
+
+              <rect x="226" y="28" width="164" height="76" rx="10" fill="rgba(245,158,45,0.09)" stroke="rgba(245,158,45,0.55)" stroke-width="1.2" />
+              <text x="242" y="53" fill="#f59e2d" font-family="Geist Mono Variable, monospace" font-size="10">02 POLICY GATE</text>
+              <text x="242" y="74" fill="#edf2f8" font-family="Space Grotesk Variable, sans-serif" font-size="14" font-weight="600">Default: DENY</text>
+              <text x="242" y="92" fill="#a5b5c9" font-family="Geist Mono Variable, monospace" font-size="10">Written Preset Only</text>
+
+              <path d="M390 50 L446 32" stroke="#e57373" stroke-width="1.5" />
+              <path d="M390 82 L446 100" stroke="#4cc38a" stroke-width="1.5" />
+
+              <rect x="446" y="8" width="186" height="48" rx="10" fill="rgba(229,115,115,0.09)" stroke="rgba(229,115,115,0.45)" stroke-width="1.2" />
+              <text x="460" y="28" fill="#e57373" font-family="Geist Mono Variable, monospace" font-size="10">HALT · TIER-1 OPT-IN</text>
+              <text x="460" y="45" fill="#edf2f8" font-family="Geist Mono Variable, monospace" font-size="11">DE AT CH NL DK NO</text>
+
+              <rect x="446" y="76" width="186" height="48" rx="10" fill="rgba(76,195,138,0.09)" stroke="rgba(76,195,138,0.45)" stroke-width="1.2" />
+              <text x="460" y="96" fill="#4cc38a" font-family="Geist Mono Variable, monospace" font-size="10">ALLOW · TIER-2 SIGNED</text>
+              <text x="460" y="113" fill="#edf2f8" font-family="Geist Mono Variable, monospace" font-size="11">UK SE FI IE FR US</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Cell 2 (Span 5): Warmed Sending Infra -->
+        <div class="lg:col-span-5 surface-well p-6 sm:p-7 flex flex-col justify-between gap-6 border border-[rgba(226,236,248,0.12)]">
+          <div>
+            <h3 class="text-[20px] font-bold text-[#edf2f8]">Warmed Sending Infrastructure</h3>
+            <p class="mt-2.5 text-[14.5px] leading-relaxed text-[#a5b5c9]">
+              Up to 2 secondary domains and 4 to 6 mailboxes configured with RFC 7208 SPF, DKIM, DMARC, and automated warmup activated by Day -5.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-[rgba(226,236,248,0.09)]">
+            <div class="rounded-xl bg-[#0b0f16] border border-[rgba(226,236,248,0.09)] p-3.5">
+              <div class="mono text-[10px] text-[#71839a]">INBOX CEILING</div>
+              <div class="mt-1 mono text-[20px] font-semibold text-[#edf2f8]">&lt;= 25-30/d</div>
+            </div>
+            <div class="rounded-xl bg-[#0b0f16] border border-[rgba(226,236,248,0.09)] p-3.5">
+              <div class="mono text-[10px] text-[#71839a]">BOUNCE GATE</div>
+              <div class="mt-1 mono text-[20px] font-semibold text-[#4cc38a]">&lt; 2.0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cell 3 (Span 4) -->
+        <div class="lg:col-span-4 surface-card p-6 flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="text-[18px] font-bold text-[#edf2f8]">2 Signals + 3-API Waterfall</h3>
+            <p class="mt-2 text-[14px] leading-relaxed text-[#a5b5c9]">
+              Up to 2 standardized buying triggers feeding 1 cascading enrichment waterfall (up to 3 standard APIs) with go-forward CRM deduplication.
+            </p>
+          </div>
+          <div class="mono text-[12px] text-[#4cd4ff]">500-1,500 prospects / mo throughput</div>
+        </div>
+
+        <!-- Cell 4 (Span 4) -->
+        <div class="lg:col-span-4 surface-card p-6 flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="text-[18px] font-bold text-[#edf2f8]">Visual n8n Cloud EU Handover</h3>
+            <p class="mt-2 text-[14px] leading-relaxed text-[#a5b5c9]">
+              No hidden Python servers. Every workflow runs visually inside your n8n Cloud EU and HubSpot (or Attio Beta) stack with Notion or Airtable config tables.
+            </p>
+          </div>
+          <div class="mono text-[12px] text-[#4cc38a]">100% inspectable by RevOps</div>
+        </div>
+
+        <!-- Cell 5 (Span 4): Lean Client Stack Cost Visual -->
+        <div class="lg:col-span-4 surface-card p-6 border-[rgba(245,158,45,0.34)] flex flex-col justify-between gap-4">
+          <div>
+            <h3 class="text-[18px] font-bold text-[#edf2f8]">Lean Stack (~EUR 250-450/mo)</h3>
+            <p class="mt-2 text-[14px] leading-relaxed text-[#a5b5c9]">
+              Client-billed EU stack engineered to replace EUR 800-1,500/mo Clay credit bloat, protected by hard API credit caps.
+            </p>
+          </div>
+          <div class="space-y-2 mono text-[11px]">
+            <div class="flex items-center justify-between text-[#a5b5c9]">
+              <span>Typical Bloated Stack</span>
+              <span class="text-[#e57373]">EUR 1,200/mo</span>
+            </div>
+            <div class="flex items-center justify-between text-[#edf2f8]">
+              <span>Verluna Lean Stack</span>
+              <span class="text-[#4cc38a] font-semibold">EUR 350/mo avg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 21-28 Day Execution Timeline -->
+  <section class="border-t border-[rgba(226,236,248,0.08)] py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <h2 class="text-[30px] sm:text-[38px] font-bold leading-[1.1] text-[#edf2f8]">
+          From Day -5 warmup to supervised production in four weeks.
+        </h2>
+        <p class="mt-4 text-[16px] leading-relaxed text-[#a5b5c9] max-w-[60ch]">
+          Async-first delivery inside your Slack and Notion Sprint Portal. Two live calls total: 30-minute kickoff and 45-minute handover.
+        </p>
+      </div>
+
+      <SprintTimeline client:visible />
+    </div>
+  </section>
+
+  <!-- Section 5: 5 Objective Acceptance Criteria + Sandbox Proof Reel -->
+  <section class="border-t border-[rgba(226,236,248,0.08)] py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-6">
+          <h2 class="text-[30px] sm:text-[38px] font-bold leading-[1.1] text-[#edf2f8]">
+            Five technical acceptance gates. Zero attribution theater.
+          </h2>
+          <ol class="mt-8 space-y-5">
+            {acceptanceGates.map((gate, i) => (
+              <li class="flex items-start gap-4">
+                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[rgba(76,195,138,0.4)] bg-[rgba(76,195,138,0.1)] mono text-[12px] font-semibold text-[#4cc38a]">
+                  0{i + 1}
+                </span>
+                <div>
+                  <h3 class="text-[16px] font-semibold text-[#edf2f8]">{gate.title}</h3>
+                  <p class="mt-1 text-[14px] leading-relaxed text-[#a5b5c9]">{gate.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="surface-cockpit overflow-hidden">
+            <div class="aspect-video w-full overflow-hidden bg-[#030508] border-b border-[rgba(226,236,248,0.09)]">
+              <img
+                src="/media/sandbox-proof-poster.jpg"
+                alt="Anodized obsidian signal routing manifold representing Verluna sandbox benchmark telemetry"
+                width="1280"
+                height="720"
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2 mono text-[11px] text-[#71839a]">
+                <span>LIVE SANDBOX BENCHMARKS · HUBSPOT & ATTIO</span>
+                <span class="text-[#4cc38a]">PROOF ASSET #1A</span>
+              </div>
+              <p class="text-[14.5px] leading-relaxed text-[#a5b5c9]">
+                Inspect latency benchmarks, Clay-to-n8n credit savings, idempotent dedupe stress tests, and fail-closed Tier-1 opt-out traces. 100% foreground IP vests upon cleared payment.
+              </p>
+              <a href="/proof" class="inline-flex items-center gap-2 mono text-[13px] text-[#f59e2d] hover:underline">
+                Inspect sandbox benchmarks and NonNocere proof -&gt;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Transparent Fixed-Fee Pricing -->
+  <section id="pricing" class="border-t border-[rgba(226,236,248,0.08)] py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="mono text-[11px] uppercase tracking-[0.18em] text-[#f59e2d]">
+          TRANSPARENT FIXED PRICING
+        </div>
+        <h2 class="mt-3 text-[30px] sm:text-[38px] font-bold leading-[1.1] text-[#edf2f8]">
+          One fixed fee under your EUR 10k PO limit.
+        </h2>
+        <p class="mt-4 text-[16px] leading-relaxed text-[#a5b5c9] max-w-[60ch]">
+          All prices Netto (excl. VAT). 50% upfront to start T-0, 50% Net-7 upon technical acceptance. Capped at 1 to 2 sprints per month.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Founding Cohort -->
+        <div class="surface-cockpit border-t-2 border-t-[#f59e2d] p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-md border border-[rgba(245,158,45,0.4)] bg-[rgba(245,158,45,0.1)] px-2.5 py-1 mono text-[11px] font-medium text-[#f59e2d]">
+              Q1 FOUNDING COHORT · 2 SLOTS
+            </div>
+            <div class="mt-5 flex items-baseline gap-2.5">
+              <span class="mono text-[42px] font-bold text-[#edf2f8]">EUR 3,800</span>
+              <span class="mono text-[14px] text-[#71839a]">Netto</span>
+            </div>
+            <p class="mt-2 text-[14px] text-[#a5b5c9]">
+              Includes anonymized or named before/after case-study addendum in the SOW.
+            </p>
+            <ul class="mt-6 space-y-3 text-[14.5px] text-[#edf2f8]">
+              <li class="flex items-center gap-2.5"><span class="status-pip bg-[#4cc38a]"></span>Full Sprint 1 Fixed-Scope Spec (21-28 days)</li>
+              <li class="flex items-center gap-2.5"><span class="status-pip bg-[#4cc38a]"></span>Principal engineer on the keyboard (zero junior handoffs)</li>
+              <li class="flex items-center gap-2.5"><span class="status-pip bg-[#4cc38a]"></span>14-day complimentary Hypercare + 12-month B2B warranty</li>
+              <li class="flex items-center gap-2.5"><span class="status-pip bg-[#4cc38a]"></span>Lawyer-vetted SOW, Art. 28 GDPR AVV & EUR 1M IT-Haftpflicht</li>
+            </ul>
+          </div>
+          <div>
+            <a href="/tools/sprint-builder" class="btn-amber w-full py-3 text-[15px]">
+              Configure Sprint 1
+            </a>
+          </div>
+        </div>
+
+        <!-- Standard Post-Proof Anchor -->
+        <div class="surface-card p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-md border border-[rgba(226,236,248,0.16)] bg-[#070a0f] px-2.5 py-1 mono text-[11px] font-medium text-[#a5b5c9]">
+              STANDARD POST-PROOF
+            </div>
+            <div class="mt-5 flex items-baseline gap-2.5">
+              <span class="mono text-[42px] font-bold text-[#edf2f8]">EUR 5,500</span>
+              <span class="mono text-[14px] text-[#71839a]">Netto</span>
+            </div>
+            <p class="mt-2 text-[14px] text-[#a5b5c9]">
+              Standard menu rate once the 2 Q1 Founding Cohort slots are filled.
+            </p>
+            <ul class="mt-6 space-y-3 text-[14.5px] text-[#a5b5c9]">
+              <li class="flex items-center gap-2.5"><span class="status-pip bg-[#71839a]"></span>Identical Sprint 1 architecture and 5 Acceptance Criteria</li>
+              <li class="flex items-center gap-2.5"><span class="status-pip bg-[#71839a]"></span>Zero case-study publication requirement</li>
+              <li class="flex items-center gap-2.5"><span class="status-pip bg-[#71839a]"></span>HubSpot primary or Attio (Beta / On Request)</li>
+              <li class="flex items-center gap-2.5"><span class="status-pip bg-[#71839a]"></span>Optional Q2 Sprint 2 (Safe AI Dossiers) or Evolution Pass</li>
+            </ul>
+          </div>
+          <div>
+            <a href="/tools/tco" class="btn-ghost w-full py-3 text-[15px]">
+              Estimate 12-Month ROI vs. Hiring
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <details class="mt-6 surface-well p-5 group">
+        <summary class="cursor-pointer list-none flex items-center justify-between text-[14px] font-medium text-[#edf2f8]">
+          <span>View bounded add-ons, post-sprint care & ICP fit rules</span>
+          <span class="mono text-[12px] text-[#f59e2d] group-open:hidden">Expand +</span>
+          <span class="mono text-[12px] text-[#71839a] hidden group-open:inline">Collapse -</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-[rgba(226,236,248,0.09)] grid grid-cols-1 gap-5 md:grid-cols-3 text-[13.5px] text-[#a5b5c9]">
+          <div>
+            <div class="font-semibold text-[#edf2f8] mb-1.5">Bounded Add-Ons</div>
+            <p class="leading-relaxed">
+              Salesforce Enterprise, Pipedrive, or Make (+EUR 2,000 launch / +EUR 2,500 post-proof, +7d, standard objects only). Standalone Campaign Landing Page (+EUR 1,200, +5d). Ad-Hoc Mini-Fix Pack (EUR 1,250, up to 3 hrs, 3-5d queue).
+            </p>
+          </div>
+          <div>
+            <div class="font-semibold text-[#edf2f8] mb-1.5">Optional Post-Sprint Care</div>
+            <p class="leading-relaxed">
+              GTM Reliability & Evolution Pass (offered Day 14 / Day 30-45): EUR 1,200/mo launch (EUR 1,500/mo post-proof), 30-day rolling, 4-5 hrs/mo inclusive of optional 30-min sync, 1-business-day priority async SLA.
+            </p>
+          </div>
+          <div>
+            <div class="font-semibold text-[#edf2f8] mb-1.5">Who We Do Not Serve</div>
+            <p class="leading-relaxed">
+              Pre-PMF teams (under 2 active reps), pure Tier-1 cold-email or cold LinkedIn DM blast seekers (DE, AT, CH, DK, NL, NO), 250+ enterprise procurement cycles, or B2C/Shopify retainers.
+            </p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Section 7: Interactive Workbench Strip & Closing Single Command -->
+  <section class="border-t border-[rgba(226,236,248,0.08)] bg-[#070a0f]/70 py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <h2 class="text-[28px] sm:text-[34px] font-bold leading-[1.12] text-[#edf2f8]">
+            Verify your stack before you spend a euro.
+          </h2>
+          <p class="mt-3 text-[15px] leading-relaxed text-[#a5b5c9] max-w-[44ch]">
+            Every diagnostic runs free in your browser or on Cloudflare's EU edge. No sales ambush, no dark patterns.
+          </p>
+          <div class="mt-6">
+            <a href="/tools/sprint-builder" class="btn-amber px-5 py-3 text-[15px]">
+              Configure Sprint 1
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 gap-3">
+          <a href="/survive-eu" class="surface-card p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-[rgba(245,158,45,0.44)] transition-colors">
+            <div>
+              <div class="text-[16px] font-semibold text-[#edf2f8]">Can Your Outbound Survive Europe?</div>
+              <div class="mt-0.5 text-[13.5px] text-[#a5b5c9]">60-second playable EU GTM survival game with PNG rank card</div>
+            </div>
+            <span class="mono text-[12px] text-[#f59e2d] shrink-0">Play -&gt;</span>
+          </a>
+
+          <a href="/tools/preflight" class="surface-card p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-[rgba(76,212,255,0.44)] transition-colors">
+            <div>
+              <div class="text-[16px] font-semibold text-[#edf2f8]">Domain Deliverability Preflight</div>
+              <div class="mt-0.5 text-[13.5px] text-[#a5b5c9]">RFC 7208 SPF, DMARC, MX-guided DKIM & local raw header decoder</div>
+            </div>
+            <span class="mono text-[12px] text-[#4cd4ff] shrink-0">Inspect -&gt;</span>
+          </a>
+
+          <a href="/tools/tco" class="surface-card p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-[rgba(76,195,138,0.44)] transition-colors">
+            <div>
+              <div class="text-[16px] font-semibold text-[#edf2f8]">EU GTM Stack TCO Autopsy</div>
+              <div class="mt-0.5 text-[13.5px] text-[#a5b5c9]">Clay credit burn vs. n8n Cloud EU & 12-month Build vs. Hire curve</div>
+            </div>
+            <span class="mono text-[12px] text-[#4cc38a] shrink-0">Calculate -&gt;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

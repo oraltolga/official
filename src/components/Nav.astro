@@ -1,0 +1,125 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const isToolsActive = currentPath.startsWith('/tools');
+---
+
+<header class="no-print sticky top-0 z-50 h-[68px] border-b border-[rgba(226,236,248,0.09)] bg-[#0b0f16]/90 backdrop-blur-md">
+  <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-2.5 text-[#edf2f8] hover:opacity-90 transition-opacity" aria-label="Verluna Home">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#070a0f" stroke="rgba(226,236,248,0.16)" stroke-width="1.2" />
+        <path d="M12 5.5A6.5 6.5 0 0 1 18.5 12" stroke="#f59e2d" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M18.5 12A6.5 6.5 0 1 1 12 5.5" stroke="#edf2f8" stroke-width="1.6" stroke-linecap="round" opacity="0.72" />
+        <circle cx="12" cy="12" r="2" fill="#f59e2d" />
+      </svg>
+      <span class="text-[18px] font-bold tracking-[-0.03em]">Verluna</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-[14px] font-medium" aria-label="Primary">
+      <a
+        href="/#scope"
+        class:list={[
+          'transition-colors hover:text-[#edf2f8]',
+          currentPath === '/' ? 'text-[#edf2f8]' : 'text-[#a5b5c9]',
+        ]}
+      >
+        Sprint 1
+      </a>
+      <a
+        href="/survive-eu"
+        class:list={[
+          'transition-colors hover:text-[#edf2f8]',
+          currentPath.startsWith('/survive-eu') ? 'text-[#f59e2d]' : 'text-[#a5b5c9]',
+        ]}
+      >
+        Survive EU
+      </a>
+
+      <div class="relative group">
+        <a
+          href="/tools/preflight"
+          class:list={[
+            'inline-flex items-center gap-1.5 py-2 transition-colors hover:text-[#edf2f8]',
+            isToolsActive ? 'text-[#f59e2d]' : 'text-[#a5b5c9]',
+          ]}
+        >
+          <span>Tools</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" class="opacity-70">
+            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-1/2 top-full -translate-x-1/2 pt-2 w-64">
+          <div class="surface-cockpit p-2 flex flex-col gap-1">
+            <a href="/tools/preflight" class="rounded-lg px-3 py-2.5 hover:bg-[rgba(226,236,248,0.06)] transition-colors">
+              <div class="text-[13px] font-medium text-[#edf2f8]">Domain Preflight</div>
+              <div class="text-[11px] text-[#71839a] mt-0.5">SPF, DMARC, DKIM & header decoder</div>
+            </a>
+            <a href="/tools/tco" class="rounded-lg px-3 py-2.5 hover:bg-[rgba(226,236,248,0.06)] transition-colors">
+              <div class="text-[13px] font-medium text-[#edf2f8]">EU GTM TCO Autopsy</div>
+              <div class="text-[11px] text-[#71839a] mt-0.5">Clay burn vs. n8n & 12-mo hire curve</div>
+            </a>
+            <a href="/tools/sprint-builder" class="rounded-lg px-3 py-2.5 hover:bg-[rgba(226,236,248,0.06)] transition-colors">
+              <div class="text-[13px] font-medium text-[#edf2f8]">Sprint 1 Configurator</div>
+              <div class="text-[11px] text-[#71839a] mt-0.5">Fixed-fee quote & ungated A4 brief</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="/proof"
+        class:list={[
+          'transition-colors hover:text-[#edf2f8]',
+          currentPath.startsWith('/proof') ? 'text-[#f59e2d]' : 'text-[#a5b5c9]',
+        ]}
+      >
+        Proof
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="/tools/sprint-builder" class="btn-amber px-4 py-2 text-[13px] sm:text-[14px]">
+        Configure Sprint 1
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(226,236,248,0.16)] bg-[#161e2c] text-[#edf2f8]"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="hidden md:hidden border-b border-[rgba(226,236,248,0.12)] bg-[#070a0f] px-4 py-4">
+    <nav class="flex flex-col gap-2 text-[15px]" aria-label="Mobile Navigation">
+      <a href="/#scope" class="rounded-lg px-3 py-2 text-[#edf2f8] hover:bg-[rgba(226,236,248,0.06)]">Sprint 1 Scope</a>
+      <a href="/survive-eu" class="rounded-lg px-3 py-2 text-[#edf2f8] hover:bg-[rgba(226,236,248,0.06)]">Survive EU Game</a>
+      <a href="/tools/preflight" class="rounded-lg px-3 py-2 text-[#a5b5c9] hover:bg-[rgba(226,236,248,0.06)]">Domain Preflight</a>
+      <a href="/tools/tco" class="rounded-lg px-3 py-2 text-[#a5b5c9] hover:bg-[rgba(226,236,248,0.06)]">EU GTM TCO Autopsy</a>
+      <a href="/tools/sprint-builder" class="rounded-lg px-3 py-2 text-[#a5b5c9] hover:bg-[rgba(226,236,248,0.06)]">Sprint 1 Configurator</a>
+      <a href="/proof" class="rounded-lg px-3 py-2 text-[#a5b5c9] hover:bg-[rgba(226,236,248,0.06)]">Sandbox Proof</a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  const btn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (btn && drawer) {
+    btn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  }
+</script>
