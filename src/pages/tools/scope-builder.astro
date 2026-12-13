@@ -1,0 +1,1000 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU Signal Engine Scope Builder | Verluna Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style is:inline>
+    :root {
+      --bg-canvas: #F5F6F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #ECEEF1;
+      --bg-tint: #FAFBFD;
+      --dark-0: #0B0F17;
+      --dark-1: #0F131C;
+      --dark-2: #141A27;
+      --dark-line: #232C3F;
+      --ink-1: #11151C;
+      --ink-2: #4A5464;
+      --ink-3: #7A8496;
+      --hairline: #E2E5EB;
+      --hairline-strong: #CBD1DC;
+      --accent: #1744B8;
+      --accent-hover: #123694;
+      --accent-soft: #EEF3FC;
+      --accent-dark: #60A5FA;
+      --pass: #15803D;
+      --pass-bg: #ECFDF5;
+      --pass-border: #A7F3D0;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --deny: #C81E1E;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-card: 0 1px 2px rgba(15, 19, 28, 0.04), 0 8px 24px rgba(15, 19, 28, 0.03);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans); background: var(--bg-canvas); color: var(--ink-1);
+      line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    /* ==================== VERLUNA LABS DARK HEADER ==================== */
+    .labs-nav {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--dark-0); border-bottom: 1px solid var(--dark-line);
+      contain: layout paint style;
+    }
+    .labs-nav-in {
+      max-width: 1240px; margin: 0 auto; padding: 13px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .labs-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; }
+    .labs-wordmark { height: 19px; width: auto; fill: #FFFFFF; display: block; }
+    .labs-div { width: 1px; height: 20px; background: #2A354D; }
+    .labs-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px;
+      background: #15213B; border: 1px solid #263D6E;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; color: #93C5FD; text-transform: uppercase;
+    }
+    .labs-badge svg { width: 12px; height: 12px; }
+    .labs-links { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 500; }
+    .labs-links a { color: #94A3B8; text-decoration: none; transition: color .14s ease; }
+    .labs-links a:hover { color: #FFFFFF; }
+    .labs-links a.active { color: #FFFFFF; position: relative; }
+    .labs-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -17px;
+      height: 2px; background: #60A5FA;
+    }
+    .labs-back {
+      font-size: 12px; color: #94A3B8 !important;
+      padding: 6px 11px; border-radius: 7px; border: 1px solid #253047; background: #121826;
+    }
+    .labs-back:hover { border-color: #3E4F73; color: #FFFFFF !important; }
+
+    /* ==================== HERO & KPI STRIP ==================== */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .dark-hero {
+      background: linear-gradient(180deg, #0D121D 0%, #111827 100%);
+      color: #FFFFFF; padding: 28px 0 26px; border-bottom: 1px solid var(--dark-line);
+    }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+      color: #60A5FA; margin-bottom: 7px; display: block;
+    }
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .kpi-dark {
+      background: rgba(20, 26, 39, 0.96); border: 1px solid #232D42; border-radius: 12px;
+      padding: 13px 15px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-lbl { font-size: 11px; color: #94A3B8; }
+    .kpi-num { font-family: var(--mono); font-size: 20px; font-weight: 600; color: #FFFFFF; }
+    .kpi-foot { font-size: 11px; color: #64748B; }
+
+    /* ==================== MAIN LAYOUT ==================== */
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    }
+    .oa-grid {
+      display: grid; grid-template-columns: minmax(0, 6.8fr) minmax(0, 5.2fr); gap: 22px;
+      align-items: start; padding: 24px 0 40px;
+    }
+    .sticky-col { position: sticky; top: 68px; }
+    .step-card { padding: 20px 22px; margin-bottom: 16px; }
+    .step-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .step-head-l { display: flex; align-items: center; gap: 10px; }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 8px; background: var(--dark-1); color: #FFFFFF;
+      font-family: var(--mono); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Cohort Inline Switcher (Zero Double-Price Confusion!) */
+    .cohort-switch {
+      display: inline-flex; align-items: center; background: #ECEEF2; padding: 3px; border-radius: 9px; gap: 3px;
+    }
+    .cohort-btn {
+      font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 7px; border: none; background: transparent; color: var(--ink-2);
+      cursor: pointer; transition: all .13s ease; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .cohort-btn.active { background: #FFFFFF; color: var(--ink-1); box-shadow: 0 1px 3px rgba(15, 19, 28, 0.1); }
+    .save-tag {
+      font-family: var(--mono); font-size: 10px; padding: 1px 5px; border-radius: 4px;
+      background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-border);
+    }
+
+    /* ==================== DISTINCTIVE SELECTION CARDS ==================== */
+    .choice-grid { display: grid; gap: 11px; }
+    .choice-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .choice-card {
+      text-align: left; font-family: var(--sans);
+      padding: 15px; border-radius: 12px;
+      border: 1.5px solid var(--hairline); background: #FFFFFF;
+      cursor: pointer; transition: all .15s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      position: relative;
+    }
+    .choice-card:hover { border-color: #94A3B8; background: var(--bg-tint); }
+    .choice-card.active {
+      border-color: var(--accent); background: #F6F9FF;
+      box-shadow: 0 0 0 1px var(--accent), 0 6px 18px rgba(23, 68, 184, 0.08);
+    }
+    .tier-ico {
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--hairline); background: var(--bg-tint); color: var(--ink-1);
+    }
+    .choice-card.active .tier-ico { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .tier-bullets {
+      list-style: none; display: flex; flex-direction: column; gap: 5px;
+      font-size: 11.5px; color: var(--ink-2); margin-top: 8px;
+    }
+    .tier-bullets li { display: flex; align-items: flex-start; gap: 6px; line-height: 1.35; }
+    .tier-dot { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+    /* Prominent Real Brand Logo Tiles (36x36!) */
+    .crm-logo-row { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .crm-tile {
+      width: 36px; height: 36px; border-radius: 9px; background: #FFFFFF;
+      border: 1px solid var(--hairline-strong); padding: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 2px rgba(15, 19, 28, 0.05);
+    }
+    .crm-tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .orch-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--ink-2); background: var(--bg-tint);
+      border: 1px solid var(--hairline); border-radius: 999px; padding: 2px 8px 2px 4px;
+    }
+    .orch-chip img { width: 14px; height: 14px; object-fit: contain; display: block; }
+
+    /* Visual Team Capacity Dots */
+    .seat-dots { display: inline-flex; gap: 3px; align-items: center; }
+    .seat-dot { width: 7px; height: 7px; border-radius: 50%; background: #CBD5E1; }
+    .seat-dot.on { background: var(--accent); }
+    .seat-dot.warn { background: #D97706; }
+
+    /* EU Country ISO Pills */
+    .iso-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .iso-pill {
+      font-family: var(--mono); font-size: 10px; font-weight: 600;
+      padding: 2px 6px; border-radius: 5px;
+      background: #EEF3FC; color: var(--accent); border: 1px solid #C7D7FA;
+    }
+    .iso-pill.t1 { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+
+    /* Add-on Visual Rows */
+    .addon-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 14px; border-radius: 11px; border: 1.5px solid var(--hairline); background: #FFFFFF;
+      cursor: pointer; transition: all .14s ease;
+    }
+    .addon-row:hover { border-color: #94A3B8; }
+    .addon-row.active { border-color: var(--accent); background: #F6F9FF; }
+    .addon-ico {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--bg-tint);
+      border: 1px solid var(--hairline); display: inline-flex; align-items: center; justify-content: center;
+      color: var(--ink-2); flex-shrink: 0;
+    }
+    .addon-row.active .addon-ico { background: var(--accent-soft); border-color: #BFDBFE; color: var(--accent); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .pill-pass { background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-border); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid #C7D7FA; }
+
+    .notice-box {
+      padding: 11px 13px; border-radius: 9px; font-size: 12px; line-height: 1.45; margin-top: 10px;
+    }
+    .notice-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: #78350F; }
+    .notice-info { background: var(--accent-soft); border: 1px solid #C7D7FA; color: #1E3A8A; }
+
+    .btn {
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      padding: 9px 15px; border-radius: 8px; border: 1px solid transparent;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all .14s ease; text-decoration: none; white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-quiet { background: #FFFFFF; color: var(--ink-1); border-color: var(--hairline-strong); }
+    .btn-quiet:hover { background: var(--bg-tint); border-color: #94A3B8; }
+    .btn-dark { background: var(--dark-1); color: #FFFFFF; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+
+    .inp-txt {
+      width: 100%; height: 38px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--hairline-strong); background: #FFFFFF;
+      font-family: var(--sans); font-size: 13px; color: var(--ink-1); outline: none;
+    }
+    .inp-txt:focus { border-color: var(--accent); }
+
+    .gantt-svg { width: 100%; height: auto; display: block; }
+    .acc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+    .acc-list li { display: flex; align-items: flex-start; gap: 7px; }
+    .acc-chk { color: var(--pass); font-weight: 700; flex-shrink: 0; }
+
+    .site-footer {
+      background: var(--dark-0); color: #CBD5E1; margin-top: 40px; padding: 34px 0 24px;
+      border-top: 1px solid var(--dark-line);
+    }
+    .ft-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #64748B; }
+
+    @media print {
+      .labs-nav, .no-print, .site-footer { display: none !important; }
+      body { background: #FFFFFF; }
+      .card { box-shadow: none; border-color: #CBD5E1; }
+    }
+    @media (max-width: 980px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .oa-grid { grid-template-columns: minmax(0, 1fr); }
+      .sticky-col { position: static; }
+      .choice-grid-3 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap, .labs-nav-in { padding-left: 16px; padding-right: 16px; }
+      .labs-links { display: none; }
+      .kpi-grid-4, .choice-grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .step-card { padding: 16px; }
+    }
+  
+    /* PIXEL-LOCKED LABS HEADER PARITY WITH MAIN SITE (1180px, 66px height, 17px logo) */
+    .labs-nav { height: 66px !important; background: #0B0F17 !important; border-bottom: 1px solid #232C3F !important; }
+    .labs-nav-in { max-width: 1180px !important; height: 100% !important; padding: 0 24px !important; margin: 0 auto !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 24px !important; }
+    .labs-wordmark { height: 17px !important; width: auto !important; display: block !important; color: #FFFFFF !important; fill: #FFFFFF !important; }
+    .labs-links a.active::after { bottom: -24px !important; }
+    @media (max-width: 720px) { .labs-nav-in { padding: 0 16px !important; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <!-- DARK VERLUNA LABS HEADER -->
+  <header class="labs-nav">
+    <div class="labs-nav-in">
+      <a class="labs-brand" href="/" aria-label="Verluna Labs">
+        <svg class="labs-wordmark" viewBox="52 241 738 113" fill="currentColor" aria-hidden="true">
+          <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+          <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+          <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+          <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+          <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+          <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+          <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+        </svg>
+        <span class="labs-div"></span>
+        <span class="labs-badge">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 2.5h4M7 2.5v3.8L3.6 12.2a1 1 0 0 0 .87 1.5h7.06a1 1 0 0 0 .87-1.5L9 6.3V2.5"/>
+            <path d="M5.3 10.5h5.4"/>
+          </svg>
+          LABS
+        </span>
+      </a>
+      <nav class="labs-links" aria-label="Verluna Labs tools">
+        <a href="/" class="labs-back">&larr; Main Site</a>
+        <a href="/survive-eu">Survive EU</a>
+        <a href="/tools/preflight">Inbox Check</a>
+        <a href="/tools/tco">CFO Cost Model</a>
+        <a href="#top" class="active" onclick="return false">Scope Builder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="ft-bot">
+        <span>&copy; 2026 Verluna, Berlin, Germany. · Fixed-scope European GTM infrastructure.</span>
+        <span>Legacy /scorecard redirects permanently to /tools/scope-builder · 100% client-side quote builder</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    /* ==================== REAL LOCAL BRAND ASSETS ==================== */
+    const LOGO = {
+      hubspot: '/logos/hubspot.svg',
+      attio: '/logos/attio.png',
+      salesforce: '/logos/salesforce.png',
+      pipedrive: '/logos/pipedrive.png',
+      make: '/logos/make.svg',
+      n8n: '/logos/n8n.svg',
+      brevo: '/logos/brevo.svg'
+    };
+
+    const TIER_ICONS = {
+      signal_engine: `<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="2"/><path d="M4.8 4.8a4.5 4.5 0 0 0 0 6.4M11.2 4.8a4.5 4.5 0 0 1 0 6.4M2.5 2.5a7.8 7.8 0 0 0 0 11M13.5 2.5a7.8 7.8 0 0 1 0 11"/></svg>`,
+      full_gtm: `<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L14 5.2L8 8.4L2 5.2L8 2z"/><path d="M2 8.4L8 11.6L14 8.4"/><path d="M2 11.4L8 14.6L14 11.4"/></svg>`,
+      bespoke_cockpit: `<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.8" y="2.5" width="12.4" height="11" rx="2"/><path d="M1.8 6h12.4M6 6v7.5"/></svg>`
+    };
+
+    const ADDON_ICONS = {
+      landing: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 5.8h12M5 9h6M5 11h3.5"/></svg>`,
+      holdout: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2l5 2v4c0 3-2.1 5-5 6.2C5.1 13 3 11 3 8V4l5-2z"/><path d="M5.8 8.2l1.5 1.5 3-3.2"/></svg>`,
+      care: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.5h2.5l1.7-4 2.6 7 1.7-3H14"/></svg>`
+    };
+
+    /* ==================== STATE ==================== */
+    const S = {
+      systemTier: 'signal_engine', // 'signal_engine' | 'full_gtm' | 'bespoke_cockpit'
+      cohort: 'founding', // 'founding' | 'standard' (only affects EU Signal Engine!)
+      crm: 'hubspot', // 'hubspot' | 'attio' | 'legacy'
+      reps: '2-10', // '0-1' | '2-10' | '10+'
+      markets: 'tier2', // 'tier2' | 'tier1_only'
+      addonLanding: false,
+      addonHoldout: true,
+      addonCare: false,
+      email: '',
+      domain: '',
+      optIn: false,
+      submitted: false,
+      copiedHash: false
+    };
+
+    const SYSTEM_TIERS = {
+      signal_engine: {
+        name: 'EU Signal Engine',
+        badge: 'Entry Foundation',
+        baseFee: 5500,
+        foundingFee: 3800,
+        days: 28,
+        runCost: 'EUR 250 - 450/mo',
+        bullets: [
+          'Automated EU signal intake & enrichment',
+          'Fail-closed 2-tier EU legal gating',
+          'Isolated warmup + zero-dupe CRM sync'
+        ],
+        criteria: [
+          '0 duplicate contacts/companies on 500-row idempotency burst test',
+          '100% fail-closed routing for Tier-1 opt-in countries (DE/AT/CH/NL/DK/NO)',
+          'SPF (<=10 lookups), DKIM 2048-bit & DMARC verified on sending domains',
+          'Full ownership handover of n8n EU workflows, API keys & CRM fields',
+          'Recorded Loom walkthrough + 1-page runbook before final 50% invoice'
+        ]
+      },
+      full_gtm: {
+        name: 'Full GTM System',
+        badge: 'Tier 2 · Expansion',
+        baseFee: 11500,
+        days: 42,
+        runCost: 'EUR 450 - 850/mo',
+        bullets: [
+          'Multi-signal orchestration across regions',
+          'RevOps lifecycle routing & Slack SLA alerts',
+          'Multi-channel attribution inside your CRM'
+        ],
+        criteria: [
+          'All EU Signal Engine deliverability, dedupe & Tier-1 legal checks passed',
+          'Automated MQL/SQL lifecycle routing with <5-min Slack SLA escalation',
+          'End-to-end multi-touch campaign attribution wired to CRM Deal objects',
+          'Executive weekly RevOps telemetry digest deployed inside your stack',
+          'Team enablement session + operator SOP signed off before final invoice'
+        ]
+      },
+      bespoke_cockpit: {
+        name: 'Bespoke GTM Cockpit',
+        badge: 'Tier 3 · Custom UI',
+        baseFee: 14500,
+        days: 56,
+        runCost: 'EUR 600 - 1,100/mo',
+        bullets: [
+          'Dedicated internal operator UI & controls',
+          'Live pipeline & domain health telemetry',
+          'Clean-room private repo (100% your IP)'
+        ],
+        criteria: [
+          'All Full GTM System orchestration, compliance & attribution checks passed',
+          'Dedicated internal cockpit deployed to your private Cloudflare/cloud account',
+          'Role-based access control (RBAC) & audit logging verified across team',
+          'Clean-room source repository + CI/CD pipeline transferred 100% to client',
+          'Live load test + handover sign-off completed before final 50% invoice'
+        ]
+      }
+    };
+
+    function fmtEur(n) { return 'EUR ' + Math.round(n).toLocaleString('en-US'); }
+
+    function calcQuote() {
+      const tier = SYSTEM_TIERS[S.systemTier];
+      const isFoundingDiscount = S.systemTier === 'signal_engine' && S.cohort === 'founding';
+      const baseFee = isFoundingDiscount ? tier.foundingFee : tier.baseFee;
+      const legacyFee = S.crm === 'legacy' ? (isFoundingDiscount ? 2000 : 2500) : 0;
+      const landingFee = S.addonLanding ? 1200 : 0;
+      const totalFee = baseFee + legacyFee + landingFee;
+      const halfFee = Math.round(totalFee / 2);
+
+      const extraDays = (S.crm === 'legacy' ? 7 : 0) + (S.addonLanding ? 5 : 0);
+      const totalDays = tier.days + extraDays;
+      const underPoLimit = totalFee < 10000;
+
+      const isAntiReps = S.reps === '0-1';
+      const isAntiMarket = S.markets === 'tier1_only';
+      const isIcpQualified = !isAntiReps && !isAntiMarket;
+
+      const lineItems = [
+        {
+          label: `${tier.name}${S.systemTier === 'signal_engine' ? (isFoundingDiscount ? ' (Q1 Founding Rate)' : ' (Standard NDA Rate)') : ''}`,
+          fee: baseFee
+        }
+      ];
+      if (S.crm === 'hubspot') lineItems.push({ label: 'HubSpot Native Integration + n8n EU', fee: 0 });
+      if (S.crm === 'attio') lineItems.push({ label: 'Attio Integration (Pre-kickoff check)', fee: 0 });
+      if (S.crm === 'legacy') lineItems.push({ label: 'Salesforce / Pipedrive / Make Modifier (+7d)', fee: legacyFee });
+      if (S.addonLanding) lineItems.push({ label: 'Standalone Campaign Landing Page (+5d)', fee: landingFee });
+      if (S.addonHoldout) lineItems.push({ label: '10% SHA-256 Quiet-Control Holdout', fee: 0 });
+
+      return {
+        tier, isFoundingDiscount, baseFee, legacyFee, landingFee, totalFee, halfFee,
+        totalDays, extraDays, underPoLimit, isAntiReps, isAntiMarket, isIcpQualified, lineItems
+      };
+    }
+
+    /* ==================== BESPOKE SELECTION-DRIVEN GANTT SVG ==================== */
+    function buildBespokeGanttSvg(q) {
+      // Build exact timeline bars tailored to Tier + CRM Modifier + Landing Page Add-on!
+      let tasks = [];
+      if (S.systemTier === 'signal_engine') {
+        tasks = [
+          { lbl: 'DNS & CRM Audit', start: 0, dur: 6, col: '#64748B', tag: 'T-7' },
+          { lbl: 'Signal Intake & EU Gates', start: 6, dur: 11, col: '#1744B8', tag: 'W1-2' },
+          { lbl: 'Warmup & 500-Row Dedupe', start: 17, dur: 8, col: '#2563EB', tag: 'W3' },
+          { lbl: 'Handover & Runbook', start: 25, dur: 4, col: '#15803D', tag: 'LIVE' }
+        ];
+      } else if (S.systemTier === 'full_gtm') {
+        tasks = [
+          { lbl: 'RevOps & Data Blueprint', start: 0, dur: 7, col: '#64748B', tag: 'T-7' },
+          { lbl: 'Signal Engine Core', start: 7, dur: 12, col: '#1744B8', tag: 'W1-2' },
+          { lbl: 'Lifecycle & SLA Routing', start: 19, dur: 12, col: '#2563EB', tag: 'W3-4' },
+          { lbl: 'Attribution & Warmup QA', start: 31, dur: 8, col: '#0284C7', tag: 'W5' },
+          { lbl: 'Full GTM Handover', start: 39, dur: 4, col: '#15803D', tag: 'LIVE' }
+        ];
+      } else {
+        tasks = [
+          { lbl: 'Clean-Room Spec & Repo', start: 0, dur: 8, col: '#64748B', tag: 'T-7' },
+          { lbl: 'Signal & RevOps Core', start: 8, dur: 14, col: '#1744B8', tag: 'W1-2' },
+          { lbl: 'Operator Cockpit UI', start: 22, dur: 15, col: '#2563EB', tag: 'W3-4' },
+          { lbl: 'Live Telemetry & RBAC', start: 37, dur: 12, col: '#0284C7', tag: 'W5-6' },
+          { lbl: 'Load QA & Repo Transfer', start: 49, dur: 7, col: '#15803D', tag: 'LIVE' }
+        ];
+      }
+
+      // Insert real modifier rows if selected!
+      const extraRows = [];
+      let shift = 0;
+      if (S.crm === 'legacy') {
+        extraRows.push({ lbl: 'Legacy CRM Schema Map (+7d)', start: tasks[1].start + 2, dur: 7, col: '#D97706', tag: '+7d' });
+        shift += 7;
+      }
+      if (S.addonLanding) {
+        extraRows.push({ lbl: 'Campaign Page & DOI (+5d)', start: tasks[tasks.length - 2].start, dur: 5, col: '#7C3AED', tag: '+5d' });
+        shift += 5;
+      }
+
+      // Shift final handover bar accurately when modifiers extend total duration
+      const last = tasks[tasks.length - 1];
+      last.start = Math.max(last.start, q.totalDays - last.dur);
+      const allRows = [...tasks.slice(0, -1), ...extraRows, last];
+
+      const W = 460;
+      const rowH = 22;
+      const topPad = 34;
+      const botPad = 24;
+      const H = topPad + allRows.length * rowH + botPad;
+      const labelW = 148;
+      const chartX = labelW + 8;
+      const chartW = W - chartX - 18;
+      const maxD = Math.max(q.totalDays, 28);
+
+      return `
+        <svg class="gantt-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bespoke delivery schedule for ${q.tier.name} (${q.totalDays} days)">
+          <rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="#FAFBFD" stroke="#E2E5EB"/>
+          <text x="14" y="21" fill="#11151C" font-size="11.5" font-weight="600" font-family="IBM Plex Sans">${q.tier.name} Schedule · T-7 to Day ${q.totalDays}</text>
+
+          <!-- Vertical week gridlines -->
+          ${[0, 0.25, 0.5, 0.75, 1].map((t) => {
+            const gx = chartX + t * chartW;
+            const dayNum = Math.round(t * maxD);
+            return `<line x1="${gx.toFixed(1)}" y1="${topPad - 4}" x2="${gx.toFixed(1)}" y2="${H - botPad}" stroke="#E6EAF0" stroke-dasharray="2 2"/>
+                    <text x="${gx.toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#7A8496" font-size="9" font-family="IBM Plex Mono">${dayNum === 0 ? 'T-7' : 'D' + dayNum}</text>`;
+          }).join('')}
+
+          ${allRows.map((r, i) => {
+            const y = topPad + i * rowH;
+            const bx = chartX + (r.start / maxD) * chartW;
+            const bw = Math.max(26, (r.dur / maxD) * chartW);
+            const clampedW = Math.min(bw, chartX + chartW - bx);
+            return `
+              <text x="14" y="${y + 12}" fill="#334155" font-size="10.2" font-weight="500" font-family="IBM Plex Sans">${r.lbl}</text>
+              <rect x="${bx.toFixed(1)}" y="${y + 1}" width="${clampedW.toFixed(1)}" height="15" rx="4" fill="${r.col}"/>
+              <text x="${(bx + clampedW / 2).toFixed(1)}" y="${y + 11.5}" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="600" font-family="IBM Plex Mono">${r.tag}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    /* ==================== ACTION CARD ==================== */
+    function renderActionCard(q) {
+      if (S.submitted) {
+        return `
+          <div style="padding:14px;background:var(--pass-bg);border:1px solid var(--pass-border);border-radius:10px;margin-top:14px;">
+            <strong style="font-size:13.5px;color:var(--pass);display:block;">${q.isIcpQualified ? 'Pre-Filled SOW + Art. 28 AVV Requested' : 'Added to Q2 Inbound Engine Waitlist'}</strong>
+            <p style="font-size:12px;color:var(--ink-2);margin-top:4px;">Queued via Brevo EU to <span class="mono">${S.email}</span> for <span class="mono">${S.domain || 'your company'}</span>.</p>
+            <button type="button" class="btn btn-quiet btn-sm" style="margin-top:9px;" onclick="S.submitted=false;render();">Modify request</button>
+          </div>
+        `;
+      }
+
+      if (!q.isIcpQualified) {
+        return `
+          <div style="padding:15px;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:11px;margin-top:14px;">
+            <strong style="font-size:13.5px;color:#78350F;display:block;">
+              ${q.isAntiMarket ? 'Join Q2 Tier-1 Inbound Engine Waitlist' : 'Hold off on a fixed sprint until 2+ reps are closing'}
+            </strong>
+            <p style="font-size:12px;color:#78350F;margin-top:4px;line-height:1.45;">
+              ${q.isAntiMarket
+                ? 'Because you target strict Tier-1 opt-in countries (DE/AT/CH/DK/NL/NO) exclusively, we route you to our Q2 Inbound & Event Routing Engine instead of Q1 outbound slots.'
+                : 'Use our free Inbox Check and CFO Cost Model while validating PMF, or leave your email for Q2 availability.'}
+            </p>
+            <div style="display:flex;gap:7px;margin-top:10px;">
+              <input type="email" class="inp-txt" placeholder="work@company.de" value="${S.email}" oninput="S.email=this.value" aria-label="Work email for waitlist" />
+              <button type="button" class="btn btn-dark btn-sm" onclick="submitScope()">Join Waitlist</button>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:7px;margin-top:8px;font-size:11px;color:#78350F;cursor:pointer;">
+              <input type="checkbox" ${S.optIn ? 'checked' : ''} onchange="S.optIn=this.checked" style="margin-top:2px;" />
+              <span>Also send monthly European GTM briefings (optional, requires separate double opt-in).</span>
+            </label>
+          </div>
+        `;
+      }
+
+      return `
+        <div style="padding:15px;background:#F5F8FF;border:1.5px solid #C7D7FA;border-radius:11px;margin-top:14px;">
+          <strong style="font-size:13.5px;color:var(--ink-1);display:block;margin-bottom:4px;">Lock This Scope &amp; Reserve 1 of 2 Monthly Slots</strong>
+          <p style="font-size:12px;color:var(--ink-2);margin-bottom:10px;">Receive your pre-filled fixed-fee SOW and Art. 28 GDPR AVV directly in your inbox.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
+            <input type="email" class="inp-txt" placeholder="work@company.de" value="${S.email}" oninput="S.email=this.value" aria-label="Work email" />
+            <input type="text" class="inp-txt" placeholder="company.de" value="${S.domain}" oninput="S.domain=this.value" aria-label="Company domain" />
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitScope()">Request Pre-Filled SOW + Art. 28 AVV</button>
+          <label style="display:flex;align-items:flex-start;gap:7px;margin-top:9px;font-size:11px;color:var(--ink-3);cursor:pointer;">
+            <input type="checkbox" ${S.optIn ? 'checked' : ''} onchange="S.optIn=this.checked" style="margin-top:2px;" />
+            <span>Also send Verluna's monthly European GTM briefings (optional, requires separate double opt-in confirmation).</span>
+          </label>
+        </div>
+      `;
+    }
+
+    /* ==================== MAIN RENDER ==================== */
+    function render() {
+      const q = calcQuote();
+
+      document.getElementById('app').innerHTML = `
+        <section class="dark-hero">
+          <div class="wrap">
+            <span class="eyebrow">VERLUNA LABS · EU SIGNAL ENGINE SCOPE BUILDER</span>
+            <h1 style="font-size:clamp(25px,3vw,35px);font-weight:600;letter-spacing:-.025em;line-height:1.12;">Configure your fixed-fee European GTM build in 60 seconds.</h1>
+            <p style="font-size:14px;color:#94A3B8;max-width:640px;margin-top:7px;">Transparent fixed pricing, a bespoke delivery schedule tailored to your stack, and 5 objective acceptance criteria you can print for CFO sign-off with zero email gate.</p>
+            <div class="kpi-grid-4">
+              <div class="kpi-dark">
+                <span class="kpi-lbl">Total Fixed Fee (Netto)</span>
+                <span class="kpi-num" style="color:#93C5FD;">${fmtEur(q.totalFee)}</span>
+                <span class="kpi-foot">${q.underPoLimit ? 'Under EUR 10k single-signature PO' : 'Fixed-scope milestone SOW'}</span>
+              </div>
+              <div class="kpi-dark">
+                <span class="kpi-lbl">Kickoff Payment (50%)</span>
+                <span class="kpi-num">${fmtEur(q.halfFee)}</span>
+                <span class="kpi-foot">50% Net-7 only after sign-off</span>
+              </div>
+              <div class="kpi-dark">
+                <span class="kpi-lbl">Bespoke Delivery Window</span>
+                <span class="kpi-num" style="color:#6EE7B7;">${q.totalDays} days</span>
+                <span class="kpi-foot">Est. direct run cost: ${q.tier.runCost}</span>
+              </div>
+              <div class="kpi-dark">
+                <span class="kpi-lbl">Q1 Launch Availability</span>
+                <span class="kpi-num">${q.isIcpQualified ? '2 slots open' : 'Waitlist'}</span>
+                <span class="kpi-foot">${q.isIcpQualified ? 'Optimal ICP fit verified' : 'Routed to Q2 / free tools'}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wrap">
+          <div class="oa-grid">
+            <!-- LEFT: 5 VISUALLY DISTINCTIVE CONFIGURATION STEPS -->
+            <div>
+              <!-- STEP 1: SYSTEM TIER + CLEAN INLINE COHORT SWITCH -->
+              <div class="card step-card">
+                <div class="step-head">
+                  <div class="step-head-l">
+                    <span class="step-num">1</span>
+                    <div>
+                      <h2 style="font-size:15px;font-weight:600;">Choose System Tier</h2>
+                      <p style="font-size:12px;color:var(--ink-3);">3-Tier additive ladder. Fixed scope, zero retainers required.</p>
+                    </div>
+                  </div>
+                  ${S.systemTier === 'signal_engine' ? `
+                    <div class="cohort-switch" role="group" aria-label="Pricing cohort">
+                      <button type="button" class="cohort-btn ${S.cohort === 'founding' ? 'active' : ''}" onclick="S.cohort='founding';render();">
+                        Q1 Founding <span class="save-tag">-EUR 1.7k</span>
+                      </button>
+                      <button type="button" class="cohort-btn ${S.cohort === 'standard' ? 'active' : ''}" onclick="S.cohort='standard';render();">
+                        Standard NDA
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="choice-grid choice-grid-3">
+                  ${Object.entries(SYSTEM_TIERS).map(([k, t]) => {
+                    const isSigFounding = k === 'signal_engine' && S.cohort === 'founding';
+                    const displayFee = isSigFounding ? t.foundingFee : t.baseFee;
+                    return `
+                      <button type="button" class="choice-card ${S.systemTier === k ? 'active' : ''}" onclick="S.systemTier='${k}';render();">
+                        <div>
+                          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;">
+                            <span class="tier-ico">${TIER_ICONS[k]}</span>
+                            <span class="pill ${S.systemTier === k ? 'pill-blue' : ''}" style="${S.systemTier === k ? '' : 'background:#F1F5F9;color:#475569;'}">${t.badge}</span>
+                          </div>
+                          <strong style="font-size:14px;color:var(--ink-1);display:block;">${t.name}</strong>
+                          <ul class="tier-bullets">
+                            ${t.bullets.map((b) => `<li><span class="tier-dot">&bull;</span><span>${b}</span></li>`).join('')}
+                          </ul>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:9px;border-top:1px solid var(--hairline);">
+                          <div>
+                            ${isSigFounding ? `<span class="mono" style="font-size:11px;color:var(--ink-3);text-decoration:line-through;margin-right:5px;">EUR 5,500</span>` : ''}
+                            <span class="mono" style="font-size:13.5px;font-weight:700;color:var(--accent);">${fmtEur(displayFee)}</span>
+                          </div>
+                          <span class="mono" style="font-size:11px;color:var(--ink-3);">${t.days}d</span>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${S.systemTier === 'signal_engine' ? `
+                  <div class="notice-box notice-info">
+                    ${S.cohort === 'founding'
+                      ? '<strong>Q1 Founding Cohort active (2 slots/mo):</strong> Reduces the EU Signal Engine build from EUR 5,500 to EUR 3,800 Netto in exchange for an anonymized or named case-study addendum.'
+                      : '<strong>Standard Post-Proof NDA active:</strong> EUR 5,500 Netto with full confidentiality and zero case-study requirement.'}
+                  </div>
+                ` : ''}
+                ${S.systemTier === 'bespoke_cockpit' ? `
+                  <div class="notice-box notice-info">
+                    <strong>Clean-room IP guarantee:</strong> Every Bespoke GTM Cockpit is engineered from scratch inside your private repository. Zero proprietary code or schemas from prior client engagements are ever reused.
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- STEP 2: CRM & ORCHESTRATION STACK (PROMINENT REAL BRAND LOGO TILES) -->
+              <div class="card step-card">
+                <div class="step-head">
+                  <div class="step-head-l">
+                    <span class="step-num">2</span>
+                    <div>
+                      <h2 style="font-size:15px;font-weight:600;">CRM &amp; Orchestration Stack</h2>
+                      <p style="font-size:12px;color:var(--ink-3);">Verluna builds natively inside your existing CRM and workflows.</p>
+                    </div>
+                  </div>
+                  <span class="orch-chip"><img src="${LOGO.n8n}" alt="n8n" />Orchestrated on n8n EU</span>
+                </div>
+
+                <div class="choice-grid choice-grid-3">
+                  <button type="button" class="choice-card ${S.crm === 'hubspot' ? 'active' : ''}" onclick="S.crm='hubspot';render();">
+                    <div>
+                      <div class="crm-logo-row">
+                        <span class="crm-tile"><img src="${LOGO.hubspot}" alt="HubSpot" /></span>
+                        <span class="pill pill-pass">Primary Core</span>
+                      </div>
+                      <strong style="font-size:14px;color:var(--ink-1);display:block;">HubSpot</strong>
+                      <p style="font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.4;">Native properties, dedupe keys, lists, and workflow hooks.</p>
+                    </div>
+                    <div class="mono" style="font-size:12px;font-weight:600;color:var(--pass);padding-top:8px;border-top:1px solid var(--hairline);">EUR 0 (Included)</div>
+                  </button>
+
+                  <button type="button" class="choice-card ${S.crm === 'attio' ? 'active' : ''}" onclick="S.crm='attio';render();">
+                    <div>
+                      <div class="crm-logo-row">
+                        <span class="crm-tile"><img src="${LOGO.attio}" alt="Attio" /></span>
+                        <span class="pill pill-blue">Beta</span>
+                      </div>
+                      <strong style="font-size:14px;color:var(--ink-1);display:block;">Attio</strong>
+                      <p style="font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.4;">Modern object model. Connector verification completed pre-kickoff.</p>
+                    </div>
+                    <div class="mono" style="font-size:12px;font-weight:600;color:var(--pass);padding-top:8px;border-top:1px solid var(--hairline);">EUR 0 (Included)</div>
+                  </button>
+
+                  <button type="button" class="choice-card ${S.crm === 'legacy' ? 'active' : ''}" onclick="S.crm='legacy';render();">
+                    <div>
+                      <div class="crm-logo-row">
+                        <span class="crm-tile"><img src="${LOGO.salesforce}" alt="Salesforce" /></span>
+                        <span class="crm-tile"><img src="${LOGO.pipedrive}" alt="Pipedrive" /></span>
+                        <span class="crm-tile"><img src="${LOGO.make}" alt="Make" /></span>
+                      </div>
+                      <strong style="font-size:14px;color:var(--ink-1);display:block;">Salesforce / Pipedrive / Make</strong>
+                      <p style="font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.4;">Standard CRM objects only (custom Apex/ERP excluded).</p>
+                    </div>
+                    <div class="mono" style="font-size:12px;font-weight:600;color:var(--accent);padding-top:8px;border-top:1px solid var(--hairline);">+${fmtEur(q.isFoundingDiscount ? 2000 : 2500)} · +7 days</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 3: SALES TEAM SIZE WITH VISUAL CAPACITY DOTS -->
+              <div class="card step-card">
+                <div class="step-head">
+                  <div class="step-head-l">
+                    <span class="step-num">3</span>
+                    <div>
+                      <h2 style="font-size:15px;font-weight:600;">Active Sales Team Size</h2>
+                      <p style="font-size:12px;color:var(--ink-3);">Honest fit check so you never over-invest before product-market fit.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="choice-grid choice-grid-3">
+                  <button type="button" class="choice-card ${S.reps === '0-1' ? 'active' : ''}" onclick="S.reps='0-1';render();">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span class="seat-dots"><span class="seat-dot warn"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span></span>
+                      <span class="pill pill-warn">Early Stage</span>
+                    </div>
+                    <div>
+                      <strong style="font-size:14px;display:block;">0 - 1 Reps</strong>
+                      <p style="font-size:12px;color:var(--ink-2);margin-top:3px;">Founder-led or validating PMF.</p>
+                    </div>
+                  </button>
+
+                  <button type="button" class="choice-card ${S.reps === '2-10' ? 'active' : ''}" onclick="S.reps='2-10';render();">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span class="seat-dots"><span class="seat-dot on"></span><span class="seat-dot on"></span><span class="seat-dot on"></span><span class="seat-dot"></span></span>
+                      <span class="pill pill-pass">Optimal Fit</span>
+                    </div>
+                    <div>
+                      <strong style="font-size:14px;display:block;">2 - 10 Reps</strong>
+                      <p style="font-size:12px;color:var(--ink-2);margin-top:3px;">Proven offer scaling across EU.</p>
+                    </div>
+                  </button>
+
+                  <button type="button" class="choice-card ${S.reps === '10+' ? 'active' : ''}" onclick="S.reps='10+';render();">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span class="seat-dots"><span class="seat-dot on"></span><span class="seat-dot on"></span><span class="seat-dot on"></span><span class="seat-dot on"></span></span>
+                      <span class="pill pill-pass">Scale Pod</span>
+                    </div>
+                    <div>
+                      <strong style="font-size:14px;display:block;">10+ Reps</strong>
+                      <p style="font-size:12px;color:var(--ink-2);margin-top:3px;">Dedicated RevOps &amp; regional teams.</p>
+                    </div>
+                  </button>
+                </div>
+                ${S.reps === '0-1' ? `
+                  <div class="notice-box notice-warn">
+                    <strong>Honest guidance:</strong> Automated outbound works best once 2+ reps are closing consistently. You can still print your 1-page executive brief on the right, and use our free Inbox Check and CFO Model while validating PMF.
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- STEP 4: TARGET EU MARKETS WITH COUNTRY ISO BADGES -->
+              <div class="card step-card">
+                <div class="step-head">
+                  <div class="step-head-l">
+                    <span class="step-num">4</span>
+                    <div>
+                      <h2 style="font-size:15px;font-weight:600;">Target Outbound Markets (2-Tier EU Legal Matrix)</h2>
+                      <p style="font-size:12px;color:var(--ink-3);">Engineered around German UWG §7 and European B2B consent law.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="choice-grid choice-grid-2">
+                  <button type="button" class="choice-card ${S.markets === 'tier2' ? 'active' : ''}" onclick="S.markets='tier2';render();">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <strong style="font-size:14px;">Includes Tier-2 Markets</strong>
+                        <span class="pill pill-pass">Active Q1</span>
+                      </div>
+                      <p style="font-size:12px;color:var(--ink-2);margin-top:4px;">Direct verified B2B outbound + warm/opt-in routing for DACH.</p>
+                      <div class="iso-row">
+                        <span class="iso-pill">UK</span><span class="iso-pill">SE</span><span class="iso-pill">FI</span><span class="iso-pill">IE</span><span class="iso-pill">FR</span><span class="iso-pill">US</span>
+                      </div>
+                    </div>
+                  </button>
+
+                  <button type="button" class="choice-card ${S.markets === 'tier1_only' ? 'active' : ''}" onclick="S.markets='tier1_only';render();">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <strong style="font-size:14px;">Strict Tier-1 Only</strong>
+                        <span class="pill pill-warn">Q2 Waitlist</span>
+                      </div>
+                      <p style="font-size:12px;color:var(--ink-2);margin-top:4px;">Strict opt-in jurisdictions only (zero cold email blasts).</p>
+                      <div class="iso-row">
+                        <span class="iso-pill t1">DE</span><span class="iso-pill t1">AT</span><span class="iso-pill t1">CH</span><span class="iso-pill t1">DK</span><span class="iso-pill t1">NL</span><span class="iso-pill t1">NO</span>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+                ${S.markets === 'tier1_only' ? `
+                  <div class="notice-box notice-warn">
+                    <strong>Zero cold blasts in Tier-1 jurisdictions:</strong> We do not run cold email or cold LinkedIn DM blasts in DE/AT/CH/DK/NL/NO. Pure Tier-1 inbound, event, and warm-signal routing opens in our <strong>Q2 Inbound Engine</strong> waitlist.
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- STEP 5: OPTIONAL BOUNDED ADD-ONS WITH DISTINCT ICON TILES -->
+              <div class="card step-card">
+                <div class="step-head">
+                  <div class="step-head-l">
+                    <span class="step-num">5</span>
+                    <div>
+                      <h2 style="font-size:15px;font-weight:600;">Optional Bounded Add-Ons</h2>
+                      <p style="font-size:12px;color:var(--ink-3);">Toggle modules to see them update the bespoke Gantt schedule live.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:9px;">
+                  <label class="addon-row ${S.addonLanding ? 'active' : ''}">
+                    <div style="display:flex;gap:11px;align-items:center;">
+                      <input type="checkbox" ${S.addonLanding ? 'checked' : ''} onchange="S.addonLanding=this.checked;render();" />
+                      <span class="addon-ico">${ADDON_ICONS.landing}</span>
+                      <div>
+                        <div style="font-size:13px;font-weight:600;">Standalone Campaign Landing Page</div>
+                        <div style="font-size:12px;color:var(--ink-2);">High-conversion offer page wired to SafeLinks-proof DOI and CRM attribution.</div>
+                      </div>
+                    </div>
+                    <span class="mono" style="font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;">+EUR 1,200 · +5d</span>
+                  </label>
+
+                  <label class="addon-row ${S.addonHoldout ? 'active' : ''}">
+                    <div style="display:flex;gap:11px;align-items:center;">
+                      <input type="checkbox" ${S.addonHoldout ? 'checked' : ''} onchange="S.addonHoldout=this.checked;render();" />
+                      <span class="addon-ico">${ADDON_ICONS.holdout}</span>
+                      <div>
+                        <div style="font-size:13px;font-weight:600;">10% SHA-256 Quiet-Control Holdout Tagging</div>
+                        <div style="font-size:12px;color:var(--ink-2);">Cryptographic holdout group for clean 90-day / 2,000+ touch CFO attribution.</div>
+                      </div>
+                    </div>
+                    <span class="mono" style="font-size:12px;font-weight:600;color:var(--pass);white-space:nowrap;">EUR 0 (Included)</span>
+                  </label>
+
+                  <label class="addon-row ${S.addonCare ? 'active' : ''}">
+                    <div style="display:flex;gap:11px;align-items:center;">
+                      <input type="checkbox" ${S.addonCare ? 'checked' : ''} onchange="S.addonCare=this.checked;render();" />
+                      <span class="addon-ico">${ADDON_ICONS.care}</span>
+                      <div>
+                        <div style="font-size:13px;font-weight:600;">Plan Post-Handover Reliability Pass</div>
+                        <div style="font-size:12px;color:var(--ink-2);">Optional ongoing monitoring &amp; workflow evolution pitched at Day 30 (not billed upfront).</div>
+                      </div>
+                    </div>
+                    <span class="mono" style="font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;">EUR 1,200/mo later</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: STICKY LIVE FIXED-SCOPE QUOTE & BESPOKE GANTT -->
+            <aside class="sticky-col">
+              <div class="card" style="padding:20px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--hairline);">
+                  <div>
+                    <div class="mono" style="font-size:10.5px;text-transform:uppercase;color:var(--ink-3);">Fixed-Scope Quote (Netto)</div>
+                    <div class="mono" style="font-size:28px;font-weight:600;color:var(--ink-1);letter-spacing:-.02em;margin-top:2px;">${fmtEur(q.totalFee)}</div>
+                    <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">50% upfront (<span class="mono">${fmtEur(q.halfFee)}</span>) · 50% Net-7 on sign-off</div>
+                  </div>
+                  ${q.underPoLimit ? `<span class="pill pill-pass">&lt; EUR 10k PO Limit</span>` : `<span class="pill pill-blue">Fixed Milestone SOW</span>`}
+                </div>
+
+                <div style="margin:12px 0;display:flex;flex-direction:column;gap:6px;font-size:12.5px;">
+                  ${q.lineItems.map((li) => `
+                    <div style="display:flex;justify-content:space-between;gap:10px;">
+                      <span style="color:var(--ink-2);">${li.label}</span>
+                      <span class="mono" style="font-weight:600;color:${li.fee === 0 ? 'var(--pass)' : 'var(--ink-1)'};white-space:nowrap;">${li.fee === 0 ? 'Included' : fmtEur(li.fee)}</span>
+                    </div>
+                  `).join('')}
+                  ${S.addonCare ? `
+                    <div style="display:flex;justify-content:space-between;gap:10px;padding-top:6px;border-top:1px dashed var(--hairline);">
+                      <span style="color:var(--ink-3);">Post-Handover Reliability Pass (optional Day 30)</span>
+                      <span class="mono" style="color:var(--ink-3);">EUR 1,200/mo</span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div style="margin:14px 0;">
+                  ${buildBespokeGanttSvg(q)}
+                </div>
+
+                <div style="padding:12px;background:var(--bg-tint);border:1px solid var(--hairline);border-radius:10px;margin-bottom:14px;">
+                  <div class="mono" style="font-size:10.5px;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px;">5 Objective Acceptance Criteria (${q.tier.name})</div>
+                  <ul class="acc-list">
+                    ${q.tier.criteria.map((c) => `<li><span class="acc-chk">&#10003;</span><span>${c}</span></li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-quiet btn-sm" style="flex:1;" onclick="window.print()">Print 1-Page A4 Brief</button>
+                  <button type="button" class="btn btn-quiet btn-sm" style="flex:1;" onclick="copyHashLink()">${S.copiedHash ? 'Copied #hash Link!' : 'Copy Shareable Link'}</button>
+                </div>
+
+                <div class="no-print">${renderActionCard(q)}</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+    }
+
+    function copyHashLink() {
+      const payload = `tier=${S.systemTier}&c=${S.cohort}&crm=${S.crm}&r=${S.reps}&m=${S.markets}&lp=${S.addonLanding?1:0}&care=${S.addonCare?1:0}`;
+      const url = `${window.location.origin}${window.location.pathname}#${payload}`;
+      try { window.history.replaceState(null, '', '#' + payload); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {});
+      S.copiedHash = true;
+      render();
+      setTimeout(() => { S.copiedHash = false; render(); }, 2200);
+    }
+
+    function submitScope() {
+      if (!S.email || !S.email.includes('@')) return;
+      S.submitted = true;
+      render();
+    }
+
+    function applyHashState() {
+      if (window.location.hash.length > 1) {
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        const t = params.get('tier');
+        if (t && SYSTEM_TIERS[t]) S.systemTier = t;
+        if (params.get('addon') === 'care') S.addonCare = true;
+        if (params.get('lp') === '1') S.addonLanding = true;
+      }
+      render();
+    }
+    window.addEventListener('hashchange', applyHashState);
+    applyHashState();
+  </script>
+</body>
+</html>

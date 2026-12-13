@@ -1,0 +1,24 @@
+# Verluna
+
+> Fixed-fee European B2B GTM infrastructure built directly inside your own HubSpot, Attio, or Salesforce in 28 days. Engineered in Berlin, Germany around German UWG section 7, EU GDPR, and isolated sending domain safety.
+
+## Core Commercial Systems (3-Tier Additive Ladder)
+- [EU Signal Engine](https://verluna.de/tools/scope-builder#tier=signal_engine): Fixed-fee 28-day entry build (EUR 3,800 Netto Q1 Founding Cohort / EUR 5,500 Netto Standard NDA). Includes automated signal intake, fail-closed 2-Tier EU legal gating, isolated domain warmup, and zero-duplicate CRM sync. Ongoing client-owned direct infrastructure cost: approx. EUR 250 to 450/mo.
+- [Full GTM System](https://verluna.de/tools/scope-builder#tier=full_gtm): Fixed-fee 42-day expansion (EUR 11,500 Netto). Multi-signal orchestration, RevOps lifecycle routing, Slack SLA alerts, and multi-channel CRM attribution.
+- [Bespoke GTM Cockpit](https://verluna.de/tools/scope-builder#tier=bespoke_cockpit): Fixed-fee 56-day custom operator UI (EUR 14,500+ Netto). Clean-room private repository transferred 100% to client.
+- [Reliability Pass](https://verluna.de/tools/scope-builder#addon=care): Optional post-handover monitoring and workflow evolution (EUR 1,200/mo pitched at Day 30, zero upfront retainer lock-in).
+
+## Two-Tier European Legal Matrix
+- Tier-1 Strict Opt-In Markets (DE, AT, CH, NL, DK, NO): Zero cold email blasts. Routed fail-closed to warm, inbound, event, and verified opt-in workflows respecting German UWG section 7 and national opt-in statutes.
+- Tier-2 Direct Verified B2B Markets (UK, SE, FI, IE, FR, US): Supports verified direct B2B outreach under GDPR Art. 6(1)(f) legitimate interest / UK PECR corporate subscriber rules with automated opt-out suppression.
+
+## Verluna Labs (Free Interactive Executive Tools)
+- [Can Your Outbound Survive Europe?](https://verluna.de/survive-eu): 60-second interactive European GTM simulation game with EU B2B benchmark score card.
+- [Company Inbox Health Check](https://verluna.de/tools/preflight): Live DNS-over-HTTPS SPF, DMARC, DKIM, and MX audit, private in-browser email header analyzer, and 28-day domain warmup launch planner.
+- [12-Month CFO Cost Model](https://verluna.de/tools/tco): 38-tool B2B GTM stack audit comparing Clay, Apollo, ZoomInfo, Cognism, Salesloft, Outreach, Zapier, and agency retainers against a client-owned EU stack and full-time EU hiring benchmarks.
+- [EU Signal Engine Scope Builder](https://verluna.de/tools/scope-builder): Interactive fixed-fee scope configurator with bespoke delivery Gantt chart and printable 1-page A4 executive SOW brief.
+
+## EU Playbooks & Proof
+- [EU Playbooks & Country Outreach Rule Map](https://verluna.de/playbooks): Executive guides on European B2B outreach compliance, primary domain protection, and build-vs-hire-vs-agency economics.
+- [Proof & Benchmarks](https://verluna.de/proof): Sandbox deduplication benchmarks, inbox placement methodology, and verified mechanism studies.
+- [Impressum](https://verluna.de/impressum) and [Datenschutz (DSGVO)](https://verluna.de/datenschutz): German section 5 DDG corporate notice and GDPR Art. 13 privacy disclosure.

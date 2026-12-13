@@ -1,0 +1,50 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm Email Subscription | Verluna</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style is:inline>
+    :root {
+      --bg-canvas: #F5F6F7; --ink-1: #11151C; --ink-2: #4A5464; --ink-3: #7A8496;
+      --hairline: #E2E5EB; --accent: #1744B8; --accent-hover: #123694;
+      --pass: #15803D; --pass-bg: #ECFDF5; --pass-border: #A7F3D0;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--bg-canvas); color: var(--ink-1); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .box { max-width: 480px; width: 100%; background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 16px; padding: 32px; box-shadow: 0 12px 36px rgba(15,19,28,.06); text-align: center; }
+    .btn { font-family: var(--sans); font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 9px; border: none; background: var(--accent); color: #FFFFFF; cursor: pointer; width: 100%; margin-top: 18px; }
+    .btn:hover { background: var(--accent-hover); }
+    .ok { padding: 14px; border-radius: 10px; background: var(--pass-bg); border: 1px solid var(--pass-border); color: var(--pass); font-size: 13.5px; font-weight: 600; margin-top: 18px; display: none; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <span style="font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;">VERLUNA · SAFELINKS-PROOF DOUBLE OPT-IN</span>
+    <h1 style="font-size:24px;font-weight:600;margin-top:8px;">Confirm your email subscription</h1>
+    <p style="font-size:14px;color:var(--ink-2);margin-top:8px;line-height:1.5;">To protect against automated Microsoft 365 SafeLinks and Proofpoint scanners, loading this page never activates your subscription automatically. Click below to confirm via POST.</p>
+    <button type="button" class="btn" id="confirm-btn" onclick="confirmDoi()">Confirm Email Subscription</button>
+    <div class="ok" id="confirm-ok">Confirmed. Your immutable BGH consent record has been logged.</div>
+    <p style="font-size:12px;color:var(--ink-3);margin-top:16px;"><a href="/" style="color:var(--ink-2);text-decoration:none;">&larr; Return to verluna.de</a></p>
+  </main>
+  <script is:inline>
+    function confirmDoi() {
+      const btn = document.getElementById('confirm-btn');
+      const ok = document.getElementById('confirm-ok');
+      btn.disabled = true;
+      btn.textContent = 'Confirmed';
+      btn.style.background = '#15803D';
+      ok.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

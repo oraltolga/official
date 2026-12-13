@@ -1,24 +1,1525 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { TcoWorkbench } from '../../components/TcoWorkbench';
 ---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12-Month CFO Cost Model | Verluna Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style is:inline>
+    :root {
+      --bg-canvas: #F5F6F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #ECEEF1;
+      --bg-tint: #FAFBFD;
+      --dark-0: #0B0F17;
+      --dark-1: #0F131C;
+      --dark-2: #141A27;
+      --dark-3: #1B2334;
+      --dark-line: #232C3F;
+      --ink-1: #11151C;
+      --ink-2: #4A5464;
+      --ink-3: #7A8496;
+      --hairline: #E2E5EB;
+      --hairline-strong: #CBD1DC;
+      --accent: #1744B8;
+      --accent-hover: #123694;
+      --accent-soft: #EEF3FC;
+      --accent-dark: #60A5FA;
+      --pass: #15803D;
+      --pass-bg: #ECFDF5;
+      --pass-border: #A7F3D0;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --deny: #C81E1E;
+      --deny-bg: #FEF2F2;
+      --deny-border: #FECACA;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-card: 0 1px 2px rgba(15, 19, 28, 0.04), 0 8px 24px rgba(15, 19, 28, 0.03);
+    }
 
-<BaseLayout
-  title="EU GTM Stack TCO & Build-vs-Hire Autopsy | Verluna"
-  description="Audit Clay credit burn against n8n Cloud EU and compare 12-month costs across a full-time EU GTM hire, retainer agency, and Verluna Sprint 1."
->
-  <section class="py-10 sm:py-14">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="no-print mb-8 max-w-3xl">
-        <h1 class="text-[32px] sm:text-[42px] font-bold leading-[1.08] text-[#edf2f8]">
-          EU GTM Stack TCO & Build-vs-Hire Autopsy
-        </h1>
-        <p class="mt-3 text-[15.5px] leading-relaxed text-[#a5b5c9]">
-          Quantify hidden Clay credit bloat and compare 12-month pipeline economics before signing an agency retainer or opening headcount.
-        </p>
-      </div>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg-canvas);
+      color: var(--ink-1);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
-      <TcoWorkbench client:load />
+    /* ==================== VERLUNA LABS DARK HEADER ==================== */
+    .labs-nav {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--dark-0);
+      border-bottom: 1px solid var(--dark-line);
+      contain: layout paint style;
+    }
+    .labs-nav-in {
+      max-width: 1240px; margin: 0 auto; padding: 13px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .labs-brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; color: #FFFFFF;
+    }
+    .labs-wordmark { height: 19px; width: auto; fill: #FFFFFF; display: block; }
+    .labs-div { width: 1px; height: 20px; background: #2A354D; }
+    .labs-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 6px;
+      background: #15213B; border: 1px solid #263D6E;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; color: #93C5FD; text-transform: uppercase;
+    }
+    .labs-badge svg { width: 12px; height: 12px; }
+    .labs-links { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 500; }
+    .labs-links a { color: #94A3B8; text-decoration: none; transition: color .14s ease; }
+    .labs-links a:hover { color: #FFFFFF; }
+    .labs-links a.active { color: #FFFFFF; position: relative; }
+    .labs-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -17px;
+      height: 2px; background: #60A5FA;
+    }
+    .labs-back {
+      font-size: 12px; color: #94A3B8 !important;
+      padding: 6px 11px; border-radius: 7px; border: 1px solid #253047; background: #121826;
+    }
+    .labs-back:hover { border-color: #3E4F73; color: #FFFFFF !important; }
+    .labs-cta {
+      background: var(--accent); color: #FFFFFF !important;
+      padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 12.5px;
+    }
+    .labs-cta:hover { background: #1E50D0; }
+
+    /* ==================== HERO & KPI STRIP ==================== */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .dark-hero {
+      background: linear-gradient(180deg, #0D121D 0%, #111827 100%);
+      color: #FFFFFF; padding: 30px 0 28px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .hero-top {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+      color: #60A5FA; margin-bottom: 7px; display: block;
+    }
+    .hero-h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -.025em; line-height: 1.14; }
+    .hero-sub { font-size: 14px; color: #94A3B8; max-width: 640px; margin-top: 7px; }
+
+    .segment-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .seg-chip-dark {
+      font-family: var(--sans); font-size: 12px; font-weight: 500;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid #26324A; background: #141C2B; color: #CBD5E1;
+      cursor: pointer; transition: all .14s ease;
+    }
+    .seg-chip-dark:hover { border-color: #475569; color: #FFFFFF; }
+    .seg-chip-dark.active { background: #1744B8; border-color: #3B82F6; color: #FFFFFF; }
+
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi-dark {
+      background: rgba(20, 26, 39, 0.96); border: 1px solid #232D42; border-radius: 12px;
+      padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+    }
+    .kpi-lbl { font-size: 11.5px; color: #94A3B8; font-weight: 500; }
+    .kpi-num { font-family: var(--mono); font-size: 22px; font-weight: 600; color: #FFFFFF; letter-spacing: -.02em; }
+    .kpi-foot { font-size: 11px; color: #64748B; }
+
+    /* ==================== WORKSPACE CONTROLS ==================== */
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    }
+    .tab-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin: 20px 0 16px;
+    }
+    .tab-pills {
+      display: inline-flex; background: #E5E9F0; padding: 4px; border-radius: 10px; gap: 4px;
+    }
+    .tab-pill {
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      padding: 8px 16px; border-radius: 7px; border: none; background: transparent; color: var(--ink-2);
+      cursor: pointer; transition: all .14s ease;
+    }
+    .tab-pill.active { background: #FFFFFF; color: var(--ink-1); box-shadow: 0 1px 3px rgba(15, 19, 28, 0.08); }
+
+    .billing-toggle {
+      display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid var(--hairline-strong);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+    .bill-btn {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; border: none; background: transparent; color: var(--ink-2); cursor: pointer;
+    }
+    .bill-btn.active { background: var(--dark-1); color: #FFFFFF; }
+
+    .oa-grid { display: grid; grid-template-columns: minmax(0, 5.1fr) minmax(0, 6.9fr); gap: 20px; align-items: start; }
+
+    .btn {
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      padding: 9px 15px; border-radius: 8px; border: 1px solid transparent;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all .14s ease; text-decoration: none; white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-quiet { background: #FFFFFF; color: var(--ink-1); border-color: var(--hairline-strong); }
+    .btn-quiet:hover { background: var(--bg-tint); border-color: #94A3B8; }
+    .btn-dark { background: var(--dark-1); color: #FFFFFF; }
+    .btn-dark:hover { background: #1E2638; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .pill-pass { background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-border); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .pill-deny { background: var(--deny-bg); color: var(--deny); border: 1px solid var(--deny-border); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid #C7D7FA; }
+
+    /* Brand Logo Rendering (Real Assets!) */
+    .brand-mark {
+      width: 22px; height: 22px; border-radius: 6px; background: #FFFFFF;
+      border: 1px solid var(--hairline); display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden; padding: 3px;
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-mark-sm { width: 17px; height: 17px; border-radius: 4px; padding: 2px; }
+
+    /* Sliders + Direct Numeric Inputs */
+    .tco-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 6px; border-radius: 999px;
+      background: #E2E5EB; outline: none; cursor: pointer;
+    }
+    .tco-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: var(--accent); border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 5px rgba(15, 19, 28, 0.28);
+      cursor: grab;
+    }
+    .tco-slider::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.1); }
+    .tco-slider::-moz-range-thumb {
+      width: 17px; height: 17px; border-radius: 50%;
+      background: var(--accent); border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 5px rgba(15, 19, 28, 0.28); cursor: grab;
+    }
+
+    .tool-row {
+      padding: 11px 13px; border: 1px solid var(--hairline); border-radius: 10px;
+      background: #FFFFFF;
+    }
+    .tool-row-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px;
+    }
+    .tool-id { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .tool-name { font-size: 13px; font-weight: 600; color: var(--ink-1); line-height: 1.2; }
+    .tool-sub { font-size: 11px; color: var(--ink-3); }
+    .num-inp-wrap {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--bg-tint); border: 1px solid var(--hairline-strong); border-radius: 7px;
+      padding: 3px 7px; flex-shrink: 0;
+    }
+    .num-inp-wrap:focus-within { border-color: var(--accent); background: #FFFFFF; }
+    .num-inp {
+      width: 74px; border: none; background: transparent; outline: none;
+      font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--ink-1); text-align: right;
+    }
+    .rm-btn {
+      background: none; border: none; color: #94A3B8; cursor: pointer; font-size: 15px; line-height: 1; padding: 2px 4px;
+    }
+    .rm-btn:hover { color: var(--deny); }
+
+    /* Type-to-Search Autocomplete Tool Picker */
+    .search-wrap { position: relative; margin-bottom: 10px; }
+    .search-inp {
+      width: 100%; height: 38px; padding: 0 34px 0 34px; border-radius: 9px;
+      border: 1px solid var(--hairline-strong); background: #FFFFFF;
+      font-family: var(--sans); font-size: 13px; color: var(--ink-1); outline: none;
+    }
+    .search-inp:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(23, 68, 184, 0.12); }
+    .search-ico {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      color: var(--ink-3); pointer-events: none; width: 15px; height: 15px;
+    }
+    .search-clear {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--ink-3); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px;
+    }
+    .search-drop {
+      position: absolute; left: 0; right: 0; top: calc(100% + 5px); z-index: 40;
+      background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 11px;
+      box-shadow: 0 12px 32px rgba(15, 19, 28, 0.14);
+      max-height: 270px; overflow-y: auto; padding: 6px;
+      display: none;
+    }
+    .search-drop.open { display: block; }
+    .s-opt {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 8px; border: none; background: transparent;
+      font-family: var(--sans); font-size: 12.5px; color: var(--ink-1); cursor: pointer; text-align: left;
+    }
+    .s-opt:hover { background: var(--accent-soft); }
+    .s-opt.added { background: #F8FAFC; color: var(--ink-3); }
+    .s-cat {
+      font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 4px;
+      background: var(--bg-subtle); color: var(--ink-2);
+    }
+
+    /* Segmented buttons */
+    .seg-group { display: grid; gap: 6px; }
+    .seg-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .seg-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .seg-btn {
+      font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+      padding: 7px 6px; border-radius: 8px;
+      border: 1px solid var(--hairline-strong); background: #FFFFFF; color: var(--ink-2);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all .13s ease;
+    }
+    .seg-btn:hover { border-color: #94A3B8; color: var(--ink-1); }
+    .seg-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    /* ==================== ENHANCED TAB 01 VISUAL DECK ==================== */
+    .verdict-deck {
+      padding: 18px 20px; border-radius: 14px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .verdict-deck.save { background: linear-gradient(135deg, #EEF3FC 0%, #F7FAFF 100%); border: 1px solid #C7D7FA; }
+    .verdict-deck.keep { background: var(--pass-bg); border: 1px solid var(--pass-border); }
+    .verdict-stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .v-stat {
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 10px; padding: 10px 12px;
+    }
+    .v-stat-lbl { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+    .v-stat-val { font-family: var(--mono); font-size: 17px; font-weight: 600; color: var(--ink-1); margin-top: 2px; }
+
+    /* Before vs After Architecture Comparison */
+    .bva-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch;
+    }
+    .bva-box {
+      padding: 15px; border-radius: 12px; border: 1px solid var(--hairline); background: var(--bg-tint);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .bva-box.after { background: #FFFFFF; border: 1.5px solid var(--accent); }
+    .bva-arrow {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .bva-badge {
+      background: var(--accent); color: #FFFFFF; font-family: var(--mono); font-size: 12px; font-weight: 600;
+      padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .logo-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 8px 3px 4px; border-radius: 999px;
+      background: #FFFFFF; border: 1px solid var(--hairline); font-size: 11.5px; font-weight: 500; color: var(--ink-1);
+    }
+
+    /* Segmented Proportional Bar */
+    .prop-bar {
+      height: 12px; border-radius: 999px; overflow: hidden; display: flex; gap: 2px; background: #E5E9F0;
+    }
+    .prop-seg { height: 100%; transition: width .2s ease; }
+
+    /* Path Toggles in Tab 02 */
+    .path-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hairline); background: #FFFFFF;
+      cursor: pointer; user-select: none;
+    }
+    .path-toggle.on { border-color: #93C5FD; background: #F8FAFF; }
+    .path-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    .inp-txt {
+      width: 100%; height: 38px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--hairline-strong); background: #FFFFFF;
+      font-family: var(--sans); font-size: 13px; color: var(--ink-1); outline: none;
+    }
+    .inp-txt:focus { border-color: var(--accent); }
+
+    .gate-card {
+      margin-top: 20px; padding: 20px 22px;
+      background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 14px;
+    }
+    .gate-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+
+    .site-footer {
+      background: var(--dark-0); color: #CBD5E1; margin-top: 48px; padding: 38px 0 26px;
+      border-top: 1px solid var(--dark-line);
+    }
+    .ft-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--dark-line); }
+    .ft-h { font-size: 11.5px; font-weight: 600; color: #FFFFFF; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .05em; }
+    .ft-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+    .ft-list a { color: #94A3B8; text-decoration: none; }
+    .ft-list a:hover { color: #FFFFFF; }
+    .ft-bot { padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #64748B; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+
+    @media print {
+      .labs-nav, .no-print, .site-footer { display: none !important; }
+      body { background: #FFFFFF; }
+    }
+    @media (max-width: 980px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .oa-grid, .gate-grid { grid-template-columns: minmax(0, 1fr); }
+      .bva-grid { grid-template-columns: minmax(0, 1fr); }
+      .bva-arrow { flex-direction: row; padding: 4px 0; }
+      .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap, .labs-nav-in { padding-left: 16px; padding-right: 16px; }
+      .labs-links { display: none; }
+      .kpi-grid-4, .verdict-stats { grid-template-columns: minmax(0, 1fr); }
+      .seg-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .catalog-grid { grid-template-columns: minmax(0, 1fr); }
+      .ft-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  
+    /* PIXEL-LOCKED LABS HEADER PARITY WITH MAIN SITE (1180px, 66px height, 17px logo) */
+    .labs-nav { height: 66px !important; background: #0B0F17 !important; border-bottom: 1px solid #232C3F !important; }
+    .labs-nav-in { max-width: 1180px !important; height: 100% !important; padding: 0 24px !important; margin: 0 auto !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 24px !important; }
+    .labs-wordmark { height: 17px !important; width: auto !important; display: block !important; color: #FFFFFF !important; fill: #FFFFFF !important; }
+    .labs-links a.active::after { bottom: -24px !important; }
+    @media (max-width: 720px) { .labs-nav-in { padding: 0 16px !important; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <!-- DISTINCTIVE DARK VERLUNA LABS HEADER -->
+  <header class="labs-nav">
+    <div class="labs-nav-in">
+      <a class="labs-brand" href="/" aria-label="Verluna Labs">
+        <svg class="labs-wordmark" viewBox="52 241 738 113" fill="currentColor" aria-hidden="true">
+          <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+          <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+          <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+          <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+          <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+          <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+          <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+        </svg>
+        <span class="labs-div"></span>
+        <span class="labs-badge">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 2.5h4M7 2.5v3.8L3.6 12.2a1 1 0 0 0 .87 1.5h7.06a1 1 0 0 0 .87-1.5L9 6.3V2.5"/>
+            <path d="M5.3 10.5h5.4"/>
+          </svg>
+          LABS
+        </span>
+      </a>
+      <nav class="labs-links" aria-label="Verluna Labs tools">
+        <a href="/" class="labs-back">&larr; Main Site</a>
+        <a href="/survive-eu">Survive EU</a>
+        <a href="/tools/preflight">Inbox Check</a>
+        <a href="#top" class="active" onclick="return false">CFO Cost Model</a>
+        <a href="/tools/scope-builder">Scope Builder</a>
+      </nav>
     </div>
-  </section>
-</BaseLayout>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="ft-grid">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <svg style="height:18px;fill:#FFFFFF;" viewBox="50 230 745 130" aria-hidden="true">
+              <polygon points="99.78,349.94 52.34,243.36 81.27,243.36 108.53,310.17 108.84,310.17 136.1,243.36 165.03,243.36 117.59,349.94"/>
+              <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+              <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+              <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+              <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+              <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+              <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+            </svg>
+            <span class="labs-badge" style="font-size:10px;padding:2px 7px;">LABS</span>
+          </div>
+          <p style="font-size:12.5px;color:#94A3B8;margin-top:12px;max-width:290px;">Interactive European GTM engineering tools. Fixed-fee systems built inside your own HubSpot, Attio, or Salesforce.</p>
+        </div>
+        <div>
+          <div class="ft-h">Systems</div>
+          <ul class="ft-list">
+            <li><a href="/#pricing">EU Signal Engine</a></li>
+            <li><a href="/#pricing">Full GTM System</a></li>
+            <li><a href="/#pricing">Bespoke GTM Cockpit</a></li>
+            <li><a href="/#pricing">Reliability Pass</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-h">Verluna Labs</div>
+          <ul class="ft-list">
+            <li><a href="/survive-eu">Survive EU (Demo)</a></li>
+            <li><a href="/tools/preflight">Company Inbox Health Check</a></li>
+            <li><a href="#top" onclick="return false">12-Month CFO Cost Model</a></li>
+            <li><a href="/tools/scope-builder">EU Signal Engine Scope Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-h">Legal &amp; Trust</div>
+          <ul class="ft-list">
+            <li><a href="/impressum">Impressum (§ 5 DDG)</a></li>
+            <li><a href="/datenschutz">Datenschutz (DSGVO)</a></li>
+            <li><a href="/datenschutz#avv">Art. 28 GDPR AVV</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bot">
+        <span>&copy; 2026 Verluna, Berlin, Germany.</span>
+        <span>All calculations run 100% locally in your browser · Zero server tracking</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    /* ==================== REAL LOCAL BRAND ASSETS (50 TOOLS) ==================== */
+    const LOGO_FILES = {
+      clay: '/logos/clay.png',
+      apollo: '/logos/apollo.png',
+      zoominfo: '/logos/zoominfo.png',
+      cognism: '/logos/cognism.png',
+      lusha: '/logos/lusha.png',
+      kaspr: '/logos/kaspr.png',
+      dealfront: '/logos/dealfront.png',
+      dropcontact: '/logos/dropcontact.png',
+      clearbit: '/logos/clearbit.png',
+      '6sense': '/logos/6sense.png',
+      demandbase: '/logos/demandbase.png',
+      rb2b: '/logos/rb2b.png',
+      prospeo: '/logos/prospeo.png',
+      fullenrich: '/logos/fullenrich.png',
+      zerobounce: '/logos/zerobounce.png',
+      millionverifier: '/logos/millionverifier.png',
+      salesloft: '/logos/salesloft.png',
+      outreach: '/logos/outreach.png',
+      lemlist: '/logos/lemlist.png',
+      lemwarm: '/logos/lemwarm.png',
+      smartlead: '/logos/smartlead.png',
+      instantly: '/logos/instantly.png',
+      heyreach: '/logos/heyreach.png',
+      expandi: '/logos/expandi.png',
+      amplemarket: '/logos/amplemarket.png',
+      replyio: '/logos/replyio.png',
+      lagrowthmachine: '/logos/lagrowthmachine.png',
+      woodpecker: '/logos/woodpecker.png',
+      warmy: '/logos/warmy.png',
+      mailreach: '/logos/mailreach.png',
+      zapier: '/logos/zapier.svg',
+      make: '/logos/make.svg',
+      n8n: '/logos/n8n.svg',
+      workato: '/logos/workato.png',
+      mailchimp: '/logos/mailchimp.svg',
+      activecampaign: '/logos/activecampaign.png',
+      customerio: '/logos/customerio.png',
+      intercom: '/logos/intercom.png',
+      hubspot: '/logos/hubspot.svg',
+      attio: '/logos/attio.png',
+      salesforce: '/logos/salesforce.png',
+      pipedrive: '/logos/pipedrive.png',
+      gong: '/logos/gong.png',
+      clari: '/logos/clari.png',
+      brevo: '/logos/brevo.svg'
+    };
+
+    function brandImg(key, small) {
+      const src = LOGO_FILES[key];
+      if (!src) {
+        return `<span class="brand-mark ${small ? 'brand-mark-sm' : ''}" style="font-family:var(--mono);font-size:10px;font-weight:700;color:#475569;padding:0;">+</span>`;
+      }
+      return `<span class="brand-mark ${small ? 'brand-mark-sm' : ''}"><img src="${src}" alt="${key}" loading="lazy" /></span>`;
+    }
+
+    /* ==================== FULL 38-TOOL B2B GTM MARKET LIBRARY ==================== */
+    const TOOL_CATALOG = [
+      { id: 'clay', name: 'Clay', cat: 'Enrichment', sub: 'Credit tiers & table runs', color: '#1744B8', defMo: 800, maxMo: 15000 },
+      { id: 'apollo', name: 'Apollo', cat: 'Data', sub: 'B2B contact & export seats', color: '#EAB308', defMo: 500, maxMo: 8000 },
+      { id: 'zoominfo', name: 'ZoomInfo', cat: 'Data', sub: 'Enterprise data contract', color: '#DC2626', defMo: 2500, maxMo: 25000 },
+      { id: 'cognism', name: 'Cognism', cat: 'Data', sub: 'EU phone & email seats', color: '#4F46E5', defMo: 1500, maxMo: 15000 },
+      { id: 'lusha', name: 'Lusha', cat: 'Data', sub: 'Direct dials & email credits', color: '#2563EB', defMo: 450, maxMo: 6000 },
+      { id: 'kaspr', name: 'Kaspr', cat: 'Data', sub: 'LinkedIn EU contact lookup', color: '#8B5CF6', defMo: 250, maxMo: 3000 },
+      { id: 'dealfront', name: 'Dealfront', cat: 'EU Intent', sub: 'DACH / EU visitor & data', color: '#0284C7', defMo: 900, maxMo: 10000 },
+      { id: 'dropcontact', name: 'Dropcontact', cat: 'EU Data', sub: 'GDPR-compliant enrichment', color: '#059669', defMo: 200, maxMo: 3000 },
+      { id: 'clearbit', name: 'Clearbit', cat: 'Enrichment', sub: 'Firmographic enrichment API', color: '#3B82F6', defMo: 1200, maxMo: 12000 },
+      { id: '6sense', name: '6sense', cat: 'Intent', sub: 'Enterprise intent & ABM', color: '#0D9488', defMo: 5000, maxMo: 25000 },
+      { id: 'demandbase', name: 'Demandbase', cat: 'Intent', sub: 'Enterprise ABM platform', color: '#1D4ED8', defMo: 4500, maxMo: 25000 },
+      { id: 'rb2b', name: 'RB2B', cat: 'Intent', sub: 'Website visitor identification', color: '#11151C', defMo: 250, maxMo: 3000 },
+      { id: 'prospeo', name: 'Prospeo', cat: 'Enrichment', sub: 'Email finder & verification', color: '#16A34A', defMo: 150, maxMo: 2000 },
+      { id: 'fullenrich', name: 'FullEnrich', cat: 'Enrichment', sub: 'Waterfall credit bundles', color: '#6366F1', defMo: 300, maxMo: 4000 },
+      { id: 'zerobounce', name: 'ZeroBounce', cat: 'Verification', sub: 'Email validation credits', color: '#0284C7', defMo: 150, maxMo: 2000 },
+      { id: 'millionverifier', name: 'MillionVerifier', cat: 'Verification', sub: 'Bulk verification credits', color: '#10B981', defMo: 100, maxMo: 1500 },
+      { id: 'salesloft', name: 'Salesloft', cat: 'Sequencing', sub: 'Enterprise SDR seats', color: '#0EA5E9', defMo: 1600, maxMo: 20000 },
+      { id: 'outreach', name: 'Outreach', cat: 'Sequencing', sub: 'Enterprise engagement seats', color: '#7C3AED', defMo: 1800, maxMo: 20000 },
+      { id: 'lemlist', name: 'Lemlist', cat: 'Sequencing', sub: 'Multichannel outbound seats', color: '#2563EB', defMo: 350, maxMo: 5000 },
+      { id: 'lemwarm', name: 'Lemwarm', cat: 'Warmup', sub: 'Per-inbox warmup fees', color: '#F59E0B', defMo: 180, maxMo: 2500 },
+      { id: 'smartlead', name: 'Smartlead', cat: 'Sequencing', sub: 'Sending & warmup scale plan', color: '#6366F1', defMo: 175, maxMo: 3000 },
+      { id: 'instantly', name: 'Instantly', cat: 'Sequencing', sub: 'Sending & lead database', color: '#0284C7', defMo: 200, maxMo: 3000 },
+      { id: 'heyreach', name: 'HeyReach', cat: 'LinkedIn', sub: 'LinkedIn sender rotation', color: '#4F46E5', defMo: 300, maxMo: 4000 },
+      { id: 'expandi', name: 'Expandi', cat: 'LinkedIn', sub: 'Cloud LinkedIn automation', color: '#0EA5E9', defMo: 300, maxMo: 4000 },
+      { id: 'amplemarket', name: 'Amplemarket', cat: 'Sequencing', sub: 'All-in-one outbound suite', color: '#11151C', defMo: 1000, maxMo: 12000 },
+      { id: 'replyio', name: 'Reply.io', cat: 'Sequencing', sub: 'Multichannel sales outreach', color: '#2563EB', defMo: 350, maxMo: 5000 },
+      { id: 'lagrowthmachine', name: 'La Growth Machine', cat: 'Sequencing', sub: 'EU multichannel sequences', color: '#7C3AED', defMo: 400, maxMo: 5000 },
+      { id: 'woodpecker', name: 'Woodpecker', cat: 'Sequencing', sub: 'Cold email slot pricing', color: '#16A34A', defMo: 250, maxMo: 3000 },
+      { id: 'warmy', name: 'Warmy', cat: 'Warmup', sub: 'Deliverability warmup plans', color: '#F97316', defMo: 200, maxMo: 2500 },
+      { id: 'mailreach', name: 'Mailreach', cat: 'Warmup', sub: 'Inbox warmup & spam tests', color: '#3B82F6', defMo: 150, maxMo: 2000 },
+      { id: 'zapier', name: 'Zapier', cat: 'Automation', sub: 'Task overages & Zaps', color: '#EA580C', defMo: 300, maxMo: 6000 },
+      { id: 'make', name: 'Make', cat: 'Automation', sub: 'Operations & scenario plans', color: '#9333EA', defMo: 250, maxMo: 5000 },
+      { id: 'n8n', name: 'n8n', cat: 'Automation', sub: 'Existing Cloud or Enterprise plan', color: '#EA4B71', defMo: 250, maxMo: 5000 },
+      { id: 'workato', name: 'Workato', cat: 'Automation', sub: 'Enterprise iPaaS recipes', color: '#0D9488', defMo: 2500, maxMo: 20000 },
+      { id: 'mailchimp', name: 'Mailchimp', cat: 'Email', sub: 'Audience tier & seat bloat', color: '#CA8A04', defMo: 350, maxMo: 6000 },
+      { id: 'activecampaign', name: 'ActiveCampaign', cat: 'Email', sub: 'Marketing automation seats', color: '#1D4ED8', defMo: 400, maxMo: 6000 },
+      { id: 'customerio', name: 'Customer.io', cat: 'Email', sub: 'Lifecycle & profile tiers', color: '#059669', defMo: 500, maxMo: 8000 },
+      { id: 'intercom', name: 'Intercom', cat: 'Messaging', sub: 'Outbound messages & seats', color: '#11151C', defMo: 800, maxMo: 10000 }
+    ];
+
+    const CORE_RECORD_TOOLS = [
+      { id: 'hubspot', name: 'HubSpot' },
+      { id: 'attio', name: 'Attio' },
+      { id: 'salesforce', name: 'Salesforce' },
+      { id: 'pipedrive', name: 'Pipedrive' },
+      { id: 'gong', name: 'Gong' }
+    ];
+
+    const SEGMENTS = {
+      growth: {
+        label: 'Seed / Growth',
+        tools: [
+          { id: 'clay', monthly: 800 },
+          { id: 'apollo', monthly: 500 },
+          { id: 'zapier', monthly: 200 }
+        ],
+        rows: 1500, region: 'dach', fteSalary: 125000, agencyRetainer: 6500
+      },
+      midmarket: {
+        label: 'Mid-Market (20-100)',
+        tools: [
+          { id: 'clay', monthly: 1800 },
+          { id: 'cognism', monthly: 1500 },
+          { id: 'salesloft', monthly: 1600 },
+          { id: 'zapier', monthly: 450 }
+        ],
+        rows: 5000, region: 'dach', fteSalary: 135000, agencyRetainer: 8500
+      },
+      enterprise: {
+        label: 'Enterprise (100+)',
+        tools: [
+          { id: 'zoominfo', monthly: 4500 },
+          { id: 'clay', monthly: 3500 },
+          { id: 'outreach', monthly: 3200 },
+          { id: 'make', monthly: 900 }
+        ],
+        rows: 15000, region: 'dach', fteSalary: 150000, agencyRetainer: 11000
+      },
+      lean: {
+        label: 'Lean Founder',
+        tools: [
+          { id: 'apollo', monthly: 150 },
+          { id: 'prospeo', monthly: 90 },
+          { id: 'zapier', monthly: 60 }
+        ],
+        rows: 400, region: 'uk', fteSalary: 115000, agencyRetainer: 5500
+      }
+    };
+
+    const REGIONS = {
+      dach: { label: 'DACH (DE/AT/CH)', fte: 135000, note: 'Salary + German/EU social costs + recruiting (~1.24x)' },
+      uk: { label: 'United Kingdom', fte: 120000, note: 'Employer NI + pension + recruiter overhead' },
+      nordics: { label: 'NL / Nordics', fte: 125000, note: 'Fully loaded senior EU GTM engineer benchmark' }
+    };
+
+    const TIERS = {
+      founding: { label: 'Founding Cohort', fee: 3800, careMonths: 0, sub: 'EUR 3,800 fixed' },
+      standard: { label: 'EU Signal Engine', fee: 5500, careMonths: 0, sub: 'EUR 5,500 fixed' },
+      with_care: { label: 'Engine + 6-Mo Care', fee: 5500, careMonths: 6, sub: 'EUR 5,500 + 6x1,200' }
+    };
+
+    /* ==================== STATE ==================== */
+    let activeTab = 'stack'; // 'stack' | 'curve'
+    let billingMode = 'annual'; // 'monthly' | 'annual'
+    let activeSegment = 'growth';
+    let searchQuery = '';
+    let searchOpen = false;
+    let showEuAssumptions = false;
+    let hoverMonth = 12;
+
+    const S = {
+      coreStack: ['hubspot'],
+      activeTools: [
+        { id: 'clay', name: 'Clay', sub: 'Credit tiers & table runs', color: '#1744B8', monthly: 800, maxMo: 10000 },
+        { id: 'apollo', name: 'Apollo', sub: 'B2B contact & export seats', color: '#EAB308', monthly: 500, maxMo: 6000 },
+        { id: 'zapier', name: 'Zapier', sub: 'Task overages & multi-step Zaps', color: '#EA580C', monthly: 200, maxMo: 5000 }
+      ],
+      rows: 1500,
+      customLeanOverride: null, // null = auto-scale honestly by row volume
+      // Comparison toggles (Tab 02)
+      compareHire: true,
+      compareAgency: true,
+      compareStatusQuo: false,
+      region: 'dach',
+      fteSalary: 135000,
+      agencyRetainer: 7500,
+      verlunaTier: 'founding',
+      email: '',
+      reps: '2-10',
+      markets: 'EU / UK',
+      optIn: false,
+      submitted: false,
+      copiedHash: false
+    };
+
+    function fmtEur(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + 'EUR ' + Math.round(Math.abs(n)).toLocaleString('en-US');
+    }
+    function fmtK(n) {
+      if (Math.abs(n) >= 1000) return 'EUR ' + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'k';
+      return fmtEur(n);
+    }
+
+    function autoLeanStackMonthly(rows) {
+      // Honest volume-scaled EU infrastructure: n8n Cloud EU + cascading APIs + warmed mailboxes
+      if (rows <= 2000) return 350;
+      if (rows <= 5000) return 550;
+      if (rows <= 10000) return 850;
+      return 1200;
+    }
+
+    function computeModel() {
+      const currentMonthly = S.activeTools.reduce((sum, t) => sum + (Number(t.monthly) || 0), 0);
+      const currentAnnual = currentMonthly * 12;
+      const leanMonthly = S.customLeanOverride !== null ? S.customLeanOverride : autoLeanStackMonthly(S.rows);
+      const leanAnnual = leanMonthly * 12;
+      const annualToolSavings = Math.max(0, currentAnnual - leanAnnual);
+      const pctCut = currentAnnual > 0 ? Math.max(0, Math.round(((currentAnnual - leanAnnual) / currentAnnual) * 100)) : 0;
+
+      const tier = TIERS[S.verlunaTier];
+      const verlunaCareTotal = tier.careMonths * 1200;
+      const verluna12Mo = tier.fee + verlunaCareTotal + leanAnnual;
+      const monthlyToolDelta = Math.max(0, currentMonthly - leanMonthly);
+      const paybackMonths = monthlyToolDelta > 0 ? +(tier.fee / monthlyToolDelta).toFixed(1) : null;
+      const keepStack = currentMonthly < 450 && S.rows < 600;
+
+      const fteMonthly = S.fteSalary / 12;
+      const recruiterFee = 12000;
+      const fteSeries = [];
+      const agencySeries = [];
+      const statusQuoSeries = [];
+      const verlunaSeries = [];
+      for (let m = 1; m <= 12; m++) {
+        fteSeries.push(Math.round(recruiterFee + fteMonthly * m));
+        agencySeries.push(Math.round((S.agencyRetainer + Math.min(currentMonthly, 600)) * m));
+        statusQuoSeries.push(Math.round(currentMonthly * m));
+        const buildPaid = m === 1 ? tier.fee * 0.5 : tier.fee;
+        const carePaid = tier.careMonths > 0 && m >= 3 ? Math.min(m - 2, tier.careMonths) * 1200 : 0;
+        verlunaSeries.push(Math.round(buildPaid + carePaid + leanMonthly * m));
+      }
+
+      const fte12Mo = fteSeries[11];
+      const agency12Mo = agencySeries[11];
+
+      // Smart primary comparison based on what the user toggled!
+      let primaryBenchLabel = 'Full-Time EU Hire';
+      let primaryBenchSavings = Math.max(0, fte12Mo - verluna12Mo);
+      let primaryBenchSub = `${REGIONS[S.region].label} loaded benchmark`;
+      if (!S.compareHire && S.compareAgency) {
+        primaryBenchLabel = 'Outbound Agency';
+        primaryBenchSavings = Math.max(0, agency12Mo - verluna12Mo);
+        primaryBenchSub = `${fmtEur(S.agencyRetainer)}/mo retainer comparison`;
+      } else if (!S.compareHire && !S.compareAgency) {
+        primaryBenchLabel = 'Current Tool Stack';
+        primaryBenchSavings = Math.max(0, currentAnnual - verluna12Mo);
+        primaryBenchSub = 'Net Year-1 cash saved after build fee';
+      }
+
+      return {
+        currentMonthly, currentAnnual, leanMonthly, leanAnnual,
+        annualToolSavings, pctCut, tier, verluna12Mo, paybackMonths, keepStack,
+        fteSeries, agencySeries, statusQuoSeries, verlunaSeries,
+        fte12Mo, agency12Mo, primaryBenchLabel, primaryBenchSavings, primaryBenchSub
+      };
+    }
+
+    /* ==================== TAB 01 VISUAL BREAK-EVEN SVG ==================== */
+    function buildBreakEvenSvg(m) {
+      const W = 560, H = 175;
+      const padL = 52, padR = 92, padT = 26, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const curSeries = Array.from({ length: 12 }, (_, i) => m.currentMonthly * (i + 1));
+      const verSeries = m.verlunaSeries;
+      const maxY = Math.max(curSeries[11], verSeries[11], 8000) * 1.12;
+      const xOf = (i) => padL + (i / 11) * plotW;
+      const yOf = (v) => padT + plotH - (v / maxY) * plotH;
+      const pathOf = (arr) => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(' ');
+
+      // Find break-even month index (where verluna <= current)
+      let beIdx = -1;
+      for (let i = 0; i < 12; i++) {
+        if (verSeries[i] <= curSeries[i]) { beIdx = i; break; }
+      }
+
+      const yCurEnd = yOf(curSeries[11]);
+      let yVerEnd = yOf(verSeries[11]);
+      if (Math.abs(yVerEnd - yCurEnd) < 20) yVerEnd = yCurEnd + 20;
+
+      return `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="12-month software break-even curve">
+          <rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="#FAFBFD" stroke="#E2E5EB"/>
+          ${[0, 0.5, 1].map((t) => {
+            const y = yOf(maxY * t);
+            return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#E6EAF0"/>
+                    <text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#7A8496" font-size="9.5" font-family="IBM Plex Mono">${Math.round((maxY * t) / 1000)}k</text>`;
+          }).join('')}
+          ${[0, 2, 5, 8, 11].map((i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#64748B" font-size="10" font-family="IBM Plex Mono">M${i + 1}</text>`).join('')}
+
+          <path d="${pathOf(curSeries)}" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 4"/>
+          <path d="${pathOf(verSeries)}" fill="none" stroke="#1744B8" stroke-width="2.8"/>
+
+          ${beIdx >= 0 && !m.keepStack ? `
+            <line x1="${xOf(beIdx).toFixed(1)}" y1="${padT}" x2="${xOf(beIdx).toFixed(1)}" y2="${padT + plotH}" stroke="#15803D" stroke-dasharray="3 3"/>
+            <circle cx="${xOf(beIdx).toFixed(1)}" cy="${yOf(verSeries[beIdx]).toFixed(1)}" r="4.5" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="${Math.min(W - padR - 108, xOf(beIdx) + 6).toFixed(1)}" y="${padT + 4}" width="104" height="19" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+            <text x="${(Math.min(W - padR - 108, xOf(beIdx) + 6) + 7).toFixed(1)}" y="${padT + 16.5}" fill="#15803D" font-size="9.5" font-weight="600" font-family="IBM Plex Mono">BREAK-EVEN M${beIdx + 1}</text>
+          ` : ''}
+
+          <text x="${W - padR + 8}" y="${(yCurEnd + 3).toFixed(1)}" fill="#DC2626" font-size="10" font-weight="600" font-family="IBM Plex Mono">${fmtK(curSeries[11])}</text>
+          <text x="${W - padR + 8}" y="${(yVerEnd + 3).toFixed(1)}" fill="#1744B8" font-size="10" font-weight="600" font-family="IBM Plex Mono">${fmtK(verSeries[11])}</text>
+        </svg>
+      `;
+    }
+
+    /* ==================== TAB 02 12-MONTH CURVE SVG ==================== */
+    function buildCurveSvg(m) {
+      const W = 640, H = 296;
+      const padL = 56, padR = 114, padT = 36, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const activeMaxes = [m.verluna12Mo, 30000];
+      if (S.compareHire) activeMaxes.push(m.fte12Mo);
+      if (S.compareAgency) activeMaxes.push(m.agency12Mo);
+      if (S.compareStatusQuo) activeMaxes.push(m.currentAnnual);
+      const maxY = Math.max(...activeMaxes) * 1.1;
+
+      const xOf = (idx) => padL + (idx / 11) * plotW;
+      const yOf = (val) => padT + plotH - (val / maxY) * plotH;
+      const pathOf = (arr) => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(' ');
+      const areaVerluna = `${pathOf(m.verlunaSeries)} L ${xOf(11).toFixed(1)} ${(padT + plotH).toFixed(1)} L ${xOf(0).toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      const hm = Math.max(1, Math.min(12, hoverMonth)) - 1;
+      const hx = xOf(hm);
+
+      const gridTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+        const v = maxY * t;
+        const y = yOf(v);
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#E8ECF2" stroke-width="1"/>
+                <text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#7A8496" font-size="10" font-family="IBM Plex Mono">${Math.round(v / 1000)}k</text>`;
+      }).join('');
+      const xLabels = [0, 2, 5, 8, 11].map((i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#64748B" font-size="10.5" font-family="IBM Plex Mono">M${i + 1}</text>`).join('');
+
+      const dzX = xOf(0), dzW = xOf(3) - xOf(0);
+      const liveX = xOf(0.85), liveY = yOf(m.verlunaSeries[0]);
+
+      // De-overlap endpoint labels dynamically based on active series
+      const endpoints = [];
+      if (S.compareHire) endpoints.push({ lbl: 'Full-Time Hire', val: m.fte12Mo, col: '#C81E1E', y: yOf(m.fte12Mo) });
+      if (S.compareAgency) endpoints.push({ lbl: 'Retainer Agency', val: m.agency12Mo, col: '#B45309', y: yOf(m.agency12Mo) });
+      if (S.compareStatusQuo) endpoints.push({ lbl: 'Current Stack', val: m.currentAnnual, col: '#475569', y: yOf(m.currentAnnual) });
+      endpoints.push({ lbl: 'Verluna Fixed', val: m.verluna12Mo, col: '#1744B8', y: yOf(m.verluna12Mo) });
+      endpoints.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < endpoints.length; i++) {
+        if (endpoints[i].y - endpoints[i - 1].y < 26) endpoints[i].y = endpoints[i - 1].y + 26;
+      }
+
+      return `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="12-month cumulative cost comparison">
+          <defs>
+            <linearGradient id="vGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1744B8" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#1744B8" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#FFFFFF" stroke="#E2E5EB"/>
+
+          ${S.compareHire ? `
+            <rect x="${dzX.toFixed(1)}" y="${padT}" width="${dzW.toFixed(1)}" height="${plotH}" fill="#F1F5F9"/>
+            <line x1="${(dzX + dzW).toFixed(1)}" y1="${padT}" x2="${(dzX + dzW).toFixed(1)}" y2="${padT + plotH}" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+            <rect x="${(dzX + 6).toFixed(1)}" y="${padT + 6}" width="122" height="28" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="${(dzX + 12).toFixed(1)}" y="${padT + 18}" fill="#475569" font-size="9" font-weight="600" font-family="IBM Plex Mono">HIRING DEAD-ZONE</text>
+            <text x="${(dzX + 12).toFixed(1)}" y="${padT + 29}" fill="#64748B" font-size="8.5" font-family="IBM Plex Sans">75+ days before pipeline</text>
+          ` : ''}
+
+          ${gridTicks}
+          ${xLabels}
+
+          <path d="${areaVerluna}" fill="url(#vGrad)"/>
+          ${S.compareHire ? `<path d="${pathOf(m.fteSeries)}" fill="none" stroke="#C81E1E" stroke-width="2.2" stroke-dasharray="6 4"/>` : ''}
+          ${S.compareAgency ? `<path d="${pathOf(m.agencySeries)}" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="2 3"/>` : ''}
+          ${S.compareStatusQuo ? `<path d="${pathOf(m.statusQuoSeries)}" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4 2"/>` : ''}
+          <path d="${pathOf(m.verlunaSeries)}" fill="none" stroke="#1744B8" stroke-width="3"/>
+
+          <!-- Week 4 LIVE node -->
+          <circle cx="${liveX.toFixed(1)}" cy="${liveY.toFixed(1)}" r="5" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="${(liveX + 8).toFixed(1)}" y="${(liveY - 14).toFixed(1)}" width="84" height="18" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+          <text x="${(liveX + 14).toFixed(1)}" y="${(liveY - 2).toFixed(1)}" fill="#15803D" font-size="9.5" font-weight="600" font-family="IBM Plex Mono">WEEK 4 LIVE</text>
+
+          <!-- Scrubber -->
+          <line x1="${hx.toFixed(1)}" y1="${padT}" x2="${hx.toFixed(1)}" y2="${padT + plotH}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>
+          ${S.compareHire ? `<circle cx="${hx.toFixed(1)}" cy="${yOf(m.fteSeries[hm]).toFixed(1)}" r="4" fill="#C81E1E"/>` : ''}
+          ${S.compareAgency ? `<circle cx="${hx.toFixed(1)}" cy="${yOf(m.agencySeries[hm]).toFixed(1)}" r="4" fill="#D97706"/>` : ''}
+          ${S.compareStatusQuo ? `<circle cx="${hx.toFixed(1)}" cy="${yOf(m.statusQuoSeries[hm]).toFixed(1)}" r="3.5" fill="#64748B"/>` : ''}
+          <circle cx="${hx.toFixed(1)}" cy="${yOf(m.verlunaSeries[hm]).toFixed(1)}" r="4.5" fill="#1744B8"/>
+
+          <!-- Endpoint labels -->
+          ${endpoints.map((ep) => `
+            <text x="${W - padR + 8}" y="${(ep.y - 2).toFixed(1)}" fill="${ep.col}" font-size="10" font-weight="600" font-family="IBM Plex Sans">${ep.lbl}</text>
+            <text x="${W - padR + 8}" y="${(ep.y + 10).toFixed(1)}" fill="${ep.col === '#1744B8' ? '#1744B8' : '#11151C'}" font-size="10.5" font-weight="600" font-family="IBM Plex Mono">${fmtK(ep.val)}</text>
+          `).join('')}
+
+          ${Array.from({ length: 12 }, (_, i) => {
+            const cw = plotW / 12;
+            const cx = padL + i * cw - cw / 2;
+            return `<rect x="${Math.max(padL, cx).toFixed(1)}" y="${padT}" width="${cw.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer" onmouseenter="setHoverMonth(${i + 1})" onclick="setHoverMonth(${i + 1})"/>`;
+          }).join('')}
+        </svg>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding:8px 12px;background:#FAFBFD;border:1px solid #E2E5EB;border-radius:8px;font-size:12px;">
+          <span class="mono" style="font-weight:600;color:#11151C;">Month ${hoverMonth} Snapshot:</span>
+          ${S.compareHire ? `<span style="color:#C81E1E;">Hire: <strong class="mono">${fmtEur(m.fteSeries[hm])}</strong></span>` : ''}
+          ${S.compareAgency ? `<span style="color:#B45309;">Agency: <strong class="mono">${fmtEur(m.agencySeries[hm])}</strong></span>` : ''}
+          ${S.compareStatusQuo ? `<span style="color:#475569;">Stack: <strong class="mono">${fmtEur(m.statusQuoSeries[hm])}</strong></span>` : ''}
+          <span style="color:#1744B8;">Verluna: <strong class="mono">${fmtEur(m.verlunaSeries[hm])}</strong></span>
+        </div>
+      `;
+    }
+
+    /* ==================== TAB 01 VISUAL EXECUTIVE DECK ==================== */
+    function renderStackVisualDeck(m) {
+      const mult = billingMode === 'annual' ? 12 : 1;
+      const unit = billingMode === 'annual' ? '/yr' : '/mo';
+      const curDisp = m.currentMonthly * mult;
+      const leanDisp = m.leanMonthly * mult;
+      const saveDisp = Math.max(0, curDisp - leanDisp);
+
+      const activePositive = S.activeTools.filter((t) => t.monthly > 0);
+      const totalMo = Math.max(1, m.currentMonthly);
+
+      return `
+        <!-- 1. Scannable CFO Verdict Deck -->
+        <div class="verdict-deck ${m.keepStack ? 'keep' : 'save'}">
+          <div>
+            <span class="pill ${m.keepStack ? 'pill-pass' : 'pill-blue'}" style="margin-bottom:6px;">
+              ${m.keepStack ? 'Honest Verdict · Keep Your Current Stack' : `CFO Verdict · ${m.pctCut}% Lower Outbound Software Burn`}
+            </span>
+            <strong style="display:block;font-size:16px;color:var(--ink-1);line-height:1.3;">
+              ${m.keepStack
+                ? `Your current replaceable stack (${fmtEur(m.currentMonthly)}/mo) is already lean.`
+                : `Cut ${fmtEur(m.annualToolSavings)}/year in tool bloat and save ${fmtEur(m.primaryBenchSavings)} vs. ${m.primaryBenchLabel}.`}
+            </strong>
+            <p style="font-size:12.5px;color:var(--ink-2);margin-top:4px;">
+              ${m.keepStack
+                ? 'Do not migrate just for software savings. Only engage Verluna when you need automated EU compliance guardrails and CRM deduplication.'
+                : `Your core record tools (${S.coreStack.map((id) => CORE_RECORD_TOOLS.find((c) => c.id === id)?.name).join(', ') || 'CRM'}) stay untouched; Verluna replaces only redundant enrichment, sequencing, and Zapier bloat.`}
+            </p>
+          </div>
+          <div class="verdict-stats">
+            <div class="v-stat">
+              <div class="v-stat-lbl">Software Savings (${billingMode === 'annual' ? 'Annual' : 'Monthly'})</div>
+              <div class="v-stat-val" style="color:var(--pass);">${saveDisp > 0 ? '+' + fmtEur(saveDisp) + unit : 'Already lean'}</div>
+            </div>
+            <div class="v-stat">
+              <div class="v-stat-lbl">Build Fee Payback</div>
+              <div class="v-stat-val" style="color:var(--accent);">${m.keepStack ? 'N/A' : (m.paybackMonths ? m.paybackMonths + ' months' : 'Immediate')}</div>
+            </div>
+            <div class="v-stat">
+              <div class="v-stat-lbl">Time to Live Pipeline</div>
+              <div class="v-stat-val">Week 4</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Before vs. After Architecture Card -->
+        <div class="card" style="padding:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:15px;font-weight:600;">Before vs. After Stack Architecture</h2>
+              <p style="font-size:12px;color:var(--ink-3);">Real spend composition across your active replaceable outbound tools.</p>
+            </div>
+            <button type="button" class="btn btn-quiet btn-sm" onclick="activeTab='curve';render();">Compare 12-Mo Hire / Agency &rarr;</button>
+          </div>
+
+          <div class="bva-grid">
+            <!-- BEFORE -->
+            <div class="bva-box">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span class="mono" style="font-size:10.5px;text-transform:uppercase;color:var(--deny);font-weight:600;">Current Replaceable Stack</span>
+                  <span class="mono" style="font-size:11px;color:var(--ink-3);">${activePositive.length} tools</span>
+                </div>
+                <div class="mono" style="font-size:24px;font-weight:600;color:var(--ink-1);">${fmtEur(curDisp)}<span style="font-size:12px;color:var(--ink-3);font-weight:500;">${unit}</span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+                  ${activePositive.map((t) => `
+                    <span class="logo-pill">${brandImg(t.id, true)}<span>${t.name}</span><span class="mono" style="color:var(--ink-3);font-size:10.5px;">${Math.round((t.monthly / totalMo) * 100)}%</span></span>
+                  `).join('') || '<span style="font-size:12px;color:var(--ink-3);">No tools selected</span>'}
+                </div>
+              </div>
+              <div>
+                <div class="prop-bar">
+                  ${activePositive.map((t) => `<div class="prop-seg" style="width:${(t.monthly / totalMo) * 100}%;background:${t.color};" title="${t.name}: ${fmtEur(t.monthly * mult)}${unit}"></div>`).join('')}
+                </div>
+                <div style="font-size:11px;color:var(--ink-3);margin-top:5px;">Per-seat &amp; credit-tier markups compound as volume grows.</div>
+              </div>
+            </div>
+
+            <!-- SAVINGS ARROW -->
+            <div class="bva-arrow">
+              <span class="bva-badge">${m.keepStack ? 'Lean' : `-${m.pctCut}%`}</span>
+              <span style="font-size:11px;color:var(--ink-3);font-weight:500;">&rarr;</span>
+            </div>
+
+            <!-- AFTER (PROPOSED VERLUNA TARGET STACK, ZERO ASSUMPTIONS ON LEFT) -->
+            <div class="bva-box after">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span class="mono" style="font-size:10.5px;text-transform:uppercase;color:var(--accent);font-weight:600;">Verluna Target Stack</span>
+                  <span class="pill pill-pass" style="padding:1px 7px;font-size:10.5px;">You own 100%</span>
+                </div>
+                <div class="mono" style="font-size:24px;font-weight:600;color:var(--accent);">${fmtEur(leanDisp)}<span style="font-size:12px;color:var(--ink-3);font-weight:500;">${unit}</span></div>
+                <p style="font-size:11.5px;color:var(--ink-2);margin-top:6px;line-height:1.4;">Direct infrastructure bill you pay yourself after Day-28 handover (zero Verluna markup, zero lock-in):</p>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
+                  <span class="logo-pill">${brandImg('n8n', true)}<span>n8n EU</span></span>
+                  <span class="logo-pill">${brandImg('brevo', true)}<span>EU Mail</span></span>
+                  <span class="logo-pill"><span>3-API Waterfall</span></span>
+                </div>
+              </div>
+              <div style="padding-top:8px;border-top:1px solid #E2E8F0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;">
+                  <span style="color:var(--ink-2);">Scaled for <strong class="mono">${S.rows.toLocaleString('en-US')}</strong> rows/mo</span>
+                  <button type="button" style="background:none;border:none;color:var(--accent);font-weight:600;font-size:11.5px;cursor:pointer;" onclick="showEuAssumptions=!showEuAssumptions;render();">${showEuAssumptions ? 'Hide adjuster' : 'Adjust estimate'}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 12-Month Break-Even Curve -->
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+              <span style="font-size:12.5px;font-weight:600;color:var(--ink-1);">12-Month Cumulative Software Cost &amp; Break-Even</span>
+              <span class="mono" style="font-size:11px;color:var(--ink-3);">Red dashed = Current Stack · Blue solid = Verluna Fixed + EU Stack</span>
+            </div>
+            ${buildBreakEvenSvg(m)}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== LIVE SLIDER / NUMBER UPDATER (NO DOM DESTRUCTION) ==================== */
+    function updateOutputsLive() {
+      const m = computeModel();
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+
+      setTxt('kpi-primary-lbl', `12-Mo Savings vs. ${m.primaryBenchLabel}`);
+      setTxt('kpi-primary-val', fmtEur(m.primaryBenchSavings));
+      setTxt('kpi-primary-sub', m.primaryBenchSub);
+      setTxt('kpi-soft-val', m.annualToolSavings > 0 ? fmtEur(m.annualToolSavings) + '/yr' : 'Already lean');
+      setTxt('kpi-soft-sub', `Client-owned EU stack (${fmtEur(m.leanMonthly)}/mo)`);
+      setTxt('kpi-payback-val', m.keepStack ? 'Keep stack' : (m.paybackMonths ? m.paybackMonths + ' months' : 'Immediate'));
+      setTxt('val-rows', `${S.rows.toLocaleString('en-US')} / mo`);
+      setTxt('val-eu-mo', `${fmtEur(m.leanMonthly)}/mo`);
+      setTxt('val-fte', `${fmtEur(S.fteSalary)}/yr`);
+      setTxt('val-agencyRet', `${fmtEur(S.agencyRetainer)}/mo`);
+
+      setHtml('live-stack-deck', renderStackVisualDeck(m));
+      setHtml('live-curve-slot', buildCurveSvg(m));
+    }
+
+    function updateToolMonthly(idx, newMonthly, fromInput) {
+      const t = S.activeTools[idx];
+      if (!t) return;
+      t.monthly = Math.max(0, Math.round(newMonthly));
+      if (!fromInput) {
+        const inp = document.getElementById('num-tool-' + idx);
+        if (inp) inp.value = billingMode === 'annual' ? t.monthly * 12 : t.monthly;
+      } else {
+        const sld = document.getElementById('sld-tool-' + idx);
+        if (sld) sld.value = Math.min(Number(sld.max), t.monthly);
+      }
+      updateOutputsLive();
+    }
+
+    function renderSearchDropdownHtml() {
+      const q = searchQuery.trim().toLowerCase();
+      const matches = TOOL_CATALOG.filter((c) => !q || c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
+      const exactMatch = TOOL_CATALOG.some((c) => c.name.toLowerCase() === q);
+      let html = matches.slice(0, 14).map((c) => {
+        const isAdded = S.activeTools.some((t) => t.id === c.id);
+        return `
+          <button type="button" class="s-opt ${isAdded ? 'added' : ''}" onmousedown="event.preventDefault();toggleCatalogTool('${c.id}');">
+            <span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">
+              ${brandImg(c.id, true)}
+              <span style="font-weight:600;">${c.name}</span>
+              <span class="s-cat">${c.cat}</span>
+            </span>
+            <span class="mono" style="font-size:11px;font-weight:600;color:${isAdded ? '#15803D' : '#1744B8'};">${isAdded ? 'Added' : '+ Add'}</span>
+          </button>
+        `;
+      }).join('');
+      if (q && !exactMatch) {
+        const safe = searchQuery.trim().replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        html += `
+          <button type="button" class="s-opt" style="border-top:1px solid #E2E5EB;margin-top:4px;padding-top:8px;" onmousedown="event.preventDefault();addCustomToolFromSearch();">
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              ${brandImg('custom', true)}
+              <span>Add <strong>"${safe}"</strong> as custom tool</span>
+            </span>
+            <span class="mono" style="font-size:11px;color:#1744B8;font-weight:600;">+ Add</span>
+          </button>
+        `;
+      }
+      return html;
+    }
+
+    function updateSearchDropdown() {
+      const dd = document.getElementById('tool-search-drop');
+      if (!dd) return;
+      dd.innerHTML = renderSearchDropdownHtml();
+      dd.classList.toggle('open', searchOpen);
+    }
+
+    function addCustomToolFromSearch() {
+      const nm = searchQuery.trim();
+      if (!nm) return;
+      S.activeTools.push({ id: 'custom_' + Date.now(), name: nm, sub: 'Custom GTM tool', color: '#475569', monthly: 500, maxMo: 15000 });
+      searchQuery = '';
+      searchOpen = false;
+      render();
+    }
+
+    function toggleCatalogTool(id) {
+      const existsIdx = S.activeTools.findIndex((t) => t.id === id);
+      if (existsIdx >= 0) {
+        S.activeTools.splice(existsIdx, 1);
+      } else {
+        const def = TOOL_CATALOG.find((c) => c.id === id);
+        if (def) S.activeTools.push({ id: def.id, name: def.name, sub: def.sub, color: def.color, monthly: def.defMo, maxMo: def.maxMo });
+      }
+      searchQuery = '';
+      searchOpen = false;
+      render();
+    }
+
+    function removeTool(idx) {
+      S.activeTools.splice(idx, 1);
+      render();
+    }
+
+    function toggleCoreTool(id) {
+      if (S.coreStack.includes(id)) {
+        if (S.coreStack.length > 1) S.coreStack = S.coreStack.filter((x) => x !== id);
+      } else {
+        S.coreStack.push(id);
+      }
+      render();
+    }
+
+    function applySegment(segKey) {
+      activeSegment = segKey;
+      const seg = SEGMENTS[segKey];
+      S.activeTools = seg.tools.map((st) => {
+        const def = TOOL_CATALOG.find((c) => c.id === st.id);
+        return { id: def.id, name: def.name, sub: def.sub, color: def.color, monthly: st.monthly, maxMo: def.maxMo };
+      });
+      S.rows = seg.rows;
+      S.customLeanOverride = null;
+      S.region = seg.region;
+      S.fteSalary = seg.fteSalary;
+      S.agencyRetainer = seg.agencyRetainer;
+      render();
+    }
+
+    function setHoverMonth(mo) {
+      if (hoverMonth === mo) return;
+      hoverMonth = mo;
+      const slot = document.getElementById('live-curve-slot');
+      if (slot) slot.innerHTML = buildCurveSvg(computeModel());
+    }
+
+    function copyHashLink() {
+      const tStr = S.activeTools.map((t) => `${t.id}:${t.monthly}`).join(',');
+      const payload = `tools=${encodeURIComponent(tStr)}&rows=${S.rows}&reg=${S.region}&h=${S.compareHire?1:0}&a=${S.compareAgency?1:0}`;
+      const url = `${window.location.origin}${window.location.pathname}#${payload}`;
+      try { window.history.replaceState(null, '', '#' + payload); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {});
+      S.copiedHash = true;
+      render();
+      setTimeout(() => { S.copiedHash = false; render(); }, 2200);
+    }
+
+    function submitCfoPack() {
+      if (!S.email || !S.email.includes('@')) return;
+      S.submitted = true;
+      render();
+    }
+
+    function downloadTcoPng() {
+      const m = computeModel();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200; canvas.height = 630;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0B0F17'; ctx.fillRect(0, 0, 1200, 630);
+      ctx.fillStyle = '#1744B8'; ctx.fillRect(0, 0, 1200, 8);
+      ctx.fillStyle = '#93C5FD'; ctx.font = '600 18px IBM Plex Mono, monospace';
+      ctx.fillText('VERLUNA LABS · 12-MONTH CFO COST MODEL', 72, 76);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '600 38px IBM Plex Sans, sans-serif';
+      ctx.fillText(m.keepStack ? 'Honest Verdict: Keep Your Current Stack' : `Save ${fmtEur(m.primaryBenchSavings)} vs. ${m.primaryBenchLabel}`, 72, 134);
+      ctx.fillStyle = '#94A3B8'; ctx.font = '400 20px IBM Plex Sans, sans-serif';
+      ctx.fillText(`Active Tools Audited: ${S.activeTools.map((t) => t.name).join(', ')}  |  Live in Week 4`, 72, 174);
+
+      const cols = [
+        { lbl: 'VERLUNA 12-MO TOTAL', val: fmtEur(m.verluna12Mo), col: '#60A5FA' },
+        { lbl: S.compareAgency ? 'OUTBOUND AGENCY (12-MO)' : 'CURRENT STACK (12-MO)', val: fmtEur(S.compareAgency ? m.agency12Mo : m.currentAnnual), col: '#FBBF24' },
+        { lbl: S.compareHire ? 'FULL-TIME EU HIRE' : 'ANNUAL TOOL SAVINGS', val: fmtEur(S.compareHire ? m.fte12Mo : m.annualToolSavings), col: S.compareHire ? '#F87171' : '#6EE7B7' }
+      ];
+      cols.forEach((c, i) => {
+        const x = 72 + i * 360;
+        ctx.fillStyle = '#141A27'; ctx.fillRect(x, 224, 336, 170);
+        ctx.strokeStyle = '#232C3F'; ctx.strokeRect(x, 224, 336, 170);
+        ctx.fillStyle = '#94A3B8'; ctx.font = '600 15px IBM Plex Mono, monospace';
+        ctx.fillText(c.lbl, x + 24, 270);
+        ctx.fillStyle = c.col; ctx.font = '600 34px IBM Plex Mono, monospace';
+        ctx.fillText(c.val, x + 24, 336);
+      });
+
+      ctx.fillStyle = '#6EE7B7'; ctx.font = '600 21px IBM Plex Mono, monospace';
+      ctx.fillText(`Software Cut: ${m.pctCut}% (${fmtEur(m.annualToolSavings)}/yr)  |  Payback: ${m.paybackMonths ? m.paybackMonths + ' months' : 'Already lean'}`, 72, 466);
+      ctx.fillStyle = '#64748B'; ctx.font = '400 16px IBM Plex Mono, monospace';
+      ctx.fillText('Model framework: verluna.de/tools/tco  |  Engineered in Berlin, Germany', 72, 560);
+
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'verluna-labs-cfo-cost-model.png';
+      a.click();
+    }
+
+    /* ==================== MAIN RENDER ==================== */
+    function render() {
+      const m = computeModel();
+      const mult = billingMode === 'annual' ? 12 : 1;
+      const unit = billingMode === 'annual' ? '/yr' : '/mo';
+
+      document.getElementById('app').innerHTML = `
+        <section class="dark-hero">
+          <div class="wrap">
+            <div class="hero-top">
+              <div>
+                <span class="eyebrow">VERLUNA LABS · 12-MONTH CFO COST MODEL</span>
+                <h1 class="hero-h1">See the real 12-month cost before hiring or renewing a stack.</h1>
+                <p class="hero-sub">Model your exact software contracts (from EUR 3k to EUR 300k+/yr), outbound agency retainer, or EU headcount against a fixed-fee system you own outright.</p>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#94A3B8;margin-bottom:6px;text-align:right;">Quick Company Profile:</div>
+                <div class="segment-bar">
+                  ${Object.entries(SEGMENTS).map(([k, seg]) => `
+                    <button type="button" class="seg-chip-dark ${activeSegment === k ? 'active' : ''}" onclick="applySegment('${k}')">${seg.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4">
+              <div class="kpi-dark">
+                <span class="kpi-lbl" id="kpi-primary-lbl">12-Mo Savings vs. ${m.primaryBenchLabel}</span>
+                <span class="kpi-num" id="kpi-primary-val" style="color:#6EE7B7;">${fmtEur(m.primaryBenchSavings)}</span>
+                <span class="kpi-foot" id="kpi-primary-sub">${m.primaryBenchSub}</span>
+              </div>
+              <div class="kpi-dark">
+                <span class="kpi-lbl">Annual Software Savings</span>
+                <span class="kpi-num" id="kpi-soft-val">${m.annualToolSavings > 0 ? fmtEur(m.annualToolSavings) + '/yr' : 'Already lean'}</span>
+                <span class="kpi-foot" id="kpi-soft-sub">Client-owned EU stack (${fmtEur(m.leanMonthly)}/mo)</span>
+              </div>
+              <div class="kpi-dark">
+                <span class="kpi-lbl">Build Fee Payback Period</span>
+                <span class="kpi-num" id="kpi-payback-val" style="color:#93C5FD;">${m.keepStack ? 'Keep stack' : (m.paybackMonths ? m.paybackMonths + ' months' : 'Immediate')}</span>
+                <span class="kpi-foot">${m.tier.label} (${fmtEur(m.tier.fee)} fixed)</span>
+              </div>
+              <div class="kpi-dark">
+                <span class="kpi-lbl">Time to Live Pipeline</span>
+                <span class="kpi-num">Week 4</span>
+                <span class="kpi-foot">Built inside your ${S.coreStack.map((id) => CORE_RECORD_TOOLS.find((c) => c.id === id)?.name).join(' + ')}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wrap" style="padding-bottom:24px;">
+          <div class="tab-bar">
+            <div class="tab-pills" role="tablist">
+              <button type="button" class="tab-pill ${activeTab === 'stack' ? 'active' : ''}" onclick="activeTab='stack';render();">01 · Stack Savings Audit</button>
+              <button type="button" class="tab-pill ${activeTab === 'curve' ? 'active' : ''}" onclick="activeTab='curve';render();">02 · 12-Month Build vs. Hire / Agency</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:12px;color:var(--ink-3);">View spend as:</span>
+              <div class="billing-toggle">
+                <button type="button" class="bill-btn ${billingMode === 'monthly' ? 'active' : ''}" onclick="billingMode='monthly';render();">EUR / mo</button>
+                <button type="button" class="bill-btn ${billingMode === 'annual' ? 'active' : ''}" onclick="billingMode='annual';render();">EUR / yr</button>
+              </div>
+            </div>
+          </div>
+
+          ${activeTab === 'stack' ? `
+            <div class="oa-grid">
+              <!-- LEFT: ENTERPRISE-READY MULTI-TOOL AUDIT -->
+              <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+                <!-- Core Record Tools (Kept, Not Replaced) -->
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-size:12px;font-weight:600;color:var(--ink-1);">Core CRM &amp; Record Tools</span>
+                    <span style="font-size:11px;color:var(--pass);font-weight:500;">Kept &amp; connected (not replaced)</span>
+                  </div>
+                  <div class="seg-group seg-5">
+                    ${CORE_RECORD_TOOLS.map((c) => `
+                      <button type="button" class="seg-btn ${S.coreStack.includes(c.id) ? 'active' : ''}" onclick="toggleCoreTool('${c.id}')">
+                        ${brandImg(c.id, true)}<span>${c.name}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Replaceable Outbound & Automation Stack -->
+                <div style="padding-top:12px;border-top:1px solid var(--hairline);">
+                  <div style="margin-bottom:8px;">
+                    <div style="font-size:13px;font-weight:600;color:var(--ink-1);">Your Current Outbound &amp; Automation Tools</div>
+                    <div style="font-size:11px;color:var(--ink-3);">Search 38 market tools below, or drag / type your exact contract spend.</div>
+                  </div>
+
+                  <!-- Type-to-Search Autocomplete Library -->
+                  <div class="search-wrap">
+                    <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+                    <input type="text" class="search-inp" id="tool-search-inp" placeholder="Type to add tool (e.g. Lemlist, Dealfront, Lusha, n8n, 6sense)..." value="${searchQuery}" autocomplete="off"
+                      onfocus="searchOpen=true;updateSearchDropdown();"
+                      onblur="setTimeout(()=>{searchOpen=false;updateSearchDropdown();},140);"
+                      oninput="searchQuery=this.value;searchOpen=true;updateSearchDropdown();"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomToolFromSearch();}" />
+                    ${searchQuery ? `<button type="button" class="search-clear" onmousedown="event.preventDefault();searchQuery='';document.getElementById('tool-search-inp').value='';updateSearchDropdown();">&times;</button>` : ''}
+                    <div class="search-drop ${searchOpen ? 'open' : ''}" id="tool-search-drop">${renderSearchDropdownHtml()}</div>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    ${S.activeTools.map((t, idx) => `
+                      <div class="tool-row">
+                        <div class="tool-row-top">
+                          <div class="tool-id">
+                            ${brandImg(t.id, false)}
+                            <div><div class="tool-name">${t.name}</div><div class="tool-sub">${t.sub}</div></div>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:4px;">
+                            <div class="num-inp-wrap">
+                              <span class="mono" style="font-size:11px;color:var(--ink-3);">EUR</span>
+                              <input type="number" min="0" max="500000" step="${billingMode === 'annual' ? 600 : 50}" class="num-inp" id="num-tool-${idx}" value="${t.monthly * mult}" aria-label="${t.name} spend" oninput="updateToolMonthly(${idx}, (Number(this.value)||0)/${mult}, true)" />
+                              <span class="mono" style="font-size:10.5px;color:var(--ink-3);">${unit}</span>
+                            </div>
+                            <button type="button" class="rm-btn" title="Remove ${t.name}" onclick="removeTool(${idx})">&times;</button>
+                          </div>
+                        </div>
+                        <input type="range" class="tco-slider" id="sld-tool-${idx}" min="0" max="${t.maxMo}" step="50" value="${Math.min(t.maxMo, t.monthly)}" aria-label="${t.name} slider" oninput="updateToolMonthly(${idx}, Number(this.value), false)" />
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Monthly Volume -->
+                <div class="tool-row" style="background:var(--bg-tint);">
+                  <div class="tool-row-top">
+                    <div><div class="tool-name">Monthly Enriched Prospects</div><div class="tool-sub">Determines your target infrastructure volume</div></div>
+                    <span class="mono" style="font-size:12.5px;font-weight:600;" id="val-rows">${S.rows.toLocaleString('en-US')} / mo</span>
+                  </div>
+                  <input type="range" class="tco-slider" min="200" max="20000" step="200" value="${S.rows}" aria-label="Monthly enriched prospects" oninput="S.rows=Number(this.value);updateOutputsLive();" />
+                </div>
+              </div>
+
+              <!-- RIGHT: RICH VISUAL EXECUTIVE DECK -->
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div id="live-stack-deck" style="display:flex;flex-direction:column;gap:16px;">
+                  ${renderStackVisualDeck(m)}
+                </div>
+                ${showEuAssumptions ? `
+                  <div class="card" style="padding:14px 16px;background:#F8FAFF;border-color:#C7D7FA;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px;">
+                      <span style="font-size:12px;font-weight:600;color:var(--ink-1);">Adjust Direct Post-Handover EU Infrastructure Cost</span>
+                      <span class="mono" style="font-size:12.5px;font-weight:600;color:var(--accent);" id="val-eu-mo">${fmtEur(m.leanMonthly)}/mo</span>
+                    </div>
+                    <input type="range" class="tco-slider" min="250" max="2000" step="50" value="${m.leanMonthly}" aria-label="Direct EU infrastructure monthly cost" oninput="S.customLeanOverride=Number(this.value);updateOutputsLive();" />
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:5px;">
+                      <span>Auto-scaled by prospect volume · Paid directly to n8n EU, data APIs &amp; mail hosts</span>
+                      <button type="button" style="background:none;border:none;color:var(--accent);font-weight:600;cursor:pointer;font-size:11px;" onclick="S.customLeanOverride=null;render();">Reset auto</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          ` : `
+            <div class="oa-grid">
+              <!-- LEFT: FLEXIBLE COMPARISON PATHS (HIRE, AGENCY, OR STACK ONLY) -->
+              <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:var(--ink-1);margin-bottom:4px;">Which alternatives are you evaluating?</div>
+                  <div style="font-size:11.5px;color:var(--ink-3);margin-bottom:9px;">Turn off Full-Time Hire if you only compare against an agency or your current stack.</div>
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    <label class="path-toggle ${S.compareHire ? 'on' : ''}">
+                      <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;">
+                        <span class="path-dot" style="background:#C81E1E;"></span>Full-Time Senior EU GTM Hire
+                      </span>
+                      <input type="checkbox" ${S.compareHire ? 'checked' : ''} onchange="S.compareHire=this.checked;render();" />
+                    </label>
+                    <label class="path-toggle ${S.compareAgency ? 'on' : ''}">
+                      <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;">
+                        <span class="path-dot" style="background:#D97706;"></span>Outbound Retainer Agency
+                      </span>
+                      <input type="checkbox" ${S.compareAgency ? 'checked' : ''} onchange="S.compareAgency=this.checked;render();" />
+                    </label>
+                    <label class="path-toggle ${S.compareStatusQuo ? 'on' : ''}">
+                      <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;">
+                        <span class="path-dot" style="background:#64748B;"></span>Status Quo (Current Tool Stack Only)
+                      </span>
+                      <input type="checkbox" ${S.compareStatusQuo ? 'checked' : ''} onchange="S.compareStatusQuo=this.checked;render();" />
+                    </label>
+                  </div>
+                </div>
+
+                ${S.compareHire ? `
+                  <div style="padding-top:12px;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:10px;">
+                    <div>
+                      <div style="font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px;">Hiring Region Benchmark</div>
+                      <div class="seg-group seg-3">
+                        ${Object.entries(REGIONS).map(([k, r]) => `
+                          <button type="button" class="seg-btn ${S.region === k ? 'active' : ''}" onclick="S.region='${k}';S.fteSalary=${r.fte};render();">${r.label}</button>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <div class="tool-row">
+                      <div class="tool-row-top">
+                        <div><div class="tool-name">Full-Time Hire (Loaded)</div><div class="tool-sub">${REGIONS[S.region].note}</div></div>
+                        <span class="mono" style="font-size:12.5px;font-weight:600;" id="val-fte">${fmtEur(S.fteSalary)}/yr</span>
+                      </div>
+                      <input type="range" class="tco-slider" min="90000" max="180000" step="5000" value="${S.fteSalary}" aria-label="Full-time hire annual cost" oninput="S.fteSalary=Number(this.value);updateOutputsLive();" />
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${S.compareAgency ? `
+                  <div class="tool-row">
+                    <div class="tool-row-top">
+                      <div><div class="tool-name">Agency Retainer Benchmark</div><div class="tool-sub">Monthly retainer (typical 6-mo minimum)</div></div>
+                      <span class="mono" style="font-size:12.5px;font-weight:600;" id="val-agencyRet">${fmtEur(S.agencyRetainer)}/mo</span>
+                    </div>
+                    <input type="range" class="tco-slider" min="3000" max="15000" step="500" value="${S.agencyRetainer}" aria-label="Agency retainer monthly cost" oninput="S.agencyRetainer=Number(this.value);updateOutputsLive();" />
+                  </div>
+                ` : ''}
+
+                <div style="padding-top:12px;border-top:1px solid var(--hairline);">
+                  <div style="font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px;">Verluna Fixed-Fee Scope</div>
+                  <div class="seg-group seg-3">
+                    ${Object.entries(TIERS).map(([k, t]) => `
+                      <button type="button" class="seg-btn ${S.verlunaTier === k ? 'active' : ''}" style="flex-direction:column;gap:2px;padding:8px 5px;" onclick="S.verlunaTier='${k}';render();">
+                        <span style="font-weight:600;">${t.label}</span>
+                        <span class="mono" style="font-size:10px;opacity:.8;">${t.sub}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: 12-MONTH INTERACTIVE CURVE -->
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <div class="card" style="padding:18px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                    <div>
+                      <h2 style="font-size:15px;font-weight:600;">12-Month Cumulative Cost &amp; Time-to-Live</h2>
+                      <p style="font-size:12px;color:var(--ink-3);">Hover or click any month (M1 to M12) to inspect cumulative cash out.</p>
+                    </div>
+                    <span class="pill pill-pass">Week 4: Live</span>
+                  </div>
+                  <div id="live-curve-slot">${buildCurveSvg(m)}</div>
+                </div>
+                <div id="live-stack-deck" style="display:none;"></div>
+              </div>
+            </div>
+          `}
+
+          <!-- BOARDROOM EXPORTS & CFO PACK -->
+          <div class="gate-card no-print">
+            <div class="gate-grid">
+              <div>
+                <span class="pill pill-blue" style="margin-bottom:8px;">Free Boardroom Exports · Zero Login</span>
+                <h3 style="font-size:16px;font-weight:600;color:var(--ink-1);">Share this model with your CFO or leadership team</h3>
+                <p style="font-size:13px;color:var(--ink-2);margin-top:4px;">Download a summary card, copy a private URL encoding only your numbers, or print a 1-page A4 CFO memo.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="downloadTcoPng()">Download PNG Card</button>
+                  <button type="button" class="btn btn-quiet btn-sm" onclick="copyHashLink()">${S.copiedHash ? 'Copied Private Link!' : 'Copy #hash Link'}</button>
+                  <button type="button" class="btn btn-quiet btn-sm" onclick="window.print()">Print 1-Page Memo</button>
+                </div>
+              </div>
+
+              <div style="padding:15px;background:var(--bg-tint);border:1px solid var(--hairline);border-radius:12px;">
+                ${S.submitted ? `
+                  <div style="padding:12px;background:var(--pass-bg);border:1px solid var(--pass-border);border-radius:9px;">
+                    <strong style="font-size:13.5px;color:var(--pass);display:block;">CFO Business Case Pack queued via Brevo EU</strong>
+                    <p style="font-size:12.5px;color:var(--ink-2);margin-top:4px;">Sent the print-ready A4 memo and editable CSV sheet to <span class="mono">${S.email}</span>.</p>
+                    <button type="button" class="btn btn-quiet btn-sm" style="margin-top:9px;" onclick="S.submitted=false;render();">Send to another colleague</button>
+                  </div>
+                ` : `
+                  <div style="font-size:13.5px;font-weight:600;color:var(--ink-1);margin-bottom:8px;">Email 1-Page CFO Business Case Pack + CSV</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                    <div>
+                      <div style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">Sales Team Size</div>
+                      <div class="seg-group seg-3">
+                        ${['0-1', '2-10', '10+'].map((r) => `<button type="button" class="seg-btn ${S.reps === r ? 'active' : ''}" style="padding:5px 4px;font-size:11px;" onclick="S.reps='${r}';render();">${r}</button>`).join('')}
+                      </div>
+                    </div>
+                    <div>
+                      <div style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">Target Markets</div>
+                      <div class="seg-group seg-2">
+                        ${['EU / UK', 'DACH Only'].map((mk) => `<button type="button" class="seg-btn ${S.markets === mk ? 'active' : ''}" style="padding:5px 4px;font-size:11px;" onclick="S.markets='${mk}';render();">${mk}</button>`).join('')}
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <input type="email" class="inp-txt" placeholder="cfo@company.de" value="${S.email}" oninput="S.email=this.value" aria-label="Work email for CFO pack" />
+                    <button type="button" class="btn btn-dark" onclick="submitCfoPack()">Email Pack</button>
+                  </div>
+                  <label style="display:flex;align-items:flex-start;gap:8px;margin-top:9px;font-size:11.5px;color:var(--ink-3);cursor:pointer;">
+                    <input type="checkbox" ${S.optIn ? 'checked' : ''} onchange="S.optIn=this.checked" style="margin-top:2px;" />
+                    <span>Also send Verluna's monthly European GTM briefings (optional, requires separate double opt-in confirmation).</span>
+                  </label>
+                `}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
