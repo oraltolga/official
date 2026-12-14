@@ -46,6 +46,7 @@ import MarketingHead from '../components/MarketingHead.astro';
       btn.textContent = 'Confirmed';
       btn.style.background = '#15803D';
       ok.style.display = 'block';
+      window.verlunaTrack?.('doi_confirm_complete');
     }
   </script>
 </body>

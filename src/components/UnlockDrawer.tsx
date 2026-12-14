@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle, EnvelopeSimple, LockSimple, WarningCircle } from '@phosphor-icons/react';
 import {
   runMockUnlock,
@@ -7,6 +7,7 @@ import {
   type MockUnlockResponse,
   type RepsChoice,
 } from '../lib/mock-api';
+import { trackEvent } from '../lib/telemetry';
 
 interface UnlockDrawerProps {
   toolId: 'preflight' | 'tco';
@@ -34,6 +35,10 @@ export function UnlockDrawer({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MockUnlockResponse | null>(null);
 
+  useEffect(() => {
+    trackEvent('unlock_drawer_open', { tool_id: toolId, intent: 'kit_delivery' });
+  }, [toolId]);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -50,6 +55,15 @@ export function UnlockDrawer({
         meta,
       });
       setResult(res);
+      trackEvent('unlock_submit', {
+        tool_id: toolId,
+        intent: 'kit_delivery',
+        crm,
+        reps,
+        markets,
+        icp_tier: res.icpTier,
+        marketing_opt_in: marketingOptIn,
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to send request.');
     } finally {

@@ -287,6 +287,7 @@ import MarketingHead from '../components/MarketingHead.astro';
     const BOOKS = [
       {
         num: '01',
+        slug: 'eu-compliance-2-tier',
         tag: 'EU Compliance',
         covClass: 'cov-blue',
         title: 'The 2-Tier European Outreach Model: DACH vs. UK & Nordics',
@@ -302,6 +303,7 @@ import MarketingHead from '../components/MarketingHead.astro';
       },
       {
         num: '02',
+        slug: 'domain-safety-isolation',
         tag: 'Domain Safety',
         covClass: 'cov-navy',
         title: 'Why Agencies Accidentally Burn Primary Corporate Domains',
@@ -317,6 +319,7 @@ import MarketingHead from '../components/MarketingHead.astro';
       },
       {
         num: '03',
+        slug: 'cfo-economics-12mo',
         tag: 'CFO Economics',
         covClass: 'cov-ink',
         title: 'Build vs. Hire vs. Agency in Europe: 12-Month CFO Benchmarks',
@@ -401,8 +404,8 @@ import MarketingHead from '../components/MarketingHead.astro';
                   <div><span class="mono" style="font-size:10px;text-transform:uppercase;color:var(--ink-3);display:block;">How Verluna Routes ${sel.iso} Leads</span><span style="color:var(--ink-2);">${sel.motion}</span></div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
-                  <a href="/tools/scope-builder" class="btn btn-primary btn-sm">Scope ${sel.iso} GTM System</a>
-                  <a href="/survive-eu" class="btn btn-quiet btn-sm">Play Survive EU</a>
+                  <a href="/tools/scope-builder" class="btn btn-primary btn-sm" data-track="playbook_scope_cta" data-track-location="eu_map">Scope ${sel.iso} GTM System</a>
+                  <a href="/survive-eu" class="btn btn-quiet btn-sm" data-track="playbook_survive_eu_cta" data-track-location="eu_map">Play Survive EU</a>
                 </div>
                 <div style="font-size:11px;color:var(--ink-3);margin-top:12px;">Operational engineering guidance · Not formal legal advice (RDG)</div>
               </div>
@@ -415,7 +418,7 @@ import MarketingHead from '../components/MarketingHead.astro';
             <h2 style="font-size:22px;font-weight:600;margin-top:2px;">Select a Playbook to Read</h2>
             <div class="cover-grid">
               ${BOOKS.map((bk, i) => `
-                <button type="button" class="cover-card ${bk.covClass} ${activeBook === i ? 'active' : ''}" onclick="activeBook=${i};render();">
+                <button type="button" class="cover-card ${bk.covClass} ${activeBook === i ? 'active' : ''}" onclick="activeBook=${i};window.verlunaTrack?.('playbook_view',{slug:'${bk.slug}'});render();">
                   <svg class="cov-svg" viewBox="0 0 120 120" fill="none" stroke="#FFFFFF" stroke-width="1.2"><circle cx="90" cy="90" r="60"/><circle cx="90" cy="90" r="40"/><line x1="10" y1="90" x2="120" y2="90"/><line x1="90" y1="10" x2="90" y2="120"/></svg>
                   <div style="position:relative;z-index:2;">
                     <span class="mono" style="font-size:10.5px;opacity:.82;letter-spacing:.08em;text-transform:uppercase;">PLAYBOOK ${bk.num} · ${bk.tag}</span>
@@ -445,7 +448,7 @@ import MarketingHead from '../components/MarketingHead.astro';
               </div>
               <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px;">
                 <button type="button" class="btn btn-quiet btn-sm" onclick="showTech[${activeBook}]=!showTech[${activeBook}];render();">${techOpen ? 'Hide Technical Details' : 'Show Technical Details'}</button>
-                <a href="${b.cta.href}" class="btn btn-primary btn-sm">${b.cta.lbl} &rarr;</a>
+                <a href="${b.cta.href}" class="btn btn-primary btn-sm" data-track="playbook_${b.slug}_cta" data-track-location="playbook_briefing">${b.cta.lbl} &rarr;</a>
               </div>
               ${techOpen ? `<pre class="tech-drawer">${b.tech}</pre>` : ''}
             </article>

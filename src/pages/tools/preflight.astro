@@ -1058,6 +1058,7 @@ X-Forefront-Antispam-Report: CIP:91.204.18.42;CTRY:DE;LANG:en;SCL:6;SFV:SPM;BCL:
         render();
         return;
       }
+      window.verlunaTrack?.('preflight_scan_start', { preset: Boolean(DNS_PRESETS[raw]) });
       if (DNS_PRESETS[raw]) {
         isLoading = true;
         render();
@@ -1065,6 +1066,14 @@ X-Forefront-Antispam-Report: CIP:91.204.18.42;CTRY:DE;LANG:en;SCL:6;SFV:SPM;BCL:
           isLoading = false;
           currentResult = DNS_PRESETS[raw];
           kitHost = currentResult.hostName;
+          const spfC = currentResult.checks.find((c) => c.id === 'spf');
+          const dmarcC = currentResult.checks.find((c) => c.id === 'dmarc');
+          window.verlunaTrack?.('preflight_scan_complete', {
+            spf_status: spfC ? spfC.status : 'unknown',
+            dmarc_status: dmarcC ? dmarcC.status : 'unknown',
+            mx_provider: currentResult.hostName || 'unknown',
+            grade: currentResult.grade,
+          });
           render();
         }, 180);
         return;
@@ -1076,6 +1085,14 @@ X-Forefront-Antispam-Report: CIP:91.204.18.42;CTRY:DE;LANG:en;SCL:6;SFV:SPM;BCL:
         isLoading = false;
         currentResult = liveRes;
         kitHost = (liveRes.hostName === 'Google Workspace' || liveRes.hostName === 'Microsoft 365') ? liveRes.hostName : kitHost;
+        const spfC = liveRes.checks.find((c) => c.id === 'spf');
+        const dmarcC = liveRes.checks.find((c) => c.id === 'dmarc');
+        window.verlunaTrack?.('preflight_scan_complete', {
+          spf_status: spfC ? spfC.status : 'unknown',
+          dmarc_status: dmarcC ? dmarcC.status : 'unknown',
+          mx_provider: liveRes.hostName || 'unknown',
+          grade: liveRes.grade,
+        });
         render();
       } catch (e) {
         isLoading = false;
@@ -1145,6 +1162,7 @@ X-Forefront-Antispam-Report: CIP:91.204.18.42;CTRY:DE;LANG:en;SCL:6;SFV:SPM;BCL:
       ctx.fillStyle = '#64748B'; ctx.font = '400 16px "IBM Plex Sans", sans-serif';
       ctx.fillText(`Detected Stack: ${r.toolsFound.map((t) => t.name).join(' · ')}  |  Verluna, Berlin`, 92, 550);
       const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `verluna-inbox-health-${r.domain}.png`; a.click();
+      window.verlunaTrack?.('preflight_export_png', { grade: r.grade });
     }
 
     function submitKit(e) {
@@ -1153,6 +1171,15 @@ X-Forefront-Antispam-Report: CIP:91.204.18.42;CTRY:DE;LANG:en;SCL:6;SFV:SPM;BCL:
       if (kitReps === '0-1' || kitMarkets.startsWith('DACH')) kitSubmitted = 'anti';
       else if (kitCrm === 'Salesforce / Pipedrive') kitSubmitted = 'secondary';
       else kitSubmitted = 'icp';
+      window.verlunaTrack?.('unlock_submit', {
+        tool_id: 'preflight',
+        intent: 'kit_delivery',
+        crm: kitCrm,
+        reps: kitReps,
+        markets: kitMarkets.startsWith('DACH') ? 'tier1_only' : 'includes_tier2',
+        icp_tier: kitSubmitted === 'anti' ? 'anti_icp' : kitSubmitted === 'secondary' ? 'icp_legacy_crm' : 'icp_primary',
+        marketing_opt_in: Boolean(kitOptIn),
+      });
       render();
     }
 
@@ -1193,6 +1220,14 @@ X-Forefront-Antispam-Report: CIP:91.204.18.42;CTRY:DE;LANG:en;SCL:6;SFV:SPM;BCL:
     function decodeHeaders(text) {
       rawHeaderText = text;
       decodedHeader = parseHeadersQuiet(text);
+      if (decodedHeader) {
+        window.verlunaTrack?.('header_analyzer_run', {
+          grade: decodedHeader.grade,
+          dkim: decodedHeader.dkimRes,
+          spf: decodedHeader.spfRes,
+          dmarc: decodedHeader.dmarcRes,
+        });
+      }
       render();
     }
 
@@ -1202,6 +1237,8 @@ X-Forefront-Antispam-Report: CIP:91.204.18.42;CTRY:DE;LANG:en;SCL:6;SFV:SPM;BCL:
       const d = new Date(); d.setDate(d.getDate() + days);
       warmLaunchDate = d.toISOString().slice(0, 10);
       calViewYear = d.getFullYear(); calViewMonth = d.getMonth();
+      const w = computeWarmup();
+      window.verlunaTrack?.('warmup_plan_generate', { action: 'preset', mailboxes: w.mailboxes, domains: w.domains });
       render();
     }
 
@@ -1657,12 +1694,14 @@ X-Forefront-Antispam-Report: CIP:91.204.18.42;CTRY:DE;LANG:en;SCL:6;SFV:SPM;BCL:
       a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
       a.download = 'verluna-21day-warmup-plan.ics';
       a.click();
+      window.verlunaTrack?.('warmup_plan_generate', { action: 'ics_download', mailboxes: w.mailboxes, domains: w.domains });
     }
 
     function copyLaunchPlan() {
       const w = computeWarmup();
       const txt = `Verluna Safe EU Launch Plan (${w.host.name}): ${w.domains} domain(s), ${w.mailboxes} inboxes, ${w.perInbox}/inbox/day. T-28: ${w.t28} | T-21 Warmup: ${w.t21} | Day 0 Launch: ${w.launchStr}.`;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+      window.verlunaTrack?.('warmup_plan_generate', { action: 'copy_plan', mailboxes: w.mailboxes, domains: w.domains });
       planCopied = true; render();
       setTimeout(() => { planCopied = false; render(); }, 2000);
     }

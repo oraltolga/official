@@ -452,7 +452,7 @@ import MarketingHead from '../components/MarketingHead.astro';
                         `).join('')}
                       </ul>
                     </div>
-                    <a href="/tools/scope-builder#tier=${t.id}" class="btn ${t.featured ? 'btn-primary' : 'btn-quiet'}" style="width:100%;">Configure ${t.name} &rarr;</a>
+                    <a href="/tools/scope-builder#tier=${t.id}" class="btn ${t.featured ? 'btn-primary' : 'btn-quiet'}" style="width:100%;" data-track="pricing_tier_${t.id}" data-track-location="pricing_cards" onclick="window.verlunaTrack?.('pricing_tier_select',{tier:'${t.id}',cohort:'${cohort}'});">Configure ${t.name} &rarr;</a>
                   </div>
                 </div>
               `;
@@ -506,7 +506,7 @@ import MarketingHead from '../components/MarketingHead.astro';
                 <h2 style="font-size:22px;font-weight:600;letter-spacing:-.02em;">What's Included in Each Plan</h2>
                 <p style="font-size:13.5px;color:var(--ink-2);margin-top:3px;">Each tier builds directly on top of the previous one. Move right as your European GTM volume scales.</p>
               </div>
-              <a href="/tools/tco" class="btn btn-quiet" style="padding:7px 13px;font-size:12.5px;">Compare vs. Hire or Agency (CFO Model) &rarr;</a>
+              <a href="/tools/tco" class="btn btn-quiet" style="padding:7px 13px;font-size:12.5px;" data-track="pricing_cfo_model" data-track-location="pricing_matrix">Compare vs. Hire or Agency (CFO Model) &rarr;</a>
             </div>
             <div class="menu-wrap">
               <table class="menu-tbl">

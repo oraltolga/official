@@ -1114,6 +1114,7 @@ import MarketingHead from '../../components/MarketingHead.astro';
       S.activeTools.push({ id: 'custom_' + Date.now(), name: nm, sub: 'Custom GTM tool', color: '#475569', monthly: 500, maxMo: 15000 });
       searchQuery = '';
       searchOpen = false;
+      window.verlunaTrack?.('tco_stack_configure', { tool_count: S.activeTools.length, team_size: S.reps });
       render();
     }
 
@@ -1127,11 +1128,13 @@ import MarketingHead from '../../components/MarketingHead.astro';
       }
       searchQuery = '';
       searchOpen = false;
+      window.verlunaTrack?.('tco_stack_configure', { tool_count: S.activeTools.length, team_size: S.reps });
       render();
     }
 
     function removeTool(idx) {
       S.activeTools.splice(idx, 1);
+      window.verlunaTrack?.('tco_stack_configure', { tool_count: S.activeTools.length, team_size: S.reps });
       render();
     }
 
@@ -1156,6 +1159,7 @@ import MarketingHead from '../../components/MarketingHead.astro';
       S.region = seg.region;
       S.fteSalary = seg.fteSalary;
       S.agencyRetainer = seg.agencyRetainer;
+      window.verlunaTrack?.('tco_stack_configure', { tool_count: S.activeTools.length, team_size: S.reps });
       render();
     }
 
@@ -1179,6 +1183,15 @@ import MarketingHead from '../../components/MarketingHead.astro';
 
     function submitCfoPack() {
       if (!S.email || !S.email.includes('@')) return;
+      window.verlunaTrack?.('unlock_submit', {
+        tool_id: 'tco',
+        intent: 'cfo_pack',
+        crm: S.coreStack[0] || 'other',
+        reps: S.reps,
+        markets: S.markets,
+        icp_tier: S.reps === '0-1' ? 'anti_icp' : (S.coreStack.includes('salesforce') || S.coreStack.includes('pipedrive')) ? 'icp_legacy_crm' : 'icp_primary',
+        marketing_opt_in: Boolean(S.optIn),
+      });
       S.submitted = true;
       render();
     }
@@ -1221,6 +1234,7 @@ import MarketingHead from '../../components/MarketingHead.astro';
       a.href = canvas.toDataURL('image/png');
       a.download = 'verluna-labs-cfo-cost-model.png';
       a.click();
+      window.verlunaTrack?.('tco_export_png', { tool_count: S.activeTools.length });
     }
 
     /* ==================== MAIN RENDER ==================== */
@@ -1478,7 +1492,7 @@ import MarketingHead from '../../components/MarketingHead.astro';
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;">
                   <button type="button" class="btn btn-primary btn-sm" onclick="downloadTcoPng()">Download PNG Card</button>
                   <button type="button" class="btn btn-quiet btn-sm" onclick="copyHashLink()">${S.copiedHash ? 'Copied Private Link!' : 'Copy #hash Link'}</button>
-                  <button type="button" class="btn btn-quiet btn-sm" onclick="window.print()">Print 1-Page Memo</button>
+                  <button type="button" class="btn btn-quiet btn-sm" onclick="window.verlunaTrack?.('tco_print_a4',{tool_count:S.activeTools.length});window.print()">Print 1-Page Memo</button>
                 </div>
               </div>
 
