@@ -116,7 +116,7 @@ describe('Vercel Edge Middleware (middleware.ts)', () => {
     vi.restoreAllMocks();
   });
 
-  it('fails open and returns undefined without calling fetch when VERLUNA_CRAWL_SECRET is unset', () => {
+  it('fails open and returns passthrough next() without calling fetch when VERLUNA_CRAWL_SECRET is unset', () => {
     delete process.env.VERLUNA_CRAWL_SECRET;
 
     const req = new Request('https://verluna.de/tools/preflight', {
@@ -125,7 +125,8 @@ describe('Vercel Edge Middleware (middleware.ts)', () => {
     const waitUntil = vi.fn();
 
     const result = middleware(req, { waitUntil });
-    expect(result).toBeUndefined();
+    expect(result).toBeInstanceOf(Response);
+    expect(result.headers.get('x-middleware-next')).toBe('1');
     expect(fetchMock).not.toHaveBeenCalled();
     expect(waitUntil).not.toHaveBeenCalled();
   });
@@ -137,7 +138,7 @@ describe('Vercel Edge Middleware (middleware.ts)', () => {
     const assetReq = new Request('https://verluna.de/images/team/tolga-oral.png', {
       headers: { 'user-agent': 'Googlebot/2.1' },
     });
-    expect(middleware(assetReq, { waitUntil })).toBeUndefined();
+    expect(middleware(assetReq, { waitUntil }).headers.get('x-middleware-next')).toBe('1');
 
     const browserReq = new Request('https://verluna.de/pricing', {
       headers: {
@@ -145,13 +146,13 @@ describe('Vercel Edge Middleware (middleware.ts)', () => {
           'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
       },
     });
-    expect(middleware(browserReq, { waitUntil })).toBeUndefined();
+    expect(middleware(browserReq, { waitUntil }).headers.get('x-middleware-next')).toBe('1');
 
     expect(fetchMock).not.toHaveBeenCalled();
     expect(waitUntil).not.toHaveBeenCalled();
   });
 
-  it('logs matched bot hits asynchronously via context.waitUntil and returns undefined', async () => {
+  it('logs matched bot hits asynchronously via waitUntil and returns next()', async () => {
     process.env.VERLUNA_CRAWL_SECRET = 'test-crawl-secret';
     const pending: Promise<unknown>[] = [];
     const waitUntil = vi.fn((promise: Promise<unknown>) => {
@@ -166,7 +167,7 @@ describe('Vercel Edge Middleware (middleware.ts)', () => {
     });
 
     const result = middleware(req, { waitUntil });
-    expect(result).toBeUndefined();
+    expect(result.headers.get('x-middleware-next')).toBe('1');
     expect(waitUntil).toHaveBeenCalledTimes(1);
 
     await Promise.all(pending);
@@ -202,7 +203,7 @@ describe('Vercel Edge Middleware (middleware.ts)', () => {
     });
 
     const result = middleware(req, { waitUntil });
-    expect(result).toBeUndefined();
+    expect(result.headers.get('x-middleware-next')).toBe('1');
     expect(waitUntil).toHaveBeenCalledTimes(1);
 
     await expect(Promise.all(pending)).resolves.toBeDefined();
