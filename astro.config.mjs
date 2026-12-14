@@ -14,6 +14,12 @@ export default defineConfig({
         !page.endsWith('/chaos/') &&
         !page.endsWith('/confirm') &&
         !page.endsWith('/chaos'),
+      serialize: (item) => {
+        if (item.url !== 'https://verluna.de/' && item.url.endsWith('/')) {
+          return { ...item, url: item.url.replace(/\/+$/, '') };
+        }
+        return item;
+      },
     }),
   ],
   vite: {
