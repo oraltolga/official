@@ -13,6 +13,26 @@
       "source": "/scorecard",
       "destination": "/tools/scope-builder",
       "permanent": true
+    },
+    {
+      "source": "/insights/:slug*",
+      "destination": "/playbooks",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/results",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/datenschutz",
+      "permanent": true
     }
   ]
 }
