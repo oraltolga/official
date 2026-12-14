@@ -1,3 +1,4 @@
+import { next, waitUntil as vercelWaitUntil } from '@vercel/functions';
 import {
   classifyCrawler,
   isKnownRoute,
@@ -8,7 +9,7 @@ export const CRAWL_ENDPOINT = 'https://api.verluna.de/api/public/crawl';
 
 export const config = {
   matcher: [
-    '/((?!_astro/|images/|logos/|media/|avatars/|og/|favicon\\.svg).*)',
+    '/((?!_astro/|images/|logos/|media/|avatars/|og/|favicon\\.svg$).*)',
   ],
 };
 
@@ -24,28 +25,28 @@ export interface EdgeMiddlewareContext {
 export default function middleware(
   request: Request,
   context?: EdgeMiddlewareContext,
-): Response | undefined {
+): Response {
   const secret =
     typeof process !== 'undefined' ? process.env?.VERLUNA_CRAWL_SECRET?.trim() : undefined;
   if (!secret || typeof fetch !== 'function') {
-    return undefined;
+    return next();
   }
 
   let pathname: string;
   try {
     pathname = new URL(request.url).pathname;
   } catch {
-    return undefined;
+    return next();
   }
 
   if (!shouldInspectPath(pathname)) {
-    return undefined;
+    return next();
   }
 
   const userAgent = request.headers.get('user-agent') ?? '';
   const match = classifyCrawler(userAgent);
   if (!match) {
-    return undefined;
+    return next();
   }
 
   const country = request.headers.get('x-vercel-ip-country')?.trim() || undefined;
@@ -72,8 +73,8 @@ export default function middleware(
   if (typeof context?.waitUntil === 'function') {
     context.waitUntil(delivery);
   } else {
-    void delivery;
+    vercelWaitUntil(delivery);
   }
 
-  return undefined;
+  return next();
 }
