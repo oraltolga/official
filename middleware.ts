@@ -3,11 +3,12 @@ import {
   classifyCrawler,
   isKnownRoute,
   shouldInspectPath,
-} from './src/lib/crawler-classify';
+} from './src/lib/crawler-classify.js';
 
 export const CRAWL_ENDPOINT = 'https://api.verluna.de/api/public/crawl';
 
 export const config = {
+  runtime: 'nodejs',
   matcher: [
     '/((?!_astro/|images/|logos/|media/|avatars/|og/|favicon\\.svg$).*)',
   ],
