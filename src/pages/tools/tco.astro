@@ -1,14 +1,17 @@
 ---
+import MarketingHead from '../../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>12-Month CFO Cost Model | Verluna Labs</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <MarketingHead
+    title="12-Month CFO Cost Model | Verluna Labs"
+    description="38-tool B2B GTM stack audit comparing Clay, Apollo, ZoomInfo, Cognism, Salesloft, Outreach, Zapier, and agency retainers against a client-owned EU stack."
+    pathname="/tools/tco"
+    kind="tool"
+  />
   <style is:inline>
     :root {
       --bg-canvas: #F5F6F7;
@@ -402,7 +405,6 @@
     .labs-links a.active::after { bottom: -24px !important; }
     @media (max-width: 720px) { .labs-nav-in { padding: 0 16px !important; } }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
 
@@ -1112,6 +1114,7 @@
       S.activeTools.push({ id: 'custom_' + Date.now(), name: nm, sub: 'Custom GTM tool', color: '#475569', monthly: 500, maxMo: 15000 });
       searchQuery = '';
       searchOpen = false;
+      window.verlunaTrack?.('tco_stack_configure', { tool_count: S.activeTools.length, team_size: S.reps });
       render();
     }
 
@@ -1125,11 +1128,13 @@
       }
       searchQuery = '';
       searchOpen = false;
+      window.verlunaTrack?.('tco_stack_configure', { tool_count: S.activeTools.length, team_size: S.reps });
       render();
     }
 
     function removeTool(idx) {
       S.activeTools.splice(idx, 1);
+      window.verlunaTrack?.('tco_stack_configure', { tool_count: S.activeTools.length, team_size: S.reps });
       render();
     }
 
@@ -1154,6 +1159,7 @@
       S.region = seg.region;
       S.fteSalary = seg.fteSalary;
       S.agencyRetainer = seg.agencyRetainer;
+      window.verlunaTrack?.('tco_stack_configure', { tool_count: S.activeTools.length, team_size: S.reps });
       render();
     }
 
@@ -1177,6 +1183,15 @@
 
     function submitCfoPack() {
       if (!S.email || !S.email.includes('@')) return;
+      window.verlunaTrack?.('unlock_submit', {
+        tool_id: 'tco',
+        intent: 'cfo_pack',
+        crm: S.coreStack[0] || 'other',
+        reps: S.reps,
+        markets: S.markets,
+        icp_tier: S.reps === '0-1' ? 'anti_icp' : (S.coreStack.includes('salesforce') || S.coreStack.includes('pipedrive')) ? 'icp_legacy_crm' : 'icp_primary',
+        marketing_opt_in: Boolean(S.optIn),
+      });
       S.submitted = true;
       render();
     }
@@ -1219,6 +1234,7 @@
       a.href = canvas.toDataURL('image/png');
       a.download = 'verluna-labs-cfo-cost-model.png';
       a.click();
+      window.verlunaTrack?.('tco_export_png', { tool_count: S.activeTools.length });
     }
 
     /* ==================== MAIN RENDER ==================== */
@@ -1476,7 +1492,7 @@
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;">
                   <button type="button" class="btn btn-primary btn-sm" onclick="downloadTcoPng()">Download PNG Card</button>
                   <button type="button" class="btn btn-quiet btn-sm" onclick="copyHashLink()">${S.copiedHash ? 'Copied Private Link!' : 'Copy #hash Link'}</button>
-                  <button type="button" class="btn btn-quiet btn-sm" onclick="window.print()">Print 1-Page Memo</button>
+                  <button type="button" class="btn btn-quiet btn-sm" onclick="window.verlunaTrack?.('tco_print_a4',{tool_count:S.activeTools.length});window.print()">Print 1-Page Memo</button>
                 </div>
               </div>
 

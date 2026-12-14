@@ -1,14 +1,17 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Can Your Outbound Survive Europe? | Verluna Interactive Simulation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <MarketingHead
+    title="Can Your Outbound Survive Europe? | Verluna Interactive Simulation"
+    description="60-second interactive European B2B GTM compliance and deliverability simulation with an executive benchmark score card."
+    pathname="/survive-eu"
+    kind="tool"
+  />
   <style is:inline>
     :root {
       --bg-page: #F5F6F7;
@@ -580,7 +583,6 @@
     .labs-links a.active::after { bottom: -24px !important; }
     @media (max-width: 720px) { .labs-nav-in { padding: 0 16px !important; } }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
   <!-- Locked Single-Row Header -->
@@ -1725,6 +1727,7 @@
       stopAllTimers();
       state = createInitialState(selectedPlaybook);
       state.phase = 'playing';
+      window.verlunaTrack?.('game_start', { playbook: selectedPlaybook });
       startStopwatch();
       beginReadingPhase();
     }
@@ -1737,6 +1740,7 @@
       if (toIntro) {
         render(false);
       } else {
+        window.verlunaTrack?.('game_start', { playbook: selectedPlaybook, replay: true });
         startStopwatch();
         beginReadingPhase();
       }
@@ -1865,6 +1869,7 @@
       if (!isWc) {
         state.history.push({ qId: sc.id, title: sc.title, tier: ch.tier, log: ch.log, deltas: effDeltas });
       }
+      window.verlunaTrack?.('game_decision', { step: isWc ? 'wildcard' : state.qIndex + 1, choice: ch.tier });
 
       checkDeath();
       render(true);
@@ -1942,6 +1947,11 @@
         if (pbData.fastestClean === null || state.elapsed < pbData.fastestClean) pbData.fastestClean = state.elapsed;
       }
       savePB(pbData);
+      window.verlunaTrack?.('game_complete', {
+        outcome: rank.id,
+        legal_shield: state.legal,
+        domain_health: state.domain,
+      });
       render(false);
     }
 
@@ -2142,12 +2152,14 @@
       ctx.fillStyle = '#64748B'; ctx.font = '400 16px "IBM Plex Sans", sans-serif';
       ctx.fillText('Fixed-fee European GTM infrastructure built inside your HubSpot or Attio · Berlin, Germany', 92, 540);
       const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = 'verluna-survive-eu-scorecard.png'; a.click();
+      window.verlunaTrack?.('game_export_png', { outcome: rank.id });
     }
 
     function copyBlurb() {
       playTone('click');
       const rank = getRankInfo();
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(rank.caption).catch(() => {});
+      window.verlunaTrack?.('game_share_click', { outcome: rank.id });
       state.copied = true;
       render(false);
       clearTimeout(copyToastTimer);

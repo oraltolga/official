@@ -1,5 +1,18 @@
 {
   "framework": "astro",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/proof",
+      "destination": "/results",
+      "permanent": true
+    },
+    {
+      "source": "/scorecard",
+      "destination": "/tools/scope-builder",
+      "permanent": true
+    }
+  ]
 }

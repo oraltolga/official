@@ -1,52 +1,17 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pricing &amp; Commercial Terms | Verluna</title>
-  <meta name="description" content="Transparent fixed-fee European B2B GTM builds: EU Signal Engine (from EUR 3,800), Full GTM System (EUR 11,500), and Bespoke GTM Cockpit (EUR 14,500+). 50/50 milestone split, 100% client-owned." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "name": "Verluna European GTM Systems",
-        "provider": { "@type": "Organization", "name": "Verluna", "url": "https://verluna.de" },
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "3-Tier Additive GTM Ladder",
-          "itemListElement": [
-            { "@type": "Offer", "name": "EU Signal Engine (Q1 Founding Cohort)", "price": "3800", "priceCurrency": "EUR", "url": "https://verluna.de/tools/scope-builder#tier=signal_engine" },
-            { "@type": "Offer", "name": "Full GTM System", "price": "11500", "priceCurrency": "EUR", "url": "https://verluna.de/tools/scope-builder#tier=full_gtm" },
-            { "@type": "Offer", "name": "Bespoke GTM Cockpit", "price": "14500", "priceCurrency": "EUR", "url": "https://verluna.de/tools/scope-builder#tier=bespoke_cockpit" }
-          ]
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How does Verluna's 50/50 milestone payment work?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Clients pay 50% at kickoff (T-7) and the remaining 50% Net-7 only after all 5 objective acceptance criteria pass, including 0 duplicates on a 500-row burst test, fail-closed EU Tier-1 compliance gating, verified SPF/DKIM/DMARC, and full account ownership handover." }
-          },
-          {
-            "@type": "Question",
-            "name": "What ongoing monthly fees do clients pay after handover?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Zero mandatory retainer to Verluna. Clients pay direct infrastructure bills straight to their own n8n Cloud EU, data APIs, and mailbox hosts (typically EUR 250 to 450/month for EU Signal Engine). Optional Reliability Pass care (EUR 1,200/month) is pitched only at Day 30." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <MarketingHead
+    title="Pricing & Commercial Terms | Verluna"
+    description="Transparent fixed-fee European B2B GTM builds: EU Signal Engine (from EUR 3,800), Full GTM System (EUR 11,500), and Bespoke GTM Cockpit (EUR 14,500+). 50/50 milestone split, 100% client-owned."
+    pathname="/pricing"
+    kind="pricing"
+  />
   <style is:inline>
     :root {
       --bg-canvas: #F5F6F7;
@@ -487,7 +452,7 @@
                         `).join('')}
                       </ul>
                     </div>
-                    <a href="/tools/scope-builder#tier=${t.id}" class="btn ${t.featured ? 'btn-primary' : 'btn-quiet'}" style="width:100%;">Configure ${t.name} &rarr;</a>
+                    <a href="/tools/scope-builder#tier=${t.id}" class="btn ${t.featured ? 'btn-primary' : 'btn-quiet'}" style="width:100%;" data-track="pricing_tier_${t.id}" data-track-location="pricing_cards" onclick="window.verlunaTrack?.('pricing_tier_select',{tier:'${t.id}',cohort:'${cohort}'});">Configure ${t.name} &rarr;</a>
                   </div>
                 </div>
               `;
@@ -541,7 +506,7 @@
                 <h2 style="font-size:22px;font-weight:600;letter-spacing:-.02em;">What's Included in Each Plan</h2>
                 <p style="font-size:13.5px;color:var(--ink-2);margin-top:3px;">Each tier builds directly on top of the previous one. Move right as your European GTM volume scales.</p>
               </div>
-              <a href="/tools/tco" class="btn btn-quiet" style="padding:7px 13px;font-size:12.5px;">Compare vs. Hire or Agency (CFO Model) &rarr;</a>
+              <a href="/tools/tco" class="btn btn-quiet" style="padding:7px 13px;font-size:12.5px;" data-track="pricing_cfo_model" data-track-location="pricing_matrix">Compare vs. Hire or Agency (CFO Model) &rarr;</a>
             </div>
             <div class="menu-wrap">
               <table class="menu-tbl">

@@ -1,14 +1,17 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Verluna | Safe European Outbound, Owned by You in 28 Days</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <MarketingHead
+    title="Verluna | Safe European Outbound, Owned by You in 28 Days"
+    description="Fixed-fee European B2B GTM infrastructure built directly inside your own HubSpot, Attio, or Salesforce in 28 days. Engineered in Berlin, Germany around German UWG section 7 and EU GDPR."
+    pathname="/"
+    kind="home"
+  />
   <style is:inline>
     :root {
       --bg-page: #F5F6F7;
@@ -782,37 +785,6 @@
     }
 
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "name": "Verluna",
-        "url": "https://verluna.de",
-        "description": "Fixed-fee European B2B GTM infrastructure built directly inside your HubSpot, Attio, or Salesforce in 28 days. Engineered in Berlin, Germany around German UWG section 7 and EU GDPR.",
-        "address": { "@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE" },
-        "founder": { "@type": "Person", "name": "Tolga Oral" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much does Verluna EU Signal Engine cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "EU Signal Engine is a fixed-fee 28-day build priced at EUR 3,800 Netto for the Q1 Founding Cohort (or EUR 5,500 Netto Standard NDA), paid 50% upfront and 50% Net-7 on handover. Ongoing client-owned infrastructure costs approximately EUR 250 to 450 per month." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Verluna run cold email blasts in Germany, Austria, or Switzerland?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Verluna enforces a fail-closed 2-Tier European Legal Matrix. Strict Tier-1 opt-in countries (DE, AT, CH, NL, DK, NO) are routed to warm, inbound, and opt-in workflows under German UWG section 7, while Tier-2 markets (UK, SE, FI, IE, FR, US) support verified direct B2B outreach." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
     <!-- Locked Hybrid Header: Swiss-Light Main Nav + Dark LABS Pill with 2-Col Mega-Popover -->
@@ -926,8 +898,8 @@
       <h1 class="h1-display">Safe European outbound,<br class="br-desktop" /> owned by you in 28 days</h1>
       <p class="hero-lead">Skip the EUR 6,000/month retainer and the EUR 140,000 hire.<br class="br-desktop" /> Fixed-fee outbound built directly inside your HubSpot or Attio.</p>
       <div class="cta-row">
-        <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary">Scope Your EU Signal Engine</a>
-        <a href="/survive-eu" class="btn btn-quiet">Play Survive EU</a>
+        <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary" data-track="hero_scope_signal_engine" data-track-location="hero">Scope Your EU Signal Engine</a>
+        <a href="/survive-eu" class="btn btn-quiet" data-track="hero_play_survive_eu" data-track-location="hero">Play Survive EU</a>
       </div>
 
       <div class="ws-tabs" role="tablist" aria-label="Hero showcase tabs">
@@ -1344,7 +1316,7 @@
               <h2 class="h2-light">EU Signal Engine:<br class="br-desktop" /> installed inside your CRM in 28 days</h2>
               <p class="s3-lead">Deterministic, EU-safe outbound built inside your own HubSpot or Attio.<br class="br-desktop" /> You own the entire system. Zero retainer.</p>
             </div>
-            <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary btn-sm">Scope Your EU Signal Engine</a>
+            <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary btn-sm" data-track="mid_scope_signal_engine" data-track-location="architecture">Scope Your EU Signal Engine</a>
           </div>
           <div class="rail-stage">
             ${S3_WEEKS.map((wk, idx) => `<video id="s3-vid-${idx}" class="rail-vid${idx === s3aWeek ? ' active' : ''}" src="${wk.vid}" poster="${wk.poster}" loop muted playsinline preload="${idx === s3aWeek ? 'auto' : 'metadata'}" aria-label="${wk.title}"></video>`).join('')}
@@ -1449,8 +1421,8 @@
                 <p style="font-size:14.5px;color:var(--ink-2);margin-top:6px;">50% upfront, 50% Net-7 only after 5 objective acceptance checks pass. Built 100% inside your own CRM.</p>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="/pricing" class="btn btn-quiet">Compare Full Pricing &amp; Terms</a>
-                <a href="/tools/scope-builder" class="btn btn-primary">Configure Your Scope &rarr;</a>
+                <a href="/pricing" class="btn btn-quiet" data-track="home_compare_pricing" data-track-location="pricing_preview">Compare Full Pricing &amp; Terms</a>
+                <a href="/tools/scope-builder" class="btn btn-primary" data-track="home_configure_scope" data-track-location="pricing_preview">Configure Your Scope &rarr;</a>
               </div>
             </div>
 
@@ -1519,8 +1491,8 @@
                   <h2 class="h2-display" style="font-size:clamp(28px,3vw,36px);">Verify your stack<br class="br-desktop" /> before you spend a euro.</h2>
                   <p class="s2-lead" style="max-width:490px;margin-top:10px;">Principal-built inside your HubSpot or Attio in 21 to 28 days.<br class="br-desktop" /> 50% upfront at kickoff, 50% Net-7 only after all 5 checks pass.</p>
                   <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
-                    <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary">Scope Your EU Signal Engine</a>
-                    <a href="/survive-eu" class="btn" style="background:rgba(255,255,255,0.07);color:#FFFFFF;border-color:rgba(255,255,255,0.16);">Play Survive EU (60s Demo)</a>
+                    <a href="/tools/scope-builder#tier=signal_engine" class="btn btn-primary" data-track="bottom_scope_signal_engine" data-track-location="bottom_cta">Scope Your EU Signal Engine</a>
+                    <a href="/survive-eu" class="btn" style="background:rgba(255,255,255,0.07);color:#FFFFFF;border-color:rgba(255,255,255,0.16);" data-track="bottom_play_survive_eu" data-track-location="bottom_cta">Play Survive EU (60s Demo)</a>
                   </div>
                 </div>
 

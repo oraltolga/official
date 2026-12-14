@@ -1,14 +1,17 @@
 ---
+import MarketingHead from '../../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EU Signal Engine Scope Builder | Verluna Labs</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <MarketingHead
+    title="EU Signal Engine Scope Builder | Verluna Labs"
+    description="Interactive fixed-fee scope configurator with bespoke delivery Gantt chart and printable 1-page A4 executive SOW brief."
+    pathname="/tools/scope-builder"
+    kind="tool"
+  />
   <style is:inline>
     :root {
       --bg-canvas: #F5F6F7;
@@ -287,7 +290,6 @@
     .labs-links a.active::after { bottom: -24px !important; }
     @media (max-width: 720px) { .labs-nav-in { padding: 0 16px !important; } }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
 
@@ -675,7 +677,7 @@
                     const isSigFounding = k === 'signal_engine' && S.cohort === 'founding';
                     const displayFee = isSigFounding ? t.foundingFee : t.baseFee;
                     return `
-                      <button type="button" class="choice-card ${S.systemTier === k ? 'active' : ''}" onclick="S.systemTier='${k}';render();">
+                      <button type="button" class="choice-card ${S.systemTier === k ? 'active' : ''}" onclick="S.systemTier='${k}';window.verlunaTrack?.('scope_tier_select',{tier:'${k}',addon:S.addonLanding?'landing':S.addonCare?'care':'none'});render();">
                         <div>
                           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;">
                             <span class="tier-ico">${TIER_ICONS[k]}</span>
@@ -879,7 +881,7 @@
                 <div style="display:flex;flex-direction:column;gap:9px;">
                   <label class="addon-row ${S.addonLanding ? 'active' : ''}">
                     <div style="display:flex;gap:11px;align-items:center;">
-                      <input type="checkbox" ${S.addonLanding ? 'checked' : ''} onchange="S.addonLanding=this.checked;render();" />
+                      <input type="checkbox" ${S.addonLanding ? 'checked' : ''} onchange="S.addonLanding=this.checked;window.verlunaTrack?.('scope_tier_select',{tier:S.systemTier,addon:'landing'});render();" />
                       <span class="addon-ico">${ADDON_ICONS.landing}</span>
                       <div>
                         <div style="font-size:13px;font-weight:600;">Standalone Campaign Landing Page</div>
@@ -891,7 +893,7 @@
 
                   <label class="addon-row ${S.addonHoldout ? 'active' : ''}">
                     <div style="display:flex;gap:11px;align-items:center;">
-                      <input type="checkbox" ${S.addonHoldout ? 'checked' : ''} onchange="S.addonHoldout=this.checked;render();" />
+                      <input type="checkbox" ${S.addonHoldout ? 'checked' : ''} onchange="S.addonHoldout=this.checked;window.verlunaTrack?.('scope_tier_select',{tier:S.systemTier,addon:'holdout'});render();" />
                       <span class="addon-ico">${ADDON_ICONS.holdout}</span>
                       <div>
                         <div style="font-size:13px;font-weight:600;">10% SHA-256 Quiet-Control Holdout Tagging</div>
@@ -903,7 +905,7 @@
 
                   <label class="addon-row ${S.addonCare ? 'active' : ''}">
                     <div style="display:flex;gap:11px;align-items:center;">
-                      <input type="checkbox" ${S.addonCare ? 'checked' : ''} onchange="S.addonCare=this.checked;render();" />
+                      <input type="checkbox" ${S.addonCare ? 'checked' : ''} onchange="S.addonCare=this.checked;window.verlunaTrack?.('scope_tier_select',{tier:S.systemTier,addon:'care'});render();" />
                       <span class="addon-ico">${ADDON_ICONS.care}</span>
                       <div>
                         <div style="font-size:13px;font-weight:600;">Plan Post-Handover Reliability Pass</div>
@@ -955,7 +957,7 @@
                 </div>
 
                 <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-quiet btn-sm" style="flex:1;" onclick="window.print()">Print 1-Page A4 Brief</button>
+                  <button type="button" class="btn btn-quiet btn-sm" style="flex:1;" onclick="window.verlunaTrack?.('scope_print_sow',{tier:S.systemTier});window.print()">Print 1-Page A4 Brief</button>
                   <button type="button" class="btn btn-quiet btn-sm" style="flex:1;" onclick="copyHashLink()">${S.copiedHash ? 'Copied #hash Link!' : 'Copy Shareable Link'}</button>
                 </div>
 
@@ -979,6 +981,16 @@
 
     function submitScope() {
       if (!S.email || !S.email.includes('@')) return;
+      const q = calcQuote();
+      window.verlunaTrack?.('unlock_submit', {
+        tool_id: 'scope-builder',
+        intent: q.isAntiMarket || q.isAntiReps ? 'waitlist' : 'sow_request',
+        crm: S.crm,
+        reps: S.reps,
+        markets: S.markets,
+        icp_tier: q.isAntiMarket || q.isAntiReps ? 'anti_icp' : S.crm === 'legacy' ? 'icp_legacy_crm' : 'icp_primary',
+        marketing_opt_in: Boolean(S.optIn),
+      });
       S.submitted = true;
       render();
     }
