@@ -1,14 +1,17 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Verluna | Safe European Outbound, Owned by You in 28 Days</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <MarketingHead
+    title="Verluna | Safe European Outbound, Owned by You in 28 Days"
+    description="Fixed-fee European B2B GTM infrastructure built directly inside your own HubSpot, Attio, or Salesforce in 28 days. Engineered in Berlin, Germany around German UWG section 7 and EU GDPR."
+    pathname="/"
+    kind="home"
+  />
   <style is:inline>
     :root {
       --bg-page: #F5F6F7;
@@ -782,37 +785,6 @@
     }
 
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "name": "Verluna",
-        "url": "https://verluna.de",
-        "description": "Fixed-fee European B2B GTM infrastructure built directly inside your HubSpot, Attio, or Salesforce in 28 days. Engineered in Berlin, Germany around German UWG section 7 and EU GDPR.",
-        "address": { "@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE" },
-        "founder": { "@type": "Person", "name": "Tolga Oral" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much does Verluna EU Signal Engine cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "EU Signal Engine is a fixed-fee 28-day build priced at EUR 3,800 Netto for the Q1 Founding Cohort (or EUR 5,500 Netto Standard NDA), paid 50% upfront and 50% Net-7 on handover. Ongoing client-owned infrastructure costs approximately EUR 250 to 450 per month." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Verluna run cold email blasts in Germany, Austria, or Switzerland?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Verluna enforces a fail-closed 2-Tier European Legal Matrix. Strict Tier-1 opt-in countries (DE, AT, CH, NL, DK, NO) are routed to warm, inbound, and opt-in workflows under German UWG section 7, while Tier-2 markets (UK, SE, FI, IE, FR, US) support verified direct B2B outreach." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
     <!-- Locked Hybrid Header: Swiss-Light Main Nav + Dark LABS Pill with 2-Col Mega-Popover -->

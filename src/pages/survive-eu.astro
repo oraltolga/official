@@ -1,14 +1,17 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Can Your Outbound Survive Europe? | Verluna Interactive Simulation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <MarketingHead
+    title="Can Your Outbound Survive Europe? | Verluna Interactive Simulation"
+    description="60-second interactive European B2B GTM compliance and deliverability simulation with an executive benchmark score card."
+    pathname="/survive-eu"
+    kind="tool"
+  />
   <style is:inline>
     :root {
       --bg-page: #F5F6F7;
@@ -580,7 +583,6 @@
     .labs-links a.active::after { bottom: -24px !important; }
     @media (max-width: 720px) { .labs-nav-in { padding: 0 16px !important; } }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
   <!-- Locked Single-Row Header -->

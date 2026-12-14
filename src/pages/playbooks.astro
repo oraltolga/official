@@ -1,47 +1,17 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EU Playbooks &amp; Country Outreach Rule Map | Verluna</title>
-  <meta name="description" content="Interactive 12-country European B2B outreach compliance map (DE, AT, CH, NL, DK, NO, UK, SE, FI, IE, FR, US) and executive field guides on domain safety and CFO GTM economics." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "headline": "European B2B Outbound Playbooks: 12-Country Outreach Rule Map, Domain Isolation, and CFO Economics",
-        "description": "Interactive 12-country European B2B outreach compliance matrix and executive playbooks for CEOs, CFOs, and VPs of Sales.",
-        "author": { "@type": "Person", "name": "Tolga Oral" },
-        "publisher": { "@type": "Organization", "name": "Verluna", "url": "https://verluna.de" },
-        "datePublished": "2026-12-14",
-        "mainEntityOfPage": "https://verluna.de/playbooks"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is cold B2B email legal in Germany, Austria, and Switzerland?",
-            "acceptedAnswer": { "@type": "Answer", "text": "In Germany (UWG section 7), Austria (TKG 2021), and Switzerland (UWG), unsolicited B2B cold email generally requires prior express consent (opt-in). Verluna classifies DE, AT, CH, NL, DK, and NO as Tier-1 Strict Opt-In markets and routes them fail-closed to warm, inbound, event, and double opt-in workflows." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which European countries allow verified B2B cold outreach?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Tier-2 markets including the United Kingdom (PECR), Sweden, Finland, Ireland, and France (CNIL B2B guidance) generally permit relevant, role-matched B2B outreach when accompanied by clear opt-out mechanisms and accurate sender identification." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <MarketingHead
+    title="EU Playbooks & Country Outreach Rule Map | Verluna"
+    description="Interactive 12-country European B2B outreach compliance map (DE, AT, CH, NL, DK, NO, UK, SE, FI, IE, FR, US) and executive field guides on domain safety and CFO GTM economics."
+    pathname="/playbooks"
+    kind="playbooks"
+  />
   <style is:inline>
     :root {
       --bg-canvas: #F5F6F7;

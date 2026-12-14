@@ -1,16 +1,18 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Confirm Email Subscription | Verluna</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <MarketingHead
+    title="Confirm Email Subscription | Verluna"
+    description="SafeLinks-proof POST double opt-in confirmation page for Verluna email subscriptions."
+    pathname="/confirm"
+    kind="legal"
+    noindex={true}
+  />
   <style is:inline>
     :root {
       --bg-canvas: #F5F6F7; --ink-1: #11151C; --ink-2: #4A5464; --ink-3: #7A8496;

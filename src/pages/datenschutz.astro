@@ -1,16 +1,17 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Datenschutz (GDPR Art. 13) | Verluna</title>
-  <meta name="description" content="Privacy policy and GDPR Art. 13 controller disclosure for verluna.de, covering local browser tools, Cloudflare EU edge infrastructure, and Brevo SAS EU." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <MarketingHead
+    title="Datenschutz (GDPR Art. 13) | Verluna"
+    description="Privacy policy and GDPR Art. 13 controller disclosure for verluna.de, covering local browser tools, Vercel EU hosting (fra1), Cloudflare EU edge infrastructure, cookieless telemetry on api.verluna.de, and Brevo SAS EU."
+    pathname="/datenschutz"
+    kind="legal"
+  />
   <style is:inline>
     :root {
       --bg-canvas: #F5F6F7; --bg-surface: #FFFFFF; --bg-tint: #FAFBFD;
@@ -91,10 +92,12 @@
 
       <h2 id="avv">4. Auftragsverarbeiter &amp; Art. 28 DSGVO AVV</h2>
       <ul>
-        <li><strong style="color:var(--ink-1);">Cloudflare, Inc.</strong> (Workers, Turnstile, D1 EU, Queues, cookielose Web Analytics ohne Tracking-Cookies, Art. 28 DPA + DPF/SCCs).</li>
+        <li><strong style="color:var(--ink-1);">Vercel, Inc.</strong> (Statisches Website-Hosting in der EU-Region Frankfurt <code>fra1</code>, Art. 28 DPA + DPF/SCCs).</li>
+        <li><strong style="color:var(--ink-1);">Cloudflare, Inc.</strong> (Workers, Turnstile, D1 EU, Queues sowie First-Party-Telemetrie ueber <code>api.verluna.de</code>, Art. 28 DPA + DPF/SCCs).</li>
         <li><strong style="color:var(--ink-1);">Brevo SAS (Paris, EU)</strong> fuer den transaktionalen Versand ueber mail.verluna.de.</li>
         <li><strong style="color:var(--ink-1);">Notion Labs, Inc.</strong> (CRM-Synchronisation ausschliesslich bei bestaetigtem POST-DOI oder expliziter SOW-/Diagnose-Anfrage).</li>
       </ul>
+      <p style="margin-top:12px;"><strong style="color:var(--ink-1);">First-Party cookielose Web-Telemetrie (api.verluna.de):</strong> Zur aggregierten Reichweiten- und Fehleranalyse betreibt Verluna eine First-Party-Telemetrie ueber <code>api.verluna.de</code> auf Cloudflare Workers und Cloudflare D1 (EU-Jurisdiktion). Es werden weder Cookies noch <code>localStorage</code> oder <code>sessionStorage</code> eingesetzt und keine rohen IP-Adressen gespeichert. Aggregierte Tageswerte nutzen einen taeglich rotierenden und anschliessend verworfenen Zufalls-Salt (daily rotating salt). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an zuverlaessigem Betrieb und anonymer Reichweitenmessung ohne Cross-Site-Tracking). Opt-Out: Sie koennen der Messung jederzeit ueber die Do-Not-Track-Einstellung Ihres Browsers oder formlos per E-Mail an <a href="mailto:legal@verluna.de" class="lnk">legal@verluna.de</a> widersprechen.</p>
       <p style="margin-top:10px;">Fuer Kundenprojekte stellt Verluna standardmaessig eine vollstaendige Auftragsverarbeitungsvereinbarung nach Art. 28 DSGVO (AVV) bereit.</p>
 
       <h2>5. Ihre Rechte (Art. 15-21 DSGVO)</h2>

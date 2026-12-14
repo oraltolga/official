@@ -1,28 +1,17 @@
 ---
+import MarketingHead from '../components/MarketingHead.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Results &amp; Verifiable Benchmarks | Verluna</title>
-  <meta name="description" content="Verifiable European GTM engineering benchmarks: 0 duplicates on 500-row HubSpot & Attio bursts, 100% fail-closed Tier-1 EU legal gating, and before/after architecture teardowns." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Verluna Results & Verifiable European GTM Engineering Benchmarks",
-    "description": "Before vs. after European outbound stack teardown, HubSpot and Attio 500-row deduplication sandbox benchmarks, and the NonNocere conversion architecture study.",
-    "author": { "@type": "Person", "name": "Tolga Oral" },
-    "publisher": { "@type": "Organization", "name": "Verluna", "url": "https://verluna.de" },
-    "datePublished": "2026-12-14",
-    "mainEntityOfPage": "https://verluna.de/results"
-  }
-  </script>
+  <MarketingHead
+    title="Results & Verifiable Benchmarks | Verluna"
+    description="Verifiable European GTM engineering benchmarks: 0 duplicates on 500-row HubSpot & Attio bursts, 100% fail-closed Tier-1 EU legal gating, and before/after architecture teardowns."
+    pathname="/results"
+    kind="results"
+  />
   <style is:inline>
     :root {
       --bg-canvas: #F5F6F7;
