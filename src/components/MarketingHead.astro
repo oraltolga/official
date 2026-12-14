@@ -1,0 +1,78 @@
+---
+import '../styles/fonts.css';
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  buildCanonicalUrl,
+  buildPageJsonLd,
+  type SeoPageKind,
+} from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  pathname: string;
+  kind?: SeoPageKind;
+  noindex?: boolean;
+  ogImage?: string;
+  jsonLdExtra?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  pathname,
+  kind = 'legal',
+  noindex = false,
+  ogImage = DEFAULT_OG_IMAGE,
+  jsonLdExtra,
+} = Astro.props;
+
+const canonicalUrl = buildCanonicalUrl(pathname, Astro.site?.toString());
+const resolvedOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : `${SITE_URL}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+const ogType = kind === 'playbooks' || kind === 'results' ? 'article' : 'website';
+
+const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const bingVerification = import.meta.env.PUBLIC_BING_VERIFICATION;
+
+const jsonLdGraph = buildPageJsonLd(kind, {
+  title,
+  description,
+  pathname,
+  ogImage: resolvedOgImage,
+  extra: jsonLdExtra,
+});
+
+const serializedJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': jsonLdGraph,
+}).replace(/<\//g, '<\\/');
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+{gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+{bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+
+<meta property="og:site_name" content="Verluna" />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={resolvedOgImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedOgImage} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+<script type="application/ld+json" set:html={serializedJsonLd} />
