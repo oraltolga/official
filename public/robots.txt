@@ -1,18 +1,37 @@
 # Verluna robots.txt
-# https://verluna.com
+# https://verluna.de
 
 User-agent: *
 Allow: /
-
-# Sitemap
-Sitemap: https://verluna.com/sitemap.xml
-
-# Disallow API routes
 Disallow: /api/
+Disallow: /confirm
 
-# Allow search engines to crawl all public pages
+# Search Engines
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /confirm
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /confirm
+
+# AI Search Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /confirm
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /confirm
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /confirm
+
+# Sitemap
+Sitemap: https://verluna.de/sitemap-index.xml
