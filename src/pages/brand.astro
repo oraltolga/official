@@ -1,0 +1,382 @@
+---
+import MarketingHead from '../components/MarketingHead.astro';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <MarketingHead
+    title="Verluna Brand Kit | Official Identity System & Assets"
+    description="Official Verluna brand guidelines, production SVG marks, favicons, color tokens, and typography system for verluna.de."
+    pathname="/brand"
+    kind="legal"
+  />
+  <style is:inline>
+    :root {
+      --canvas: #F5F6F7;
+      --surface: #FFFFFF;
+      --surface-sub: #FAFBFD;
+      --strip: #ECEEF1;
+      --dark-1: #0F131C;
+      --dark-2: #111621;
+      --ink-1: #11151C;
+      --ink-2: #475160;
+      --ink-3: #6D7787;
+      --border: #E2E5EB;
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --blue: #1744B8;
+      --blue-soft: #EEF2FF;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--canvas);
+      color: var(--ink-1);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .topbar-nav { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+    .topbar-nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    .topbar-nav a:hover { color: var(--ink-1); }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 32px 96px;
+    }
+
+    .hero { max-width: 780px; margin-bottom: 52px; }
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.028em;
+      line-height: 1.1;
+      margin: 14px 0 16px;
+    }
+    .hero p { font-size: 16.5px; color: var(--ink-2); line-height: 1.6; }
+
+    .sec { margin-bottom: 60px; }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+    .sec-head h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; }
+    .sec-num { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .lockups-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px; }
+    .marks-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .asset-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .asset-stage {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .asset-stage.light { background: var(--surface); }
+    .asset-stage.limestone { background: var(--canvas); }
+    .asset-stage.dark { background: var(--dark-1); }
+    .asset-stage.split { background: linear-gradient(135deg, #F5F6F7 50%, #0F131C 50%); }
+
+    .asset-foot {
+      padding: 14px 18px;
+      background: var(--surface-sub);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .asset-foot strong { font-size: 13.5px; font-weight: 600; display: block; }
+    .asset-foot span { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+
+    .dl-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-1);
+      text-decoration: none;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .dl-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .colors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .swatch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .swatch:hover { border-color: var(--blue); }
+    .swatch-chip { height: 84px; border-bottom: 1px solid var(--border); }
+    .swatch-info { padding: 12px 14px; }
+    .swatch-info strong { font-size: 13.5px; font-weight: 600; display: block; }
+    .swatch-hex { font-family: var(--font-mono); font-size: 11.5px; color: var(--blue); display: block; margin: 2px 0 4px; }
+    .swatch-role { font-size: 11.5px; color: var(--ink-3); display: block; }
+
+    .type-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .type-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .type-sample { font-size: 34px; font-weight: 600; letter-spacing: -0.025em; margin: 10px 0 12px; }
+    .type-mono-sample { font-family: var(--font-mono); font-size: 26px; font-weight: 500; margin: 12px 0 16px; color: var(--blue); }
+
+    .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .rule-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .rule-card strong { font-size: 14px; font-weight: 600; display: block; margin-bottom: 6px; }
+    .rule-card p { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--dark-1);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 180ms ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .lockups-grid, .type-grid { grid-template-columns: 1fr; }
+      .marks-row, .colors-grid { grid-template-columns: repeat(2, 1fr); }
+      .rules-grid { grid-template-columns: 1fr; }
+      .topbar-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/" style="display:inline-flex;align-items:center;">
+        <img src="/brand/verluna-lockup-light.svg" alt="Verluna" height="22" />
+      </a>
+      <span class="pill">Brand Kit v3</span>
+    </div>
+    <nav class="topbar-nav" aria-label="Brand Kit Sections">
+      <a href="#logos">Logo System</a>
+      <a href="#colors">Color Tokens</a>
+      <a href="#typography">Typography</a>
+      <a href="#guardrails">Guardrails</a>
+      <a href="/">Back to verluna.de</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">Berlin, Germany · Swiss Precision Identity</span>
+      <h1>Verluna Brand Kit &amp; Production Assets</h1>
+      <p>
+        Official identity specifications for <strong>verluna.de</strong>. Built around the closed concentric
+        <strong>Eclipse Aperture Mark</strong> with a <strong>Prussian Signal Blue (#1744B8)</strong> focal core
+        paired with the <strong>VERLUNΛ</strong> geometric wordmark.
+      </p>
+    </section>
+
+    <section class="sec" id="logos">
+      <div class="sec-head">
+        <h2>Logo &amp; Lockup System</h2>
+        <span class="sec-num">01 / Pure-Path Production SVGs</span>
+      </div>
+
+      <div class="lockups-grid">
+        <div class="asset-card">
+          <div class="asset-stage light">
+            <img src="/brand/verluna-lockup-light.svg" alt="Verluna Primary Light Lockup" height="36" />
+          </div>
+          <div class="asset-foot">
+            <div><strong>Primary Lockup (Light)</strong><span>/brand/verluna-lockup-light.svg</span></div>
+            <a class="dl-btn" href="/brand/verluna-lockup-light.svg" download>Download SVG</a>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-stage dark">
+            <img src="/brand/verluna-lockup-dark.svg" alt="Verluna Primary Dark Lockup" height="36" />
+          </div>
+          <div class="asset-foot">
+            <div><strong>Primary Lockup (Dark)</strong><span>/brand/verluna-lockup-dark.svg</span></div>
+            <a class="dl-btn" href="/brand/verluna-lockup-dark.svg" download>Download SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="marks-row">
+        <div class="asset-card">
+          <div class="asset-stage limestone">
+            <img src="/brand/verluna-mark-light.svg" alt="Verluna Mark Light" width="60" height="60" />
+          </div>
+          <div class="asset-foot">
+            <div><strong>Mark Light</strong><span>verluna-mark-light.svg</span></div>
+            <a class="dl-btn" href="/brand/verluna-mark-light.svg" download>SVG</a>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-stage dark">
+            <img src="/brand/verluna-mark-dark.svg" alt="Verluna Mark Dark" width="60" height="60" />
+          </div>
+          <div class="asset-foot">
+            <div><strong>Mark Dark</strong><span>verluna-mark-dark.svg</span></div>
+            <a class="dl-btn" href="/brand/verluna-mark-dark.svg" download>SVG</a>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-stage light">
+            <img src="/brand/verluna-mark-mono.svg" alt="Verluna Mark Monochrome" width="60" height="60" />
+          </div>
+          <div class="asset-foot">
+            <div><strong>Monochrome</strong><span>verluna-mark-mono.svg</span></div>
+            <a class="dl-btn" href="/brand/verluna-mark-mono.svg" download>SVG</a>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-stage split">
+            <img src="/brand/verluna-favicon.svg" alt="Verluna Adaptive Favicon" width="48" height="48" />
+          </div>
+          <div class="asset-foot">
+            <div><strong>Adaptive Favicon</strong><span>/favicon.svg</span></div>
+            <a class="dl-btn" href="/brand/verluna-favicon.svg" download>SVG</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="colors">
+      <div class="sec-head">
+        <h2>Color Tokens (Click to Copy)</h2>
+        <span class="sec-num">02 / Swiss-Light + Dark Gallery</span>
+      </div>
+
+      <div class="colors-grid">
+        <div class="swatch" onclick="copyHex('#1744B8')">
+          <div class="swatch-chip" style="background:#1744B8;"></div>
+          <div class="swatch-info"><strong>Prussian Signal Blue</strong><span class="swatch-hex">#1744B8</span><span class="swatch-role">Mark core, primary CTAs</span></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#0F131C')">
+          <div class="swatch-chip" style="background:#0F131C;"></div>
+          <div class="swatch-info"><strong>Dark Gallery Slate</strong><span class="swatch-hex">#0F131C</span><span class="swatch-role">Contrast bands, dark footer</span></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#11151C')">
+          <div class="swatch-chip" style="background:#11151C;"></div>
+          <div class="swatch-info"><strong>Primary Ink</strong><span class="swatch-hex">#11151C</span><span class="swatch-role">Headings, light-surface logo</span></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#F5F6F7')">
+          <div class="swatch-chip" style="background:#F5F6F7;"></div>
+          <div class="swatch-info"><strong>Daylight Limestone</strong><span class="swatch-hex">#F5F6F7</span><span class="swatch-role">Primary page canvas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="typography">
+      <div class="sec-head">
+        <h2>Typography System</h2>
+        <span class="sec-num">03 / IBM Plex Sans &amp; Mono</span>
+      </div>
+
+      <div class="type-grid">
+        <div class="type-card">
+          <span class="pill">Primary UI &amp; Editorial</span>
+          <div class="type-sample">IBM Plex Sans</div>
+          <p style="font-size:14px;color:var(--ink-2);">Weights 400, 500, 600. Used for all headings, executive copy, cards, and navigation.</p>
+        </div>
+        <div class="type-card">
+          <span class="pill">Data &amp; Telemetry</span>
+          <div class="type-mono-sample">IBM Plex Mono</div>
+          <p style="font-size:14px;color:var(--ink-2);">Weights 400, 500, 600. Reserved for commercial badges, tabular euro figures, and DNS telemetry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="guardrails">
+      <div class="sec-head">
+        <h2>Usage &amp; Commercial Guardrails</h2>
+        <span class="sec-num">04 / Brand Standards</span>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <strong>Mark Clearspace</strong>
+          <p>Maintain clearspace equal to at least 25% of the Eclipse Mark diameter. Never rotate the eccentric rings or recolor the core outside #1744B8 or monochrome.</p>
+        </div>
+        <div class="rule-card">
+          <strong>Commercial Nomenclature</strong>
+          <p>Use EU Signal Engine, Full GTM System, Bespoke GTM Cockpit, Verluna Lab, and Reliability Pass across all public surfaces.</p>
+        </div>
+        <div class="rule-card">
+          <strong>Editorial Hygiene</strong>
+          <p>Zero em-dashes (U+2014) across all web copy, SOWs, and documentation. Executive C-level tone with zero agency fluff.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied</div>
+  <script is:inline>
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex);
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = 'Copied ' + hex;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1600);
+    }
+  </script>
+</body>
+</html>
