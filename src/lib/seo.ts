@@ -16,7 +16,7 @@ export interface SeoPageOptions {
 }
 
 export const SITE_URL = 'https://verluna.de';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og/verluna-og.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og/verluna-og-v3-dark.png`;
 
 const ORGANIZATION_REF = {
   '@type': 'Organization',

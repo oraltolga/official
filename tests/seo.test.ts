@@ -90,7 +90,7 @@ describe('SEO/GEO Metadata Helpers & MarketingHead', () => {
     expect(existsSync(headPath)).toBe(true);
 
     const source = readFileSync(headPath, 'utf-8');
-    expect(DEFAULT_OG_IMAGE).toBe('https://verluna.de/og/verluna-og.png');
+    expect(DEFAULT_OG_IMAGE).toBe('https://verluna.de/og/verluna-og-v3-dark.png');
     expect(source).toContain("import '../styles/fonts.css'");
     expect(source).toContain('rel="canonical"');
     expect(source).toContain('og:image');
@@ -103,8 +103,8 @@ describe('SEO/GEO Metadata Helpers & MarketingHead', () => {
     expect(source).not.toContain('\u2014');
   });
 
-  it('ships public/og/verluna-og.png as a valid 1200x630 PNG', () => {
-    const ogPath = resolve(root, 'public/og/verluna-og.png');
+  it('ships public/og/verluna-og-v3-dark.png as a valid 1200x630 PNG', () => {
+    const ogPath = resolve(root, 'public/og/verluna-og-v3-dark.png');
     expect(existsSync(ogPath)).toBe(true);
 
     const buf = readFileSync(ogPath);
