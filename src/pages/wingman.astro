@@ -1,0 +1,715 @@
+---
+import MarketingHead from '../components/MarketingHead.astro';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <MarketingHead
+    title="Wingman | Verluna Labs"
+    description="An open-source macOS meeting copilot from Verluna Labs that never speaks for you. On-device transcription, read-only connectors, hidden from screen share."
+    pathname="/wingman"
+    kind="tool"
+    ogImage="/media/wingman/brief.png"
+  />
+  <style is:inline>
+    :root {
+      --bg-page: #F5F6F7;
+      --bg-sheet: #FFFFFF;
+      --bg-strip: #ECEEF1;
+      --bg-dark: #0F131C;
+      --bg-dark-2: #151B28;
+      --bg-dark-3: #090C12;
+      --hairline: rgba(17, 21, 28, 0.085);
+      --hairline-strong: rgba(17, 21, 28, 0.16);
+      --dark-hairline: rgba(255, 255, 255, 0.09);
+      --dark-hairline-strong: rgba(255, 255, 255, 0.17);
+      --ink-1: #11151C;
+      --ink-2: #475160;
+      --ink-3: #6D7787;
+      --accent: #1744B8;
+      --accent-hover: #103496;
+      --accent-dark: #60A5FA;
+      --accent-dark-soft: #93C5FD;
+      --live: #22C55E;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      background: var(--bg-page);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { margin: 0; min-height: 100dvh; overflow-x: clip; background: var(--bg-page); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* ==================== UNIFIED VERLUNA LABS DARK HEADER ==================== */
+    .labs-nav {
+      position: sticky; top: 0; z-index: 60;
+      height: 66px; background: #0B0F17; border-bottom: 1px solid #232C3F;
+      contain: layout paint style;
+    }
+    .labs-nav-in {
+      max-width: 1180px; height: 100%; padding: 0 24px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .labs-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; }
+    .labs-wordmark { height: 17px; width: auto; fill: #FFFFFF; color: #FFFFFF; display: block; }
+    .labs-div { width: 1px; height: 20px; background: #2A354D; }
+    .labs-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px;
+      background: #15213B; border: 1px solid #263D6E;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+      letter-spacing: .1em; color: #93C5FD; text-transform: uppercase;
+    }
+    .labs-badge svg { width: 12px; height: 12px; }
+    .labs-links { display: flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 500; }
+    .labs-links a { color: #94A3B8; text-decoration: none; transition: color .14s ease; }
+    .labs-links a:hover { color: #FFFFFF; }
+    .labs-links a.active { color: #FFFFFF; position: relative; }
+    .labs-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -24px;
+      height: 2px; background: #60A5FA;
+    }
+    .labs-back {
+      font-size: 12px; color: #94A3B8 !important;
+      padding: 6px 11px; border-radius: 7px; border: 1px solid #253047; background: #121826;
+    }
+    .labs-back:hover { border-color: #3E4F73; color: #FFFFFF !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 22px; border-radius: 9px; font-size: 14px; font-weight: 500;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark-ghost { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; border-color: var(--dark-hairline-strong); }
+    .btn-dark-ghost:hover { background: rgba(255, 255, 255, 0.11); }
+    .btn-quiet { background: #FFFFFF; color: var(--ink-1); border-color: var(--hairline-strong); }
+    .btn-quiet:hover { background: var(--bg-strip); }
+
+    /* ==================== DARK COMMAND HERO (APPLE PRODUCT PRESENTATION) ==================== */
+    .hero-dark {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--dark-hairline);
+    }
+    .hero-head { max-width: 760px; }
+    .hero-lockup { height: 46px; width: auto; display: block; margin-bottom: 24px; }
+    .hero-dark h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.032em;
+      line-height: 1.06;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin-top: 20px;
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      color: #94A3B8;
+      line-height: 1.58;
+      max-width: 650px;
+    }
+    .hero-ctas {
+      margin-top: 28px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    }
+    .hero-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #64748B;
+      margin-left: 6px;
+    }
+
+    /* Hardware-staged Demo GIF */
+    .stage {
+      margin-top: 44px;
+      background: var(--bg-dark-3);
+      border-radius: 20px;
+      border: 1px solid var(--dark-hairline-strong);
+      overflow: hidden;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.45);
+    }
+    .stage-bar {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--dark-hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      color: #94A3B8; font-size: 12px;
+      background: #0D111A;
+    }
+    .stage-dots { display: flex; align-items: center; gap: 7px; }
+    .stage-dot { width: 10px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
+    .stage-media { padding: 20px; display: flex; justify-content: center; background: #090C12; }
+    .stage-media img {
+      width: 100%; max-width: 960px; height: auto; display: block;
+      border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stage-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--dark-hairline);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: #8B95A5; background: #0D111A;
+    }
+
+    /* Dark Spec Strip */
+    .specs-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .spec-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--dark-hairline);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 20px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em;
+    }
+    .spec-lbl { font-size: 13px; color: #94A3B8; margin-top: 4px; }
+
+    /* ==================== SWISS-LIGHT EDITORIAL SECTIONS ==================== */
+    .sec { padding: 72px 0; border-top: 1px solid var(--hairline); }
+    .sec-first { border-top: none; }
+    .sec-head { max-width: 680px; margin-bottom: 38px; }
+    .sec-head h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 600; letter-spacing: -0.028em; line-height: 1.12; color: var(--ink-1);
+    }
+    .sec-head p { margin-top: 12px; font-size: 16px; color: var(--ink-2); line-height: 1.6; }
+
+    /* Interactive Screen-Share Cloak */
+    .cloak-box {
+      background: var(--bg-dark);
+      color: #EDF2F8;
+      border-radius: 20px;
+      border: 1px solid rgba(17, 21, 28, 0.14);
+      overflow: hidden;
+    }
+    .cloak-top {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--dark-hairline);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .cloak-toggle {
+      display: inline-flex; background: #090C12; padding: 4px;
+      border-radius: 10px; border: 1px solid var(--dark-hairline); gap: 4px;
+    }
+    .cloak-btn {
+      background: transparent; border: none; color: #94A3B8;
+      font-size: 12.5px; font-weight: 500; padding: 7px 14px; border-radius: 7px;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .cloak-btn.active { background: var(--accent); color: #FFFFFF; }
+    .cloak-stage {
+      padding: 28px 24px; min-height: 290px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: #090C12;
+    }
+    .call-tiles {
+      width: 100%; max-width: 780px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; opacity: 0.65;
+    }
+    .call-tile {
+      background: #141925; border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px; padding: 14px; height: 92px;
+      display: flex; flex-direction: column; justify-content: space-between; font-size: 12px;
+    }
+    .island-float {
+      width: 100%; max-width: 620px; margin-top: -32px;
+      background: var(--bg-dark); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px; padding: 16px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      transition: opacity 240ms var(--ease), transform 240ms var(--ease);
+    }
+    .island-float.hidden-share { opacity: 0; transform: translateY(-8px) scale(0.98); pointer-events: none; }
+    .cloak-msg {
+      display: none; max-width: 540px; text-align: center;
+      padding: 16px 20px; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.18);
+      color: #CBD5E1; font-size: 13.5px;
+    }
+    .cloak-msg.show { display: block; }
+
+    /* Asymmetric Phase Rows */
+    .phase-list { display: flex; flex-direction: column; gap: 32px; }
+    .phase-row {
+      display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center;
+      background: var(--bg-sheet); border: 1px solid var(--hairline); border-radius: 18px; padding: 28px;
+    }
+    .phase-row.rev { grid-template-columns: 7fr 5fr; }
+    .phase-row.rev .phase-copy { order: 2; }
+    .phase-row.rev .phase-shot { order: 1; }
+    .phase-tag {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+      margin-bottom: 10px; display: inline-block;
+    }
+    .phase-copy h3 { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
+    .phase-copy p { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+    .phase-shot {
+      background: var(--bg-dark); border-radius: 14px; padding: 14px;
+      border: 1px solid rgba(17, 21, 28, 0.12);
+    }
+    .phase-shot img { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+    /* Privacy Principles */
+    .principles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .p-card {
+      background: var(--bg-sheet); border: 1px solid var(--hairline); border-radius: 16px; padding: 24px;
+    }
+    .p-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.015em; }
+    .p-card p { font-size: 14.5px; color: var(--ink-2); line-height: 1.58; }
+
+    /* Install */
+    .install-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: start; }
+    .code-card {
+      background: var(--bg-dark); color: #EDF2F8; border-radius: 16px;
+      border: 1px solid rgba(17, 21, 28, 0.14); overflow: hidden;
+    }
+    .code-head {
+      padding: 12px 18px; border-bottom: 1px solid var(--dark-hairline);
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #94A3B8;
+    }
+    .copy-btn {
+      background: #1B2333; color: #EDF2F8; border: 1px solid var(--dark-hairline);
+      border-radius: 7px; padding: 5px 11px; font-family: var(--font-mono); font-size: 11.5px;
+    }
+    .copy-btn:hover { border-color: var(--accent-dark); }
+    .code-card pre {
+      padding: 20px; overflow-x: auto; font-family: var(--font-mono);
+      font-size: 12.5px; line-height: 1.7; color: #E2E8F0;
+    }
+    .req-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 16px 0 22px; }
+    .req-list li { font-size: 14px; color: var(--ink-2); padding-left: 16px; position: relative; }
+    .req-list li::before {
+      content: ""; position: absolute; left: 0; top: 9px;
+      width: 6px; height: 6px; border-radius: 999px; background: var(--accent);
+    }
+
+    /* ==================== LOCKED DARK FOOTER (MATCHES VERLUNA LABS) ==================== */
+    .s5-band {
+      background: var(--bg-dark);
+      color: #EDF2F8;
+      padding: 56px 0 36px;
+      border-top: 1px solid var(--dark-hairline);
+    }
+    .ft-about {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--dark-hairline);
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;
+    }
+    .ft-about h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: #FFFFFF; }
+    .ft-about p { font-size: 14px; color: #94A3B8; max-width: 580px; margin-top: 6px; line-height: 1.6; }
+    .ft-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px;
+      padding: 36px 0 28px; border-bottom: 1px solid var(--dark-hairline);
+    }
+    .ft-col-h {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #64748B; margin-bottom: 12px;
+    }
+    .ft-links { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #CBD5E1; }
+    .ft-links a:hover { color: #FFFFFF; }
+    .ft-bottom {
+      padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12.5px; color: #64748B;
+    }
+
+    @media (max-width: 900px) {
+      .specs-strip { grid-template-columns: repeat(2, 1fr); }
+      .phase-row, .phase-row.rev, .install-grid { grid-template-columns: 1fr; }
+      .phase-row.rev .phase-copy, .phase-row.rev .phase-shot { order: initial; }
+      .principles-grid, .call-tiles { grid-template-columns: 1fr; }
+      .ft-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .labs-links { display: none; }
+      .labs-nav-in { padding: 0 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .island-float, .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Unified Verluna Labs Dark Header -->
+  <header class="labs-nav">
+    <div class="labs-nav-in">
+      <a class="labs-brand" href="/" aria-label="Verluna Labs Home">
+        <svg class="labs-wordmark" viewBox="52 241 738 113" fill="currentColor" aria-hidden="true">
+          <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+          <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+          <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+          <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+          <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+          <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+          <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+        </svg>
+        <span class="labs-div"></span>
+        <span class="labs-badge">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 2.5h4M7 2.5v3.8L3.6 12.2a1 1 0 0 0 .87 1.5h7.06a1 1 0 0 0 .87-1.5L9 6.3V2.5"/>
+            <path d="M5.3 10.5h5.4"/>
+          </svg>
+          LABS
+        </span>
+      </a>
+      <nav class="labs-links" aria-label="Verluna Labs tools">
+        <a href="/" class="labs-back">&larr; Main Site</a>
+        <a href="/wingman" class="active">Wingman</a>
+        <a href="/survive-eu">Survive EU</a>
+        <a href="/tools/preflight">Inbox Check</a>
+        <a href="/tools/tco">CFO Cost Model</a>
+        <a href="/tools/scope-builder">Scope Builder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dark Command Hero -->
+    <section class="hero-dark">
+      <div class="container">
+        <div class="hero-head">
+          <img class="hero-lockup" src="/brand/wingman-lockup-dark.svg" alt="Wingman by Verluna Labs" />
+          <h1>A meeting copilot for macOS that never speaks for you.</h1>
+          <p class="hero-sub">
+            Prepares your brief 10 minutes before the call, puts the sourced answer on screen when you are asked, and writes your actions after. Transcription runs on your Mac. Your notes stay on your Mac.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#install">Quick start (5 min)</a>
+            <a class="btn btn-dark-ghost" href="https://github.com/verluna/wingman" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <span class="hero-meta">macOS 14.4+ · Apache-2.0 · Open source</span>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-bar">
+            <div class="stage-dots">
+              <span class="stage-dot"></span>
+              <span class="stage-dot"></span>
+              <span class="stage-dot"></span>
+            </div>
+            <span class="mono">Wingman.app · 127.0.0.1</span>
+            <span class="mono">On-device ASR</span>
+          </div>
+          <div class="stage-media">
+            <img src="/media/wingman/wingman-demo.gif" alt="Wingman demo showing pre-meeting brief, live question detection, sourced answer, and post-meeting recap" />
+          </div>
+          <div class="stage-foot">
+            <span>Pre-meeting brief, live question, sourced answer, and local recap.</span>
+            <span class="mono">Fictional demo pack: Acme Robotics</span>
+          </div>
+        </div>
+
+        <div class="specs-strip">
+          <div class="spec-item">
+            <div class="spec-val">0 bots</div>
+            <div class="spec-lbl">Nothing joins your Zoom, Meet, or Teams call</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">~0.6 s</div>
+            <div class="spec-lbl">First words on simple questions via ⌥Space</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">~$0.25</div>
+            <div class="spec-lbl">Typical Claude API cost per meeting</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">100% local</div>
+            <div class="spec-lbl">On-device speech recognition and SQLite index</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen-Share Cloak -->
+    <section class="sec sec-first" id="cloak">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Invisible on screen share. Quiet until you are asked.</h2>
+          <p>
+            Wingman renders as a non-activating macOS panel with <code>NSWindow.sharingType = .none</code>. Even when you share your entire display, only you see the Island.
+          </p>
+        </div>
+
+        <div class="cloak-box">
+          <div class="cloak-top">
+            <span class="mono" style="font-size:12px;color:#94A3B8;">Interactive preview · NSWindow.sharingType = .none</span>
+            <div class="cloak-toggle" role="tablist" aria-label="Screen share visibility">
+              <button type="button" id="cloak-you" class="cloak-btn active" onclick="toggleCloak(false)">What you see (Your Mac)</button>
+              <button type="button" id="cloak-them" class="cloak-btn" onclick="toggleCloak(true)">What they see (Screen share)</button>
+            </div>
+          </div>
+          <div class="cloak-stage">
+            <div class="call-tiles" aria-hidden="true">
+              <div class="call-tile">
+                <span class="mono" style="font-size:10px;color:#64748B;">SPEAKING</span>
+                <span style="color:#E2E8F0;font-weight:500;">Maya Chen (Acme Robotics)</span>
+              </div>
+              <div class="call-tile">
+                <span class="mono" style="font-size:10px;color:#64748B;">MUTED</span>
+                <span style="color:#94A3B8;">Alex Romero</span>
+              </div>
+              <div class="call-tile">
+                <span class="mono" style="font-size:10px;color:#64748B;">SHARING SCREEN</span>
+                <span style="color:#94A3B8;">Q3 Pilot Scope v2</span>
+              </div>
+            </div>
+
+            <div id="cloak-island" class="island-float">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#22C55E;">
+                  <span style="width:7px;height:7px;border-radius:999px;background:#22C55E;display:inline-block;"></span>
+                  <span>You were asked</span>
+                  <span class="mono" style="color:#64748B;font-weight:400;">14:22</span>
+                </div>
+                <span class="mono" style="font-size:11px;color:#94A3B8;">Brief · Say it · Deep</span>
+              </div>
+              <p style="font-size:13.5px;color:#EDF2F8;line-height:1.55;">
+                Alex confirmed a 4-week hardware lead time on Oct 12 in #acme-pilot, conditional on signed scope by Friday. Firmware calibration runs in parallel during week 3.
+              </p>
+              <div class="mono" style="font-size:11px;color:#64748B;margin-top:10px;">3 local sources · Slack, Past Meeting, Drive</div>
+            </div>
+
+            <div id="cloak-msg" class="cloak-msg">
+              <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">Nothing on their screen.</strong>
+              No meeting bot in the participant list. No floating overlay on your shared display.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Phases -->
+    <section class="sec" id="phases">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Before, during, and after the call.</h2>
+          <p>
+            One local service indexes your tools into SQLite on your disk. One menu-bar app surfaces only what matters at each stage of the meeting.
+          </p>
+        </div>
+
+        <div class="phase-list">
+          <div class="phase-row">
+            <div class="phase-copy">
+              <span class="phase-tag">Before · T-10 min</span>
+              <h3>One-screen brief before you join</h3>
+              <p>
+                Ten minutes before a meeting starts, Wingman builds a focused brief from the calendar invite, linked docs, recent chat threads, and past meetings with the same attendees: purpose, your stake, points to raise, and likely questions with answers already precomputed.
+              </p>
+            </div>
+            <div class="phase-shot">
+              <img src="/media/wingman/brief.png" alt="Wingman pre-meeting brief card using Acme Robotics demo data" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="phase-row rev">
+            <div class="phase-copy">
+              <span class="phase-tag">During · Pull first</span>
+              <h3>Quiet until you are asked</h3>
+              <p>
+                Listens on-device via FluidAudio Parakeet. When someone asks you a question, the sourced answer is already on screen with three depths: Brief, Say it, or Deep. Press ⌥Space anywhere to ask your own memory across meetings, Slack, Jira, GitLab, Drive, Confluence, and Gmail.
+              </p>
+            </div>
+            <div class="phase-shot">
+              <img src="/media/wingman/asked-answer.png" alt="Wingman live question answer with local sources and depth switcher" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="phase-row">
+            <div class="phase-copy">
+              <span class="phase-tag">After · Local recap</span>
+              <h3>Your actions on the clipboard, nothing posted</h3>
+              <p>
+                When the meeting lands, Wingman lists decisions, your actions with a one-click Copy draft button, others' actions, and every question asked to you. State is saved locally for the next meeting with the same group. Nothing is sent or posted anywhere.
+              </p>
+            </div>
+            <div class="phase-shot">
+              <img src="/media/wingman/recap.png" alt="Wingman post-meeting recap with decisions and copyable action drafts" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Principles -->
+    <section class="sec" id="privacy">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Built for confidential meetings.</h2>
+          <p>
+            No third-party SaaS server holds your OAuth tokens, transcripts, or index.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <div class="p-card">
+            <h3>Pull first</h3>
+            <p>You ask, it answers. Wingman only pushes when someone asks you a question or a prepared topic from your brief comes up. Otherwise it stays collapsed and quiet.</p>
+          </div>
+          <div class="p-card">
+            <h3>Local first</h3>
+            <p>Audio is transcribed on-device and never stored or uploaded. Your index is SQLite with BM25 and local embeddings on your own disk. Only the question and top snippets go to your Claude API key.</p>
+          </div>
+          <div class="p-card">
+            <h3>Read-only on every source</h3>
+            <p>Wingman uses read-only scopes for Calendar, Drive, Gmail, Slack, Jira, Confluence, and GitLab. It never writes to a channel, sends an email, or edits a ticket.</p>
+          </div>
+          <div class="p-card">
+            <h3>Strict profile isolation</h3>
+            <p>Work and personal profiles run in separate stores, services, ports, and macOS Keychain items. Your calendar routes which profile is active, and stores never cross.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="sec" id="install">
+      <div class="container">
+        <div class="install-grid">
+          <div>
+            <div class="sec-head" style="margin-bottom:16px;">
+              <h2>Try the demo in 5 minutes.</h2>
+              <p>Run Wingman against the fictional Acme Robotics demo pack first, with no account connections required.</p>
+            </div>
+            <ul class="req-list">
+              <li>macOS 14.4 or later (Apple Silicon recommended)</li>
+              <li>Xcode command-line tools and <code>uv</code></li>
+              <li>Your own Claude API key (stored in Keychain or 0600 file)</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-primary" href="https://github.com/verluna/wingman" target="_blank" rel="noopener noreferrer">Open on GitHub</a>
+              <a class="btn btn-quiet" href="https://github.com/verluna/wingman/blob/main/docs/install.md" target="_blank" rel="noopener noreferrer">Full install guide</a>
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span class="mono">Quick start (demo pack)</span>
+              <button type="button" class="copy-btn" id="copy-cmd" onclick="copyInstall()">Copy</button>
+            </div>
+            <pre id="install-pre">git clone https://github.com/verluna/wingman &amp;&amp; cd wingman
+uv sync
+python3 examples/demo-pack/make_demo_store.py
+.venv/bin/python wingmand/ask_service.py --profile examples/demo-pack/profile.json --port 8799 &amp;
+cd app/WingmanPanel &amp;&amp; swift build -c release
+WINGMAN_PORT=8799 .build/release/WingmanPanel --demo-tour</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Locked Dark Footer (Matches Verluna Labs) -->
+  <footer class="s5-band">
+    <div class="container">
+      <div class="ft-about">
+        <div>
+          <h2>Built by Verluna Labs in Berlin.</h2>
+          <p>
+            Verluna is a GTM Engineering consultancy in Berlin building fixed-fee, owned European revenue infrastructure inside your own HubSpot, Attio, or Salesforce. Wingman is our open-source local-first tool for running high-context meetings without bots.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="/">Explore Verluna</a>
+      </div>
+
+      <div class="ft-grid">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:9px;color:#FFFFFF;">
+            <svg style="width:22px;height:22px;display:block;flex-shrink:0;color:#FFFFFF;" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M50 6 A44 44 0 1 0 50 94 A44 44 0 1 0 50 6 Z M57 17.5 A32.5 32.5 0 1 1 57 82.5 A32.5 32.5 0 1 1 57 17.5 Z"/><path fill="currentColor" d="M34.17 31.88 A26.5 26.5 0 1 1 34.17 68.12 A22.5 22.5 0 1 0 34.17 31.88 Z"/><circle cx="48.5" cy="50" r="11.5" fill="#1744B8"/></svg>
+            <svg style="height:15px;width:auto;display:block;color:#FFFFFF;" viewBox="52 241 738 113" fill="currentColor" aria-label="Verluna">
+              <path d="M112.78,313.4l28.17-70.04h25.58l-44.92,106.58H98.46L53.7,243.36h31.82L112.78,313.4z"/>
+              <path d="M256.05,263.91h-57.1v21.47h41.87v19.79h-41.87v24.21h59.84v20.56h-88.92V243.36h86.18V263.91z"/>
+              <path d="M267.32,243.36H327c24.21,0,38.22,14.47,38.22,35.02c0,13.7-7.46,24.67-18.73,30.45l22.54,41.11h-33.04l-18.88-36.54H296.4v36.54h-29.08V243.36z M335.38,278.38c0-10.2-6.7-14.92-16.6-14.92H296.4v29.84h22.38C328.68,293.3,335.38,288.58,335.38,278.38z"/>
+              <path d="M375.57,243.36h29.08v86.03h54.21v20.56h-83.29V243.36z"/>
+              <path d="M509.56,351.92c-32.58,0-50.55-16.6-50.55-49.49v-59.08h29.08v62.58c0,18.42,8.98,24.97,22.69,24.97c13.7,0,23.3-6.55,23.3-26.49v-61.06h23.91v60.6C558.13,332.73,541.99,351.92,509.56,351.92z"/>
+              <path d="M571.07,243.36h21.16L644.46,300v-56.64h23.91v106.58h-16.9l-56.49-60.3v60.3h-23.91V243.36z"/>
+              <polygon points="740.38,243.36 719.22,243.36 671.25,349.94 697.59,349.94 713.3,312.15 713.51,312.15 726.98,280.2 740.46,312.15 740.63,312.15 756.37,349.94 788.19,349.94"/>
+            </svg>
+          </div>
+          <p style="font-size:12.5px;color:#94A3B8;margin-top:12px;max-width:280px;line-height:1.5;">Fixed-fee European GTM infrastructure built inside your own HubSpot or Attio. Engineered in Berlin, Germany.</p>
+        </div>
+        <div>
+          <div class="ft-col-h">Systems</div>
+          <ul class="ft-links">
+            <li><a href="/#pricing">EU Signal Engine</a></li>
+            <li><a href="/#pricing">Full GTM System</a></li>
+            <li><a href="/#pricing">Bespoke GTM Cockpit</a></li>
+            <li><a href="/#pricing">Reliability Pass</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-col-h">Verluna Labs</div>
+          <ul class="ft-links">
+            <li><a href="/wingman">Wingman (macOS)</a></li>
+            <li><a href="/survive-eu">Survive EU (Demo)</a></li>
+            <li><a href="/tools/preflight">Company Inbox Health Check</a></li>
+            <li><a href="/tools/tco">12-Month CFO Cost Model</a></li>
+            <li><a href="/tools/scope-builder">EU Signal Engine Scope Builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-col-h">Legal &amp; Trust</div>
+          <ul class="ft-links">
+            <li><a href="/impressum">Impressum (§ 5 DDG)</a></li>
+            <li><a href="/datenschutz">Datenschutz (DSGVO)</a></li>
+            <li><a href="/datenschutz#avv">Art. 28 GDPR AVV</a></li>
+            <li><a href="/brand">Brand Kit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ft-bottom">
+        <span>&copy; 2026 Verluna, Berlin, Germany.</span>
+        <span>Open-source macOS meeting copilot · Apache-2.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    function toggleCloak(hidden) {
+      const island = document.getElementById('cloak-island');
+      const msg = document.getElementById('cloak-msg');
+      const btnYou = document.getElementById('cloak-you');
+      const btnThem = document.getElementById('cloak-them');
+      if (!island || !msg || !btnYou || !btnThem) return;
+      island.classList.toggle('hidden-share', hidden);
+      msg.classList.toggle('show', hidden);
+      btnYou.classList.toggle('active', !hidden);
+      btnThem.classList.toggle('active', hidden);
+    }
+
+    function copyInstall() {
+      const pre = document.getElementById('install-pre');
+      const btn = document.getElementById('copy-cmd');
+      if (!pre || !btn) return;
+      navigator.clipboard?.writeText(pre.textContent || '');
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+    }
+  </script>
+</body>
+</html>
