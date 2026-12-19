@@ -158,9 +158,11 @@ import MarketingHead from '../components/MarketingHead.astro';
     .stage-dots { display: flex; align-items: center; gap: 7px; }
     .stage-dot { width: 10px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
     .stage-media { padding: 20px; display: flex; justify-content: center; background: #090C12; }
-    .stage-media img {
+    .stage-media img,
+    .stage-media video {
       width: 100%; max-width: 960px; height: auto; display: block;
       border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0F131C;
     }
     .stage-foot {
       padding: 12px 20px;
@@ -415,10 +417,12 @@ import MarketingHead from '../components/MarketingHead.astro';
             <span class="mono">On-device ASR</span>
           </div>
           <div class="stage-media">
-            <img src="/media/wingman/wingman-demo.gif" alt="Wingman demo showing pre-meeting brief, live question detection, sourced answer, and post-meeting recap" />
+            <video controls playsinline preload="metadata" poster="/media/wingman/wingman-launch-poster.jpg">
+              <source src="/media/wingman/wingman-launch-film.mp4" type="video/mp4" />
+            </video>
           </div>
           <div class="stage-foot">
-            <span>Pre-meeting brief, live question, sourced answer, and local recap.</span>
+            <span>Launch film with sound: connectors, document drop, full brief, live question, screen-share cloak, and recap.</span>
             <span class="mono">Fictional demo pack: Acme Robotics</span>
           </div>
         </div>
