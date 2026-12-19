@@ -139,36 +139,14 @@ import MarketingHead from '../components/MarketingHead.astro';
       margin-left: 6px;
     }
 
-    /* Hardware-staged Demo GIF */
-    .stage {
-      margin-top: 44px;
+    /* Launch Film */
+    .hero-video {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: 40px;
+      border-radius: 12px;
       background: var(--bg-dark-3);
-      border-radius: 20px;
-      border: 1px solid var(--dark-hairline-strong);
-      overflow: hidden;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.45);
-    }
-    .stage-bar {
-      padding: 13px 20px;
-      border-bottom: 1px solid var(--dark-hairline);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      color: #94A3B8; font-size: 12px;
-      background: #0D111A;
-    }
-    .stage-dots { display: flex; align-items: center; gap: 7px; }
-    .stage-dot { width: 10px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
-    .stage-media { padding: 20px; display: flex; justify-content: center; background: #090C12; }
-    .stage-media img,
-    .stage-media video {
-      width: 100%; max-width: 960px; height: auto; display: block;
-      border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);
-      background: #0F131C;
-    }
-    .stage-foot {
-      padding: 12px 20px;
-      border-top: 1px solid var(--dark-hairline);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 12px; color: #8B95A5; background: #0D111A;
     }
 
     /* Dark Spec Strip */
@@ -406,26 +384,9 @@ import MarketingHead from '../components/MarketingHead.astro';
           </div>
         </div>
 
-        <div class="stage">
-          <div class="stage-bar">
-            <div class="stage-dots">
-              <span class="stage-dot"></span>
-              <span class="stage-dot"></span>
-              <span class="stage-dot"></span>
-            </div>
-            <span class="mono">Wingman.app · 127.0.0.1</span>
-            <span class="mono">On-device ASR</span>
-          </div>
-          <div class="stage-media">
-            <video controls playsinline preload="metadata" poster="/media/wingman/wingman-launch-poster.jpg">
-              <source src="/media/wingman/wingman-launch-film.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="stage-foot">
-            <span>Launch film with sound: connectors, document drop, full brief, live question, screen-share cloak, and recap.</span>
-            <span class="mono">Fictional demo pack: Acme Robotics</span>
-          </div>
-        </div>
+        <video class="hero-video" controls playsinline preload="metadata" poster="/media/wingman/wingman-launch-poster.jpg">
+          <source src="/media/wingman/wingman-launch-film.mp4" type="video/mp4" />
+        </video>
 
         <div class="specs-strip">
           <div class="spec-item">
