@@ -8,7 +8,7 @@ import MarketingHead from '../components/MarketingHead.astro';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <MarketingHead
     title="Wingman | Verluna Labs"
-    description="An open-source macOS meeting copilot from Verluna Labs that never speaks for you. On-device transcription, read-only connectors, hidden from screen share."
+    description="An open-source macOS meeting copilot from Verluna Labs that never speaks for you. On-device transcription, Claude-powered local retrieval, read-only connectors, hidden from screen share."
     pathname="/wingman"
     kind="tool"
     ogImage="/media/wingman/brief.png"
@@ -51,6 +51,13 @@ import MarketingHead from '../components/MarketingHead.astro';
     body { margin: 0; min-height: 100dvh; overflow-x: clip; background: var(--bg-page); }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: rgba(17, 21, 28, 0.06);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
     :focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
@@ -104,11 +111,11 @@ import MarketingHead from '../components/MarketingHead.astro';
     .btn-quiet { background: #FFFFFF; color: var(--ink-1); border-color: var(--hairline-strong); }
     .btn-quiet:hover { background: var(--bg-strip); }
 
-    /* ==================== DARK COMMAND HERO (APPLE PRODUCT PRESENTATION) ==================== */
+    /* ==================== DARK COMMAND HERO ==================== */
     .hero-dark {
       background: var(--bg-dark);
       color: #FFFFFF;
-      padding: 64px 0 72px;
+      padding: 60px 0 68px;
       border-bottom: 1px solid var(--dark-hairline);
     }
     .hero-head { max-width: 760px; }
@@ -139,7 +146,7 @@ import MarketingHead from '../components/MarketingHead.astro';
       margin-left: 6px;
     }
 
-    /* Launch Film */
+    /* Frameless Launch Film */
     .hero-video {
       width: 100%;
       height: auto;
@@ -171,18 +178,115 @@ import MarketingHead from '../components/MarketingHead.astro';
     /* ==================== SWISS-LIGHT EDITORIAL SECTIONS ==================== */
     .sec { padding: 72px 0; border-top: 1px solid var(--hairline); }
     .sec-first { border-top: none; }
-    .sec-head { max-width: 680px; margin-bottom: 38px; }
+    .sec-head { max-width: 680px; margin-bottom: 36px; }
+    .sec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px; display: inline-block;
+    }
     .sec-head h2 {
       font-size: clamp(26px, 3.2vw, 36px);
       font-weight: 600; letter-spacing: -0.028em; line-height: 1.12; color: var(--ink-1);
     }
     .sec-head p { margin-top: 12px; font-size: 16px; color: var(--ink-2); line-height: 1.6; }
 
-    /* Interactive Screen-Share Cloak */
+    /* Sales & GTM 3-Column Value Grid */
+    .gtm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .gtm-card {
+      background: var(--bg-sheet);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .gtm-num {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      color: var(--accent); letter-spacing: 0.05em;
+    }
+    .gtm-card h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.25; }
+    .gtm-card p { font-size: 14.5px; color: var(--ink-2); line-height: 1.58; }
+
+    /* Clean Asymmetric Phase Rows (No Frame-over-Frame) */
+    .phase-list { display: flex; flex-direction: column; gap: 48px; }
+    .phase-row {
+      display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center;
+    }
+    .phase-row.rev { grid-template-columns: 7fr 5fr; }
+    .phase-row.rev .phase-copy { order: 2; }
+    .phase-row.rev .phase-shot { order: 1; }
+    .phase-tag {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+      margin-bottom: 10px; display: inline-block;
+    }
+    .phase-copy h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.022em; line-height: 1.18; margin-bottom: 12px; }
+    .phase-copy p { font-size: 15px; color: var(--ink-2); line-height: 1.62; }
+    .phase-bullets {
+      list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .phase-bullets li {
+      font-size: 13.5px; color: var(--ink-2); padding-left: 16px; position: relative;
+    }
+    .phase-bullets li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 5px; height: 5px; border-radius: 999px; background: var(--accent);
+    }
+    .phase-shot {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .phase-shot img {
+      width: 100%; height: auto; display: block;
+      filter: drop-shadow(0 18px 36px rgba(15, 19, 28, 0.16));
+    }
+
+    /* Technical Architecture, Claude & Privacy */
+    .arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 24px; }
+    .arch-card {
+      background: var(--bg-sheet); border: 1px solid var(--hairline); border-radius: 16px; padding: 26px;
+    }
+    .arch-card h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.018em; margin-bottom: 10px; }
+    .arch-card p { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+
+    .model-table {
+      width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px;
+    }
+    .model-table th {
+      text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3);
+      padding: 8px 0; border-bottom: 1px solid var(--hairline-strong);
+    }
+    .model-table td {
+      padding: 9px 0; border-bottom: 1px solid var(--hairline); color: var(--ink-2); vertical-align: top;
+    }
+    .model-table tr:last-child td { border-bottom: none; }
+    .model-table td:first-child { font-weight: 500; color: var(--ink-1); padding-right: 12px; }
+
+    .boundary-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .boundary-list li {
+      font-size: 13.5px; color: var(--ink-2); line-height: 1.5;
+      padding: 10px 12px; border-radius: 10px; background: var(--bg-page);
+      border: 1px solid var(--hairline);
+    }
+    .boundary-list strong { color: var(--ink-1); display: block; font-size: 13px; margin-bottom: 2px; }
+
+    /* Connectors + Settings Row */
+    .conn-row {
+      display: grid; grid-template-columns: 6fr 6fr; gap: 36px; align-items: center;
+      margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--hairline);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .pill {
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-2);
+      background: var(--bg-sheet); border: 1px solid var(--hairline-strong);
+      padding: 4px 10px; border-radius: 7px;
+    }
+
+    /* Compact Screen-Share Cloak */
     .cloak-box {
+      margin-top: 40px;
       background: var(--bg-dark);
       color: #EDF2F8;
-      border-radius: 20px;
+      border-radius: 18px;
       border: 1px solid rgba(17, 21, 28, 0.14);
       overflow: hidden;
     }
@@ -191,6 +295,7 @@ import MarketingHead from '../components/MarketingHead.astro';
       border-bottom: 1px solid var(--dark-hairline);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
+    .cloak-top code { background: rgba(255, 255, 255, 0.08); color: #93C5FD; }
     .cloak-toggle {
       display: inline-flex; background: #090C12; padding: 4px;
       border-radius: 10px; border: 1px solid var(--dark-hairline); gap: 4px;
@@ -202,63 +307,33 @@ import MarketingHead from '../components/MarketingHead.astro';
     }
     .cloak-btn.active { background: var(--accent); color: #FFFFFF; }
     .cloak-stage {
-      padding: 28px 24px; min-height: 290px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      padding: 26px 24px; min-height: 230px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
       background: #090C12;
     }
     .call-tiles {
-      width: 100%; max-width: 780px;
+      width: 100%; max-width: 740px;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; opacity: 0.65;
     }
     .call-tile {
       background: #141925; border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px; padding: 14px; height: 92px;
+      border-radius: 12px; padding: 13px; height: 82px;
       display: flex; flex-direction: column; justify-content: space-between; font-size: 12px;
     }
     .island-float {
-      width: 100%; max-width: 620px; margin-top: -32px;
+      width: 100%; max-width: 600px; margin-top: -28px;
       background: var(--bg-dark); border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px; padding: 16px 18px;
+      border-radius: 14px; padding: 15px 18px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       transition: opacity 240ms var(--ease), transform 240ms var(--ease);
     }
     .island-float.hidden-share { opacity: 0; transform: translateY(-8px) scale(0.98); pointer-events: none; }
     .cloak-msg {
       display: none; max-width: 540px; text-align: center;
-      padding: 16px 20px; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.18);
+      padding: 14px 18px; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.18);
       color: #CBD5E1; font-size: 13.5px;
     }
     .cloak-msg.show { display: block; }
-
-    /* Asymmetric Phase Rows */
-    .phase-list { display: flex; flex-direction: column; gap: 32px; }
-    .phase-row {
-      display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center;
-      background: var(--bg-sheet); border: 1px solid var(--hairline); border-radius: 18px; padding: 28px;
-    }
-    .phase-row.rev { grid-template-columns: 7fr 5fr; }
-    .phase-row.rev .phase-copy { order: 2; }
-    .phase-row.rev .phase-shot { order: 1; }
-    .phase-tag {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
-      margin-bottom: 10px; display: inline-block;
-    }
-    .phase-copy h3 { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
-    .phase-copy p { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
-    .phase-shot {
-      background: var(--bg-dark); border-radius: 14px; padding: 14px;
-      border: 1px solid rgba(17, 21, 28, 0.12);
-    }
-    .phase-shot img { width: 100%; height: auto; display: block; border-radius: 8px; }
-
-    /* Privacy Principles */
-    .principles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .p-card {
-      background: var(--bg-sheet); border: 1px solid var(--hairline); border-radius: 16px; padding: 24px;
-    }
-    .p-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.015em; }
-    .p-card p { font-size: 14.5px; color: var(--ink-2); line-height: 1.58; }
 
     /* Install */
     .install-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: start; }
@@ -317,9 +392,10 @@ import MarketingHead from '../components/MarketingHead.astro';
 
     @media (max-width: 900px) {
       .specs-strip { grid-template-columns: repeat(2, 1fr); }
-      .phase-row, .phase-row.rev, .install-grid { grid-template-columns: 1fr; }
+      .gtm-grid, .arch-grid { grid-template-columns: 1fr; }
+      .phase-row, .phase-row.rev, .conn-row, .install-grid { grid-template-columns: 1fr; gap: 24px; }
       .phase-row.rev .phase-copy, .phase-row.rev .phase-shot { order: initial; }
-      .principles-grid, .call-tiles { grid-template-columns: 1fr; }
+      .call-tiles { grid-template-columns: 1fr; }
       .ft-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
@@ -409,59 +485,38 @@ import MarketingHead from '../components/MarketingHead.astro';
       </div>
     </section>
 
-    <!-- Screen-Share Cloak -->
-    <section class="sec sec-first" id="cloak">
+    <!-- Built for Sales & GTM Teams -->
+    <section class="sec sec-first" id="sales">
       <div class="container">
         <div class="sec-head">
-          <h2>Invisible on screen share. Quiet until you are asked.</h2>
+          <span class="sec-eyebrow">For Sales &amp; GTM Teams</span>
+          <h2>Stay present in the room when deals are won.</h2>
           <p>
-            Wingman renders as a non-activating macOS panel with <code>NSWindow.sharingType = .none</code>. Even when you share your entire display, only you see the Island.
+            Enterprise discovery, technical deep-dives, and renewal calls suffer when a recording bot joins the call or you spend half the meeting digging through Slack and Drive.
           </p>
         </div>
 
-        <div class="cloak-box">
-          <div class="cloak-top">
-            <span class="mono" style="font-size:12px;color:#94A3B8;">Interactive preview · NSWindow.sharingType = .none</span>
-            <div class="cloak-toggle" role="tablist" aria-label="Screen share visibility">
-              <button type="button" id="cloak-you" class="cloak-btn active" onclick="toggleCloak(false)">What you see (Your Mac)</button>
-              <button type="button" id="cloak-them" class="cloak-btn" onclick="toggleCloak(true)">What they see (Screen share)</button>
-            </div>
+        <div class="gtm-grid">
+          <div class="gtm-card">
+            <span class="gtm-num">01 · TRUST</span>
+            <h3>Buyers keep speaking openly</h3>
+            <p>
+              No "AI Notetaker has joined the meeting" tile, no cloud recording banner, and no awkward consent pause before a prospect shares budget, internal politics, or procurement blockers.
+            </p>
           </div>
-          <div class="cloak-stage">
-            <div class="call-tiles" aria-hidden="true">
-              <div class="call-tile">
-                <span class="mono" style="font-size:10px;color:#64748B;">SPEAKING</span>
-                <span style="color:#E2E8F0;font-weight:500;">Maya Chen (Acme Robotics)</span>
-              </div>
-              <div class="call-tile">
-                <span class="mono" style="font-size:10px;color:#64748B;">MUTED</span>
-                <span style="color:#94A3B8;">Alex Romero</span>
-              </div>
-              <div class="call-tile">
-                <span class="mono" style="font-size:10px;color:#64748B;">SHARING SCREEN</span>
-                <span style="color:#94A3B8;">Q3 Pilot Scope v2</span>
-              </div>
-            </div>
-
-            <div id="cloak-island" class="island-float">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
-                <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#22C55E;">
-                  <span style="width:7px;height:7px;border-radius:999px;background:#22C55E;display:inline-block;"></span>
-                  <span>You were asked</span>
-                  <span class="mono" style="color:#64748B;font-weight:400;">14:22</span>
-                </div>
-                <span class="mono" style="font-size:11px;color:#94A3B8;">Brief · Say it · Deep</span>
-              </div>
-              <p style="font-size:13.5px;color:#EDF2F8;line-height:1.55;">
-                Alex confirmed a 4-week hardware lead time on Oct 12 in #acme-pilot, conditional on signed scope by Friday. Firmware calibration runs in parallel during week 3.
-              </p>
-              <div class="mono" style="font-size:11px;color:#64748B;margin-top:10px;">3 local sources · Slack, Past Meeting, Drive</div>
-            </div>
-
-            <div id="cloak-msg" class="cloak-msg">
-              <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">Nothing on their screen.</strong>
-              No meeting bot in the participant list. No floating overlay on your shared display.
-            </div>
+          <div class="gtm-card">
+            <span class="gtm-num">02 · RECALL</span>
+            <h3>Instant answers without tab-switching</h3>
+            <p>
+              When a prospect asks about pilot timelines, security requirements, or what you agreed two calls ago, the answer surfaces with exact citations from your CRM notes, Slack, Jira, Drive, or a dropped RFP.
+            </p>
+          </div>
+          <div class="gtm-card">
+            <span class="gtm-num">03 · FOLLOW-THROUGH</span>
+            <h3>Clean recaps you actually send</h3>
+            <p>
+              The moment the call ends, your decisions and action items land locally with one-click Copy draft buttons. Nothing is auto-emailed to a prospect or auto-posted to a shared channel without your review.
+            </p>
           </div>
         </div>
       </div>
@@ -471,9 +526,10 @@ import MarketingHead from '../components/MarketingHead.astro';
     <section class="sec" id="phases">
       <div class="container">
         <div class="sec-head">
+          <span class="sec-eyebrow">Workflow</span>
           <h2>Before, during, and after the call.</h2>
           <p>
-            One local service indexes your tools into SQLite on your disk. One menu-bar app surfaces only what matters at each stage of the meeting.
+            One background Python service indexes your tools into SQLite on your disk. One native SwiftUI menu-bar Island surfaces only what matters at each stage.
           </p>
         </div>
 
@@ -483,11 +539,16 @@ import MarketingHead from '../components/MarketingHead.astro';
               <span class="phase-tag">Before · T-10 min</span>
               <h3>One-screen brief before you join</h3>
               <p>
-                Ten minutes before a meeting starts, Wingman builds a focused brief from the calendar invite, linked docs, recent chat threads, and past meetings with the same attendees: purpose, your stake, points to raise, and likely questions with answers already precomputed.
+                Ten minutes before a meeting starts, Wingman compiles a single-screen brief from the calendar invite, linked docs, recent Slack threads, and prior calls with the same attendees.
               </p>
+              <ul class="phase-bullets">
+                <li>Your stake, points to raise, and likely questions with answers precomputed.</li>
+                <li>Drop any <code>.pdf</code>, <code>.docx</code>, <code>.pptx</code>, <code>.html</code>, <code>.md</code>, or <code>.txt</code> onto the Island to add meeting context on the spot.</li>
+                <li>Shows what each attendee cares about from prior conversations.</li>
+              </ul>
             </div>
             <div class="phase-shot">
-              <img src="/media/wingman/brief.png" alt="Wingman pre-meeting brief card using Acme Robotics demo data" loading="lazy" />
+              <img src="/media/wingman/brief.png" alt="Wingman pre-meeting brief card in Verluna Dark Gallery Slate using Acme Robotics demo data" loading="lazy" />
             </div>
           </div>
 
@@ -496,11 +557,16 @@ import MarketingHead from '../components/MarketingHead.astro';
               <span class="phase-tag">During · Pull first</span>
               <h3>Quiet until you are asked</h3>
               <p>
-                Listens on-device via FluidAudio Parakeet. When someone asks you a question, the sourced answer is already on screen with three depths: Brief, Say it, or Deep. Press ⌥Space anywhere to ask your own memory across meetings, Slack, Jira, GitLab, Drive, Confluence, and Gmail.
+                Live speech recognition runs on-device via FluidAudio Parakeet. Wingman stays collapsed until someone directs a question at you or a prepared topic from your brief comes up.
               </p>
+              <ul class="phase-bullets">
+                <li>Switch answer depth in one keystroke: <strong>Brief</strong> (⌘1), <strong>Say it</strong> (⌘2), or <strong>Deep</strong> (⌘3).</li>
+                <li>Every claim links to the exact local source (Drive, Slack, Jira, or past meeting).</li>
+                <li>Press <code>⌥Space</code> anytime to query your memory manually across all connected tools.</li>
+              </ul>
             </div>
             <div class="phase-shot">
-              <img src="/media/wingman/asked-answer.png" alt="Wingman live question answer with local sources and depth switcher" loading="lazy" />
+              <img src="/media/wingman/asked-answer.png" alt="Wingman live question answer with local sources and Brief, Say it, Deep switcher" loading="lazy" />
             </div>
           </div>
 
@@ -509,8 +575,12 @@ import MarketingHead from '../components/MarketingHead.astro';
               <span class="phase-tag">After · Local recap</span>
               <h3>Your actions on the clipboard, nothing posted</h3>
               <p>
-                When the meeting lands, Wingman lists decisions, your actions with a one-click Copy draft button, others' actions, and every question asked to you. State is saved locally for the next meeting with the same group. Nothing is sent or posted anywhere.
+                When the call ends, Wingman extracts decisions, your actions with copyable follow-up drafts, others' commitments, and every question asked to you.
               </p>
+              <ul class="phase-bullets">
+                <li>Saved locally into SQLite so the next call with the same group starts with full continuity.</li>
+                <li>Read-only by design: Wingman never posts to Slack, sends email, or edits CRM records.</li>
+              </ul>
             </div>
             <div class="phase-shot">
               <img src="/media/wingman/recap.png" alt="Wingman post-meeting recap with decisions and copyable action drafts" loading="lazy" />
@@ -520,32 +590,136 @@ import MarketingHead from '../components/MarketingHead.astro';
       </div>
     </section>
 
-    <!-- Privacy Principles -->
+    <!-- Architecture, Claude & Privacy -->
     <section class="sec" id="privacy">
       <div class="container">
         <div class="sec-head">
-          <h2>Built for confidential meetings.</h2>
+          <span class="sec-eyebrow">Architecture &amp; Privacy</span>
+          <h2>Claude-powered intelligence. Local-first data boundary.</h2>
           <p>
-            No third-party SaaS server holds your OAuth tokens, transcripts, or index.
+            No middleman SaaS server holds your OAuth tokens, audio, or company index. You run the service on <code>127.0.0.1</code> and connect directly to Anthropic with your own API key.
           </p>
         </div>
 
-        <div class="principles-grid">
-          <div class="p-card">
-            <h3>Pull first</h3>
-            <p>You ask, it answers. Wingman only pushes when someone asks you a question or a prepared topic from your brief comes up. Otherwise it stays collapsed and quiet.</p>
+        <div class="arch-grid">
+          <div class="arch-card">
+            <h3>Claude model routing &amp; cost</h3>
+            <p>
+              Wingman splits work across two Claude tiers to keep live answers under a second while reserving deeper reasoning for prep and recaps. Typical cost is around <strong>$0.25 per meeting</strong> billed directly on your own Anthropic account.
+            </p>
+            <table class="model-table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Model</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Live parse &amp; quick answers</td>
+                  <td class="mono">Claude Haiku</td>
+                  <td>Sub-second first words for Brief &amp; Say it</td>
+                </tr>
+                <tr>
+                  <td>T-10 brief, Deep &amp; recap</td>
+                  <td class="mono">Claude Sonnet</td>
+                  <td>Higher synthesis quality across multiple sources</td>
+                </tr>
+                <tr>
+                  <td>Search &amp; embeddings</td>
+                  <td class="mono">Local SQLite</td>
+                  <td>BM25 + local multilingual embeddings, zero API cost</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="p-card">
-            <h3>Local first</h3>
-            <p>Audio is transcribed on-device and never stored or uploaded. Your index is SQLite with BM25 and local embeddings on your own disk. Only the question and top snippets go to your Claude API key.</p>
+
+          <div class="arch-card">
+            <h3>Strict data boundary</h3>
+            <p>
+              Designed for European enterprise calls, GDPR-conscious teams, and confidential deals where cloud recording bots are a non-starter.
+            </p>
+            <ul class="boundary-list">
+              <li>
+                <strong>Never leaves your Mac</strong>
+                Raw audio (transcribed live on-device via FluidAudio Parakeet, never saved to disk), full SQLite index, OAuth tokens, and API keys (stored in macOS Keychain or <code>0600</code> files).
+              </li>
+              <li>
+                <strong>Sent directly to Anthropic API (your key)</strong>
+                Only the active question and the top retrieved text snippets needed to ground the answer. Zero third-party relay servers, zero SaaS storage.
+              </li>
+              <li>
+                <strong>Strict profile isolation</strong>
+                Work and Personal profiles run in separate SQLite stores, local ports, and Keychain entries. Your calendar routes which profile is active so contexts never cross.
+              </li>
+            </ul>
           </div>
-          <div class="p-card">
-            <h3>Read-only on every source</h3>
-            <p>Wingman uses read-only scopes for Calendar, Drive, Gmail, Slack, Jira, Confluence, and GitLab. It never writes to a channel, sends an email, or edits a ticket.</p>
+        </div>
+
+        <!-- Read-only Connectors + Settings Screenshot -->
+        <div class="conn-row">
+          <div>
+            <span class="phase-tag">Read-only connectors</span>
+            <h3 style="font-size:24px;font-weight:600;letter-spacing:-0.022em;line-height:1.18;margin-bottom:12px;">Connect your workspace without write permissions.</h3>
+            <p style="font-size:15px;color:var(--ink-2);line-height:1.62;">
+              Every connector requests read-only scopes and syncs straight into your local SQLite store. Toggle Work and Personal profiles from Settings, check connection health in real time, and add domain terms to your local glossary so transcription nails product and customer names.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Google Calendar &amp; Drive</span>
+              <span class="pill">Gmail (opt-in)</span>
+              <span class="pill">Microsoft 365 &amp; Outlook</span>
+              <span class="pill">iCal</span>
+              <span class="pill">Slack</span>
+              <span class="pill">Jira &amp; Confluence</span>
+              <span class="pill">GitLab</span>
+              <span class="pill">PDF / DOCX / PPTX / HTML / MD</span>
+            </div>
           </div>
-          <div class="p-card">
-            <h3>Strict profile isolation</h3>
-            <p>Work and personal profiles run in separate stores, services, ports, and macOS Keychain items. Your calendar routes which profile is active, and stores never cross.</p>
+          <div class="phase-shot">
+            <img src="/media/wingman/settings-connections.png" alt="Wingman Settings and Connections panel showing Claude status and Work or Personal profile switcher" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Compact Interactive Screen-Share Cloak -->
+        <div class="cloak-box" id="cloak">
+          <div class="cloak-top">
+            <div>
+              <strong style="font-size:14.5px;color:#FFFFFF;">Invisible on screen share</strong>
+              <span style="font-size:13px;color:#94A3B8;margin-left:10px;">Non-activating panel with <code>NSWindow.sharingType = .none</code></span>
+            </div>
+            <div class="cloak-toggle" role="group" aria-label="Toggle screen share view">
+              <button type="button" class="cloak-btn active" id="cloak-you" onclick="toggleCloak(false)">Your display</button>
+              <button type="button" class="cloak-btn" id="cloak-them" onclick="toggleCloak(true)">What participants see</button>
+            </div>
+          </div>
+
+          <div class="cloak-stage">
+            <div class="call-tiles" aria-hidden="true">
+              <div class="call-tile"><span class="mono" style="color:#64748B;">SPEAKING</span><strong style="color:#EDF2F8;">Maya Chen</strong></div>
+              <div class="call-tile"><span class="mono" style="color:#64748B;">PARTICIPANT</span><strong style="color:#EDF2F8;">Alex Romero</strong></div>
+              <div class="call-tile"><span class="mono" style="color:#64748B;">SHARING SCREEN</span><strong style="color:#EDF2F8;">Jordan (You)</strong></div>
+            </div>
+
+            <div id="cloak-island" class="island-float">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+                <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#60A5FA;">
+                  <span style="width:7px;height:7px;border-radius:999px;background:#22C55E;"></span>
+                  <span>You were asked</span>
+                  <span class="mono" style="color:#64748B;font-weight:400;">14:22</span>
+                </div>
+                <span class="mono" style="font-size:11px;color:#94A3B8;">Brief · Say it · Deep</span>
+              </div>
+              <p style="font-size:13.5px;color:#EDF2F8;line-height:1.55;">
+                The holdout read-out is planned for the end of March on the onboarding play, with a second read-out following in June.
+              </p>
+              <div class="mono" style="font-size:11px;color:#64748B;margin-top:8px;">4 local sources · Drive, Jira PIL-42, Past Meetings</div>
+            </div>
+
+            <div id="cloak-msg" class="cloak-msg">
+              <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">Nothing on their screen.</strong>
+              Even when you share your entire display, macOS excludes the Wingman Island from every capture stream.
+            </div>
           </div>
         </div>
       </div>
@@ -557,6 +731,7 @@ import MarketingHead from '../components/MarketingHead.astro';
         <div class="install-grid">
           <div>
             <div class="sec-head" style="margin-bottom:16px;">
+              <span class="sec-eyebrow">Open Source · Apache-2.0</span>
               <h2>Try the demo in 5 minutes.</h2>
               <p>Run Wingman against the fictional Acme Robotics demo pack first, with no account connections required.</p>
             </div>
